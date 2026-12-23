@@ -70,6 +70,12 @@ import PriceListAddPage from "@/pages/main/pricing/price-list/add";
 import PriceListEditPage from "@/pages/main/pricing/price-list/edit";
 import PriceListDetailPage from "@/pages/main/pricing/price-list/detail";
 import ApprovalRulesPage from "@/pages/main/pricing/approval-rules";
+import TicketListPage from "@/pages/main/support/ticket";
+import AddTicketPage from "@/pages/main/support/ticket/add";
+import TicketDetailPage from "@/pages/main/support/ticket/detail";
+import SlaPolicyPage from "@/pages/main/support/sla-policy";
+import CalendarListPage from "@/pages/main/support/calendar";
+import CalendarDetailPage from "@/pages/main/support/calendar/detail";
 import NotFound from "@/pages/other/NotFound";
 import { Route, Routes } from "react-router-dom";
 import AuthBootstrap from "./AuthBootstrap";
@@ -411,6 +417,30 @@ export default function AppRoutes() {
             <Route
               path={ROUTES.MAIN.PRICING.children.APPROVAL_RULES.path}
               element={<ApprovalRulesPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.TICKET.path}
+              element={<TicketListPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.TICKET.children.ADD.path}
+              element={<AddTicketPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.TICKET.children.DETAIL.path}
+              element={<TicketDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.SLA_POLICY.path}
+              element={<SlaPolicyPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.CALENDAR.path}
+              element={<CalendarListPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.CALENDAR.children.DETAIL.path}
+              element={<CalendarDetailPage />}
             />
           </Route>
         </Route>

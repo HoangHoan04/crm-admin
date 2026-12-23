@@ -33,6 +33,7 @@ import {
 import { useEmployeeSelectBox } from "@/hooks/employee";
 import { opportunityHooks } from "@/hooks/opportunity";
 import { CustomerCreditTab } from "./CreditTab";
+import { CustomerTicketsTab } from "./TicketsTab";
 import {
   ArrowLeft,
   Ban,
@@ -47,6 +48,7 @@ import {
   UserCog,
   Users,
   Wallet,
+  Headset,
 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -363,6 +365,12 @@ export default function DetailCustomerPage() {
       title: "Công nợ & đơn hàng",
       icon: <Wallet className="size-3.5" />,
       content: <CustomerCreditTab customerId={data.id} />,
+    },
+    {
+      key: "tickets",
+      title: "Chăm sóc",
+      icon: <Headset className="size-3.5" />,
+      content: <CustomerTicketsTab customerId={data.id} />,
     },
     {
       key: "logs",

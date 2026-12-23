@@ -25,8 +25,10 @@ npm run dev              # http://localhost:5173
 | Bán hàng › Dự báo doanh số | Theo tháng dự kiến chốt: đã thắng, cam kết, khả năng cao, gia quyền, pipeline |
 | Bán hàng › Báo giá | Nhập dòng hàng, giá tự lấy theo bảng giá, tính tiền và mức duyệt ngay khi nhập; gửi duyệt, duyệt/trả lại, gửi khách, chấp nhận/từ chối, gia hạn, phiên bản mới, in; lọc "Chờ tôi duyệt" |
 | Bán hàng › Đơn hàng | Tạo thẳng hoặc từ báo giá; xác nhận có kiểm tra hạn mức nợ, mở tạm giữ, ghi nhận giao hàng, hủy/đóng phần còn lại |
+| Chăm sóc khách hàng › Phiếu yêu cầu | Tiếp nhận (hiện SLA áp dụng), danh sách lọc Đang mở / Của tôi / Chưa giao / Quá hạn; chi tiết có trao đổi (trả lời khách, ghi chú nội bộ, ghi lời khách), Giao, Đổi ưu tiên, Chờ khách, Giải quyết, Đóng, Đánh giá, Mở lại hoặc tạo phiếu liên kết; thanh SLA phản hồi và giải quyết |
+| Chăm sóc khách hàng › Cam kết SLA, Lịch làm việc | Thời hạn theo mức ưu tiên; giờ làm theo thứ trong tuần và ngày nghỉ (Tết, Giỗ Tổ nhập tay hằng năm) |
 | Hàng hóa & giá | Hàng hóa, bảng giá (theo khách/loại khách/chung, bậc số lượng, giá sàn, duyệt), điều khoản thanh toán, ma trận duyệt chiết khấu |
-| Khách hàng | Danh sách, thêm/sửa có cảnh báo trùng, chi tiết có liên hệ, cơ hội, hạn mức nợ, báo giá, đơn hàng, bàn giao, lịch sử |
+| Khách hàng | Danh sách, thêm/sửa có cảnh báo trùng, chi tiết có liên hệ, cơ hội, hạn mức nợ, báo giá, đơn hàng, phiếu chăm sóc, bàn giao, lịch sử |
 | Danh mục | Nguồn tiềm năng, giai đoạn cơ hội, lý do, loại khách hàng, khu vực |
 | Nhân sự, Phân quyền, Cài đặt | Giữ từ picksport-admin |
 

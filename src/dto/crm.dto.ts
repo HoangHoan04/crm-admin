@@ -493,3 +493,122 @@ export interface OrderFilterDto {
   ownerEmployeeId?: string;
   deliveryStatus?: string;
 }
+
+// ---------- CRM-06: chăm sóc khách hàng ----------
+export type WeeklyHours = Record<string, [string, string][]>;
+
+export interface BusinessCalendarDto extends CatalogDto {
+  timezone: string;
+  weeklyHours: WeeklyHours;
+  holidays?: { id: string; holidayDate: string; name: string }[];
+}
+
+export interface SlaPolicyDto extends CatalogDto {
+  priority: string;
+  firstResponseMinutes: number;
+  resolutionMinutes: number;
+  warnAtPercent: string | number;
+  businessCalendarId: string;
+  calendar?: BusinessCalendarDto;
+}
+
+export interface SlaInfo {
+  state: "ok" | "warning" | "breached" | "paused" | "met" | "missed";
+  usedPercent: number;
+  remainingMinutes: number;
+}
+
+export interface TicketCommentDto {
+  id: string;
+  kind: "reply" | "internal" | "auto" | "customer" | "system";
+  body: string;
+  authorName?: string;
+  createdDate: string;
+}
+
+export interface TicketDto extends BaseDto {
+  code: string;
+  customerId: string;
+  contactId?: string;
+  salesOrderId?: string;
+  productId?: string;
+  serialNo?: string;
+  parentTicketId?: string;
+  ticketType: string;
+  channel: string;
+  priority: string;
+  subject: string;
+  description?: string;
+  slaPolicyId: string;
+  assigneeEmployeeId?: string;
+  status: string;
+  waitingFor?: string;
+  firstResponseDueAt: string;
+  resolutionDueAt: string;
+  pausedMinutes: number;
+  firstRespondedAt?: string;
+  resolvedAt?: string;
+  closedAt?: string;
+  reopenCount: number;
+  rootCause?: string;
+  resolution?: string;
+  csatScore?: number;
+  csatComment?: string;
+  customer?: CustomerDto;
+  contact?: ContactDto;
+  salesOrder?: { id: string; code: string };
+  product?: { id: string; code: string; name: string };
+  slaPolicy?: SlaPolicyDto;
+  assignee?: EmployeeRef;
+  sla?: { firstResponse: SlaInfo; resolution: SlaInfo };
+  comments?: TicketCommentDto[];
+  pauses?: {
+    id: string;
+    pausedAt: string;
+    resumedAt?: string;
+    reason: string;
+    businessMinutes: number;
+  }[];
+  children?: { id: string; code: string; status: string; subject: string }[];
+  parent?: { id: string; code: string; status: string; subject: string } | null;
+  canReopen?: boolean;
+  reopenDays?: number;
+}
+
+export interface TicketFilterDto {
+  keyword?: string;
+  status?: string;
+  openOnly?: boolean;
+  priority?: string;
+  ticketType?: string;
+  customerId?: string;
+  assigneeEmployeeId?: string;
+  unassigned?: boolean;
+  slaState?: string;
+}
+
+export interface SaveTicketDto {
+  customerId: string;
+  contactId?: string;
+  salesOrderId?: string;
+  productId?: string;
+  serialNo?: string;
+  parentTicketId?: string;
+  ticketType: string;
+  channel: string;
+  priority: string;
+  subject: string;
+  description?: string;
+  assigneeEmployeeId?: string;
+  receivedAt?: string;
+}
+
+export interface TicketSummaryDto {
+  open: number;
+  unassigned: number;
+  waiting: number;
+  breached: number;
+  resolved30: number;
+  onTimePercent: number | null;
+  csat30: number | null;
+}

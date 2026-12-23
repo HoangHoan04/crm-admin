@@ -221,4 +221,33 @@ export const API_ENDPOINTS = {
     ACTION: (id: string, action: string) =>
       `/api/admin/sales-orders/${id}/${action}`,
   },
+  BUSINESS_CALENDAR: {
+    ROOT: "/api/admin/business-calendars",
+    PAGINATION: "/api/admin/business-calendars/pagination",
+    SELECT_BOX: "/api/admin/business-calendars/select-box",
+    CREATE: "/api/admin/business-calendars",
+    UPDATE: (id: string) => `/api/admin/business-calendars/${id}`,
+    FIND_BY_ID: (id: string) => `/api/admin/business-calendars/${id}`,
+    HOLIDAYS: (id: string) => `/api/admin/business-calendars/${id}/holidays`,
+    DELETE: (id: string) => `/api/admin/business-calendars/${id}`,
+  },
+  SLA_POLICY: {
+    ROOT: "/api/admin/sla-policies",
+    CREATE: "/api/admin/sla-policies",
+    UPDATE: (id: string) => `/api/admin/sla-policies/${id}`,
+    ACTIVATE: (id: string) => `/api/admin/sla-policies/activate/${id}`,
+    DEACTIVATE: (id: string) => `/api/admin/sla-policies/deactivate/${id}`,
+    DELETE: (id: string) => `/api/admin/sla-policies/${id}`,
+  },
+  TICKET: {
+    ROOT: "/api/admin/tickets",
+    PAGINATION: "/api/admin/tickets/pagination",
+    SUMMARY: "/api/admin/tickets/summary",
+    CREATE: "/api/admin/tickets",
+    UPDATE: (id: string) => `/api/admin/tickets/${id}`,
+    FIND_BY_ID: (id: string) => `/api/admin/tickets/${id}`,
+    COMMENTS: (id: string) => `/api/admin/tickets/${id}/comments`,
+    ACTION: (id: string, action: string) =>
+      `/api/admin/tickets/${id}/${action}`,
+  },
 };

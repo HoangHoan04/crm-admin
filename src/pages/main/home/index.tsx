@@ -5,9 +5,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useSalesStageOptions } from "@/hooks/catalog";
 import { leadHooks } from "@/hooks/lead";
 import { opportunityHooks, useForecast } from "@/hooks/opportunity";
+import { useTicketSummary } from "@/hooks/support";
 import { useRouter } from "@/routes/hooks";
 import dayjs from "@/lib/dayjs";
-import { AlarmClock, Target, TrendingUp, UserPlus } from "lucide-react";
+import {
+  AlarmClock,
+  Headset,
+  Target,
+  TrendingUp,
+  UserPlus,
+} from "lucide-react";
 import {
   Bar,
   BarChart,
@@ -47,6 +54,7 @@ export default function HomePage() {
   });
   const { data: forecast } = useForecast(from, to);
   const { data: stages } = useSalesStageOptions();
+  const { data: support } = useTicketSummary();
 
   const byStage = stages
     .filter((s) => s.stageType === "open")
@@ -82,6 +90,13 @@ export default function HomePage() {
         ),
     },
     {
+      icon: Headset,
+      label: "Phiếu đang mở / quá hạn",
+      value: support ? `${support.open} / ${support.breached}` : "—",
+      tone: support?.breached ? "text-red-600" : "",
+      onClick: () => router.push(ROUTES.MAIN.SUPPORT.children.TICKET.path),
+    },
+    {
       icon: TrendingUp,
       label: "Gia quyền đến hết quý",
       value: shortMoney(forecast?.total.weighted),
@@ -92,7 +107,7 @@ export default function HomePage() {
   return (
     <BaseView>
       <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           {tiles.map((t) => (
             <Card
               key={t.label}

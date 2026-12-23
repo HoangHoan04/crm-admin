@@ -23,6 +23,8 @@ export interface UserSessionDto {
   gender?: string;
   avatar?: string;
   isAdmin: boolean;
+  employeeId?: string | null;
+  employeeCode?: string | null;
   roles?: UserRoleDto[];
   permissions?: string[];
   pathWebs?: string[];

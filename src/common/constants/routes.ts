@@ -1,5 +1,6 @@
 import {
   Building2,
+  Headset,
   Home,
   ListChecks,
   Settings,
@@ -174,6 +175,52 @@ export const ROUTES = {
               key: "DETAIL_CUSTOMER",
               label: "Chi tiết khách hàng",
               path: "/customers/list/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+      },
+    },
+
+    SUPPORT: {
+      key: "SUPPORT",
+      label: "Chăm sóc khách hàng",
+      icon: Headset,
+      path: "/support",
+      children: {
+        TICKET: {
+          key: "TICKET",
+          label: "Phiếu yêu cầu",
+          path: "/support/tickets",
+          children: {
+            ADD: {
+              key: "ADD_TICKET",
+              label: "Tiếp nhận yêu cầu",
+              path: "/support/tickets/add",
+              isShow: false,
+            },
+            DETAIL: {
+              key: "DETAIL_TICKET",
+              label: "Chi tiết phiếu",
+              path: "/support/tickets/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+        SLA_POLICY: {
+          key: "SLA_POLICY",
+          label: "Cam kết SLA",
+          path: "/support/sla-policies",
+        },
+        CALENDAR: {
+          key: "CALENDAR",
+          label: "Lịch làm việc",
+          path: "/support/calendars",
+          children: {
+            DETAIL: {
+              key: "DETAIL_CALENDAR",
+              label: "Sửa lịch làm việc",
+              path: "/support/calendars/detail/:id",
               isShow: false,
             },
           },

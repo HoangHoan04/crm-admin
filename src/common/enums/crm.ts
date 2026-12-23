@@ -187,6 +187,55 @@ export const PRICE_LIST_STATUS: Record<string, EnumItem> = {
   expired: { code: "expired", name: "Hết hiệu lực", severity: "danger" },
 };
 
+export const TICKET_STATUS: Record<string, EnumItem> = {
+  new: { code: "new", name: "Mới", severity: "info" },
+  in_progress: { code: "in_progress", name: "Đang xử lý", severity: "info" },
+  waiting_customer: {
+    code: "waiting_customer",
+    name: "Chờ khách",
+    severity: "warning",
+  },
+  resolved: { code: "resolved", name: "Đã giải quyết", severity: "success" },
+  closed: { code: "closed", name: "Đã đóng", severity: "secondary" },
+};
+
+export const TICKET_PRIORITY: Record<string, EnumItem> = {
+  urgent: { code: "urgent", name: "Khẩn", severity: "danger" },
+  high: { code: "high", name: "Cao", severity: "warning" },
+  normal: { code: "normal", name: "Thường", severity: "info" },
+  low: { code: "low", name: "Thấp", severity: "secondary" },
+};
+
+export const TICKET_TYPE: Record<string, EnumItem> = {
+  question: { code: "question", name: "Hỏi đáp", severity: "info" },
+  complaint: { code: "complaint", name: "Khiếu nại", severity: "danger" },
+  technical: { code: "technical", name: "Kỹ thuật", severity: "warning" },
+  warranty: { code: "warranty", name: "Bảo hành", severity: "info" },
+  return: { code: "return", name: "Đổi trả", severity: "warning" },
+  data_request: {
+    code: "data_request",
+    name: "Yêu cầu dữ liệu cá nhân",
+    severity: "violet",
+  },
+};
+
+export const TICKET_CHANNEL: Record<string, EnumItem> = {
+  phone: { code: "phone", name: "Điện thoại", severity: "secondary" },
+  email: { code: "email", name: "Email", severity: "secondary" },
+  chat: { code: "chat", name: "Chat", severity: "secondary" },
+  portal: { code: "portal", name: "Cổng khách hàng", severity: "secondary" },
+  visit: { code: "visit", name: "Tại quầy", severity: "secondary" },
+};
+
+export const SLA_STATE: Record<string, EnumItem> = {
+  ok: { code: "ok", name: "Trong hạn", severity: "success" },
+  warning: { code: "warning", name: "Sắp hết hạn", severity: "warning" },
+  breached: { code: "breached", name: "Quá hạn", severity: "danger" },
+  paused: { code: "paused", name: "Tạm dừng", severity: "secondary" },
+  met: { code: "met", name: "Đạt", severity: "success" },
+  missed: { code: "missed", name: "Trễ", severity: "danger" },
+};
+
 export const ACTIVE_FILTER = [
   { label: "Đang sử dụng", value: true },
   { label: "Ngừng sử dụng", value: false },
@@ -209,6 +258,10 @@ export const crmOptions = {
   deliveryStatus: toOptions(DELIVERY_STATUS),
   priceListStatus: toOptions(PRICE_LIST_STATUS),
   creditControl: toOptions(CREDIT_CONTROL),
+  ticketStatus: toOptions(TICKET_STATUS),
+  ticketPriority: toOptions(TICKET_PRIORITY),
+  ticketType: toOptions(TICKET_TYPE),
+  ticketChannel: toOptions(TICKET_CHANNEL),
 };
 
 /** Dùng cho FormCustom (options dạng {id, name}). */
