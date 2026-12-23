@@ -5,6 +5,9 @@ React 19 · Vite · TypeScript · Tailwind 4 + shadcn/ui · TanStack Query · Re
 
 Gọi API của `crm-api` (`/api/admin/...`).
 
+
+> Việc cần làm tay trước khi chạy thật (dùng chung cả 3 repo): xem `VIEC_CAN_LAM_TAY.md` trong repo crm-api.
+
 ## Chạy trên máy
 
 ```bash
