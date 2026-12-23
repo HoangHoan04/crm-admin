@@ -28,6 +28,7 @@ export interface UserSessionDto {
   roles?: UserRoleDto[];
   permissions?: string[];
   pathWebs?: string[];
+  mustChangePassword?: boolean;
 }
 
 export interface UserLogInResponseDto {

@@ -1,5 +1,8 @@
 import {
+  BarChart3,
   Building2,
+  CalendarCheck,
+  Wallet,
   ShieldCheck,
   Store,
   Headset,
@@ -359,6 +362,117 @@ export const ROUTES = {
           key: "DISTRIBUTOR_ORDER",
           label: "Đơn bán ra của NPP",
           path: "/channels/distributor-orders",
+        },
+      },
+    },
+
+    FINANCE: {
+      key: "FINANCE",
+      label: "Tài chính & công nợ",
+      icon: Wallet,
+      path: "/finance",
+      children: {
+        CONTRACT: {
+          key: "CONTRACT",
+          label: "Hợp đồng",
+          path: "/finance/contracts",
+        },
+        INVOICE: {
+          key: "INVOICE",
+          label: "Hóa đơn",
+          path: "/finance/invoices",
+        },
+        PAYMENT: {
+          key: "PAYMENT",
+          label: "Thu tiền",
+          path: "/finance/payments",
+        },
+        SALES_RETURN: {
+          key: "SALES_RETURN",
+          label: "Trả hàng",
+          path: "/finance/sales-returns",
+        },
+        AGING: {
+          key: "AGING",
+          label: "Tuổi nợ & đối chiếu",
+          path: "/finance/aging",
+        },
+      },
+    },
+
+    ENGAGEMENT: {
+      key: "ENGAGEMENT",
+      label: "Chăm sóc & đi tuyến",
+      icon: CalendarCheck,
+      path: "/engagement",
+      children: {
+        ACTIVITY: {
+          key: "ACTIVITY",
+          label: "Hoạt động",
+          path: "/engagement/activities",
+        },
+        ROUTE: {
+          key: "ROUTE",
+          label: "Tuyến",
+          path: "/engagement/routes",
+        },
+        VISIT: {
+          key: "VISIT",
+          label: "Viếng thăm",
+          path: "/engagement/visits",
+        },
+        RFM: {
+          key: "RFM",
+          label: "Phân nhóm RFM",
+          path: "/engagement/rfm",
+        },
+        LOYALTY: {
+          key: "LOYALTY",
+          label: "Tích điểm",
+          path: "/engagement/loyalty",
+        },
+      },
+    },
+
+    PERFORMANCE: {
+      key: "PERFORMANCE",
+      label: "Chỉ tiêu & hoa hồng",
+      icon: Target,
+      path: "/performance",
+      children: {
+        SALES_TEAM: {
+          key: "SALES_TEAM",
+          label: "Nhóm bán hàng",
+          path: "/performance/teams",
+        },
+        SALES_TARGET: {
+          key: "SALES_TARGET",
+          label: "Chỉ tiêu",
+          path: "/performance/targets",
+        },
+        COMMISSION: {
+          key: "COMMISSION",
+          label: "Hoa hồng",
+          path: "/performance/commissions",
+        },
+      },
+    },
+
+    REPORT_GROUP: {
+      key: "REPORT_GROUP",
+      label: "Báo cáo",
+      icon: BarChart3,
+      path: "/reports",
+      children: {
+        REPORT: {
+          key: "REPORT",
+          label: "Báo cáo tổng hợp",
+          path: "/reports/overview",
+        },
+        EXPORT: {
+          key: "EXPORT",
+          label: "Xuất dữ liệu",
+          path: "/reports/exports",
         },
       },
     },

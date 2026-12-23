@@ -1,4 +1,5 @@
 import BackToTop from "@/components/common/BackToTop";
+import ForceChangePassword from "@/components/common/ForceChangePassword";
 import ConfigSetting from "@/components/common/ConfigSetting";
 import TabsBar from "@/components/common/TabsBar";
 import Watermark from "@/components/common/Watermark";
@@ -44,6 +45,7 @@ export const AppLayout: React.FC = () => {
   return (
     <div className="h-screen w-screen overflow-hidden bg-background text-foreground flex flex-col">
       <Watermark />
+      <ForceChangePassword />
       <ConfigSetting />
       <BackToTop />
       <div

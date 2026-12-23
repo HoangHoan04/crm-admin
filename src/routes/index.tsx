@@ -2,6 +2,21 @@ import { ROUTES } from "@/common/constants";
 import AppLayout from "@/layout/AppLayout";
 import LoginPage from "@/pages/auth/LoginPage";
 import HomePage from "@/pages/main/home";
+import ContractPage from "@/pages/main/finance/contract";
+import InvoicePage from "@/pages/main/finance/invoice";
+import PaymentPage from "@/pages/main/finance/payment";
+import SalesReturnPage from "@/pages/main/finance/sales-return";
+import AgingPage from "@/pages/main/finance/aging";
+import ActivityPage from "@/pages/main/engagement/activity";
+import RoutePage from "@/pages/main/engagement/route";
+import VisitPage from "@/pages/main/engagement/visit";
+import RfmPage from "@/pages/main/engagement/rfm";
+import LoyaltyPage from "@/pages/main/engagement/loyalty";
+import TeamPage from "@/pages/main/performance/team";
+import TargetPage from "@/pages/main/performance/target";
+import CommissionPage from "@/pages/main/performance/commission";
+import ReportPage from "@/pages/main/report/overview";
+import ExportPage from "@/pages/main/report/export";
 import LeadListPage from "@/pages/main/sales/lead";
 import LeadAddPage from "@/pages/main/sales/lead/add";
 import LeadEditPage from "@/pages/main/sales/lead/edit";
@@ -551,6 +566,66 @@ export default function AppRoutes() {
             <Route
               path={ROUTES.MAIN.CHANNEL.children.DISTRIBUTOR_ORDER.path}
               element={<DistributorOrderPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.FINANCE.children.CONTRACT.path}
+              element={<ContractPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.FINANCE.children.INVOICE.path}
+              element={<InvoicePage />}
+            />
+            <Route
+              path={ROUTES.MAIN.FINANCE.children.PAYMENT.path}
+              element={<PaymentPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.FINANCE.children.SALES_RETURN.path}
+              element={<SalesReturnPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.FINANCE.children.AGING.path}
+              element={<AgingPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.ENGAGEMENT.children.ACTIVITY.path}
+              element={<ActivityPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.ENGAGEMENT.children.ROUTE.path}
+              element={<RoutePage />}
+            />
+            <Route
+              path={ROUTES.MAIN.ENGAGEMENT.children.VISIT.path}
+              element={<VisitPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.ENGAGEMENT.children.RFM.path}
+              element={<RfmPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.ENGAGEMENT.children.LOYALTY.path}
+              element={<LoyaltyPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PERFORMANCE.children.SALES_TEAM.path}
+              element={<TeamPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PERFORMANCE.children.SALES_TARGET.path}
+              element={<TargetPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PERFORMANCE.children.COMMISSION.path}
+              element={<CommissionPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.REPORT_GROUP.children.REPORT.path}
+              element={<ReportPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.REPORT_GROUP.children.EXPORT.path}
+              element={<ExportPage />}
             />
           </Route>
         </Route>

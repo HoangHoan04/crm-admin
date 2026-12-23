@@ -417,4 +417,116 @@ export const MOVE_TYPE = e([
   ["outlet_return", "Điểm bán trả", "warning"],
   ["adjustment", "Kiểm kê", "danger"],
 ]);
+// ---------- CRM-09..13 ----------
+export const CONTRACT_STATUS = e([
+  ["draft", "Nháp", "secondary"],
+  ["legal_review", "Đang rà pháp lý", "warning"],
+  ["signed", "Đã ký", "success"],
+  ["expired", "Hết hạn", "secondary"],
+  ["terminated", "Chấm dứt", "danger"],
+]);
+export const CONTRACT_TYPE = e([
+  ["single", "Hợp đồng lẻ", "info"],
+  ["framework", "Hợp đồng khung", "violet"],
+]);
+export const INVOICE_STATUS = e([
+  ["requested", "Chờ ghi số", "warning"],
+  ["issued", "Chưa thu", "info"],
+  ["partially_paid", "Thu một phần", "violet"],
+  ["paid", "Đã thu đủ", "success"],
+  ["cancelled", "Đã hủy", "danger"],
+]);
+export const INVOICE_KIND = e([
+  ["invoice", "Hóa đơn", "info"],
+  ["credit_note", "Hóa đơn giảm", "warning"],
+]);
+export const PAYMENT_KIND = e([
+  ["receipt", "Phiếu thu", "success"],
+  ["refund", "Phiếu chi hoàn", "warning"],
+]);
+export const PAYMENT_METHOD = e([
+  ["transfer", "Chuyển khoản", "info"],
+  ["cash", "Tiền mặt", "success"],
+  ["card", "Thẻ", "secondary"],
+  ["offset", "Bù trừ", "violet"],
+]);
+export const PAYMENT_STATUS = e([
+  ["posted", "Đã ghi", "success"],
+  ["cancelled", "Đã hủy", "danger"],
+]);
+export const RETURN_STATUS = e([
+  ["draft", "Chờ duyệt", "warning"],
+  ["approved", "Đã duyệt", "info"],
+  ["received", "Kho đã nhận", "violet"],
+  ["completed", "Hoàn tất", "success"],
+  ["rejected", "Từ chối", "danger"],
+]);
+export const RETURN_RESOLUTION = e([
+  ["offset_debt", "Trừ công nợ", "info"],
+  ["refund", "Hoàn tiền", "warning"],
+  ["exchange", "Đổi hàng", "secondary"],
+]);
+export const COLLECTION_NOTE = e([
+  ["call", "Gọi điện", "info"],
+  ["meeting", "Gặp trực tiếp", "secondary"],
+  ["reminder", "Gửi nhắc", "warning"],
+  ["escalate", "Báo cấp trên", "danger"],
+  ["auto", "Hệ thống tự nhắc", "secondary"],
+]);
+export const ACTIVITY_TYPE = e([
+  ["call", "Gọi điện", "info"],
+  ["meeting", "Gặp mặt", "violet"],
+  ["task", "Việc cần làm", "secondary"],
+  ["email", "Email", "secondary"],
+  ["visit", "Ghé thăm", "success"],
+]);
+export const ACTIVITY_STATUS = e([
+  ["planned", "Chưa làm", "warning"],
+  ["done", "Đã xong", "success"],
+  ["cancelled", "Đã hủy", "danger"],
+]);
+export const PRIORITY = e([
+  ["low", "Thấp", "secondary"],
+  ["normal", "Thường", "info"],
+  ["high", "Cao", "danger"],
+]);
+export const RFM_SEGMENT = e([
+  ["best", "Khách tốt nhất", "success"],
+  ["new", "Khách mới", "info"],
+  ["regular", "Khách thường", "secondary"],
+  ["at_risk", "Có nguy cơ rời", "warning"],
+  ["dormant", "Ngủ đông", "danger"],
+]);
+export const LOYALTY_TYPE = e([
+  ["earn", "Cộng điểm", "success"],
+  ["redeem", "Đổi điểm", "info"],
+  ["reverse", "Trừ do trả hàng", "warning"],
+  ["expire", "Hết hạn", "secondary"],
+  ["adjust", "Điều chỉnh", "violet"],
+]);
+export const COMMISSION_PERIOD_STATUS = e([
+  ["open", "Đang tạm tính", "secondary"],
+  ["locked", "Đã khóa, chờ xác nhận", "warning"],
+  ["approved", "Đã duyệt", "success"],
+  ["exported", "Đã chuyển lương", "info"],
+]);
+export const COMMISSION_ENTRY_STATUS = e([
+  ["pending", "Chờ xác nhận", "warning"],
+  ["confirmed", "Đã xác nhận", "success"],
+  ["disputed", "Khiếu nại", "danger"],
+]);
+export const TARGET_METRIC = e([
+  ["booked", "Doanh số chốt", "info"],
+  ["revenue", "Doanh thu", "success"],
+  ["collection", "Tiền thu", "violet"],
+]);
+export const ROUTE_WEEKDAYS: [number, string][] = [
+  [1, "T2"],
+  [2, "T3"],
+  [3, "T4"],
+  [4, "T5"],
+  [5, "T6"],
+  [6, "T7"],
+  [7, "CN"],
+];
 export const opts = toOptions;

@@ -37,10 +37,12 @@ import {
   LockOpen,
   Trash2,
   Truck,
+  Wallet,
   XCircle,
 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import OrderFinanceTab from "./FinanceTab";
 
 const R = ROUTES.MAIN.SALES.children.SALES_ORDER;
 
@@ -376,6 +378,12 @@ export default function DetailOrderPage() {
           )}
         </div>
       ),
+    },
+    {
+      key: "finance",
+      title: "Hóa đơn, thu tiền & hoa hồng",
+      icon: <Wallet className="size-3.5" />,
+      content: <OrderFinanceTab order={o} />,
     },
     {
       key: "logs",

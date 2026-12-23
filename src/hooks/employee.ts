@@ -96,6 +96,12 @@ export const useCreateEmployee = () => {
         title: "Thành công",
         timeout: 3000,
       });
+      const acc = (res as any)?.data;
+      if (acc?.tempPassword)
+        window.prompt(
+          `Tài khoản ${acc.username} đã tạo. Sao chép mật khẩu tạm dưới đây và gửi riêng cho nhân viên; lần đầu đăng nhập phải đổi mật khẩu.`,
+          acc.tempPassword,
+        );
       router.back();
     },
     onError: (error: Error) => {

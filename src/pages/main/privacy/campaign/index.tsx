@@ -38,6 +38,7 @@ export default function CampaignListPage() {
     messageBody: "",
     endDate: "",
     budget: "",
+    objective: "",
   });
   const act = useAct(
     [[EP.PAGINATION]],
@@ -134,6 +135,7 @@ export default function CampaignListPage() {
               messageBody: f.messageBody,
               endDate: f.endDate || undefined,
               budget: f.budget ? Number(f.budget) : undefined,
+              objective: f.objective || undefined,
             },
           })
         }
@@ -160,7 +162,10 @@ export default function CampaignListPage() {
               onChange={(e) => setF({ ...f, endDate: e.target.value })}
             />
           </Field>
-          <Field label="Ngân sách">
+          <Field
+            label="Ngân sách"
+            hint="Có ngân sách thì giám đốc phải duyệt trước khi gửi"
+          >
             <Input
               type="number"
               value={f.budget}
@@ -168,6 +173,12 @@ export default function CampaignListPage() {
             />
           </Field>
         </div>
+        <Field label="Mục tiêu đo lường" hint="Ví dụ: 50 tiềm năng mới, 10 đơn">
+          <Input
+            value={f.objective}
+            onChange={(e) => setF({ ...f, objective: e.target.value })}
+          />
+        </Field>
         <Field
           label="Nội dung tin"
           required

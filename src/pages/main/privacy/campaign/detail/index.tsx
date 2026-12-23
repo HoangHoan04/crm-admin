@@ -110,9 +110,45 @@ export default function CampaignDetailPage() {
                 >
                   <UserPlus className="size-3.5" /> Thêm người nhận
                 </Button>
+                {Number(c.budget) > 0 && !c.approvedAt && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      act.mutate({
+                        method: "put",
+                        url: EP.ACTION(id, "approve"),
+                      })
+                    }
+                  >
+                    <CheckCircle2 className="size-3.5" /> Duyệt ngân sách
+                  </Button>
+                )}
                 <Button
                   size="sm"
-                  disabled={!c.stats.pending || run.isLoading}
+                  variant="outline"
+                  onClick={() => {
+                    const v = prompt(
+                      "Chi phí thực tế lũy kế (đồng)",
+                      String(Number(c.actualCost ?? 0)),
+                    );
+                    if (v !== null && v !== "" && !Number.isNaN(Number(v)))
+                      act.mutate({
+                        method: "put",
+                        url: EP.ACTION(id, "cost"),
+                        body: { actualCost: Number(v) },
+                      });
+                  }}
+                >
+                  Ghi chi phí
+                </Button>
+                <Button
+                  size="sm"
+                  disabled={
+                    !c.stats.pending ||
+                    run.isLoading ||
+                    (Number(c.budget) > 0 && !c.approvedAt)
+                  }
                   onClick={() =>
                     run.mutate({ method: "put", url: EP.ACTION(id, "run") })
                   }
@@ -148,6 +184,18 @@ export default function CampaignDetailPage() {
             <InfoItem label="Kênh" value={MSG_CHANNEL[c.channel]?.name} />
             <InfoItem label="Kết thúc" value={dmy(c.endDate)} />
             <InfoItem label="Ngân sách" value={money(c.budget)} />
+            <InfoItem label="Chi phí thực" value={money(c.actualCost)} />
+            <InfoItem
+              label="Duyệt ngân sách"
+              value={
+                c.approvedAt
+                  ? `${c.approvedByName} · ${dmy(c.approvedAt)}`
+                  : Number(c.budget) > 0
+                    ? "Chưa duyệt — chưa được gửi"
+                    : "Không cần"
+              }
+            />
+            <InfoItem label="Mục tiêu" value={c.objective ?? "—"} />
             <InfoItem label="Phụ trách" value={c.ownerEmployee?.fullName} />
             <div className="col-span-full rounded-md bg-muted p-3 text-sm whitespace-pre-wrap">
               {c.messageBody}

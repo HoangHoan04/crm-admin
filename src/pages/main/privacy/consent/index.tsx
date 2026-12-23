@@ -40,7 +40,9 @@ export default function ConsentPage() {
   const sum = sumRes?.data;
   const [dlg, setDlg] = useState<"grant" | "revoke" | null>(null);
   const [hist, setHist] = useState<any>(null);
-  const { data: evRes } = useGet<{ data: any[] }>(hist ? EP.HISTORY(hist.id) : null);
+  const { data: evRes } = useGet<{ data: any[] }>(
+    hist ? EP.HISTORY(hist.id) : null,
+  );
   const events = evRes?.data;
   const count = (ch: string, st: string) =>
     sum?.find(

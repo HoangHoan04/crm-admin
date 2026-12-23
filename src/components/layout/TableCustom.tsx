@@ -184,7 +184,7 @@ function PageSizeSelect({
 }
 
 function TableCustom<T extends Record<string, any>>({
-  id = "custom-table",
+  id: idProp,
   data = [],
   columns: initialColumns,
   loading = false,
@@ -221,6 +221,9 @@ function TableCustom<T extends Record<string, any>>({
   const [density, setDensity] = useState<"small" | "normal" | "large">(size);
   const [draggedField, setDraggedField] = useState<string | null>(null);
   const [showConfig, setShowConfig] = useState(false);
+  // Mỗi bảng lưu thứ tự/ẩn cột riêng; không truyền id thì lấy theo tập cột để các bảng không ghi đè nhau.
+  const id =
+    idProp ?? `custom-table:${initialColumns.map((c) => c.field).join(",")}`;
   const [columnOrder, setColumnOrder] = useState<string[]>(() => {
     const saved = localStorage.getItem(`${id}_column_order`);
     if (saved) {

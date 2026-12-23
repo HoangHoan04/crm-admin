@@ -35,6 +35,8 @@ import { opportunityHooks } from "@/hooks/opportunity";
 import { CustomerCreditTab } from "./CreditTab";
 import { CustomerTicketsTab } from "./TicketsTab";
 import { CustomerPrivacyTab } from "./PrivacyTab";
+import CustomerReceivableTab from "./ReceivableTab";
+import { ActivityDialog, ActivityList } from "@/pages/main/engagement/activity";
 import {
   ArrowLeft,
   Ban,
@@ -103,6 +105,7 @@ export default function DetailCustomerPage() {
     id ? { skip: 0, take: 100, where: { customerId: id } } : undefined,
   );
   const [dialog, setDialog] = useState<null | "owner" | "contact">(null);
+  const [newAct, setNewAct] = useState(false);
   const [editingContact, setEditingContact] = useState<
     ContactDto | undefined
   >();
@@ -367,6 +370,35 @@ export default function DetailCustomerPage() {
       title: "Công nợ & đơn hàng",
       icon: <Wallet className="size-3.5" />,
       content: <CustomerCreditTab customerId={data.id} />,
+    },
+    {
+      key: "receivable",
+      title: "Thu tiền & điểm",
+      icon: <Wallet className="size-3.5" />,
+      content: (
+        <CustomerReceivableTab customer={{ id: data.id, name: data.name }} />
+      ),
+    },
+    {
+      key: "activities",
+      title: "Hoạt động",
+      icon: <History className="size-3.5" />,
+      content: (
+        <div className="flex flex-col gap-2">
+          <div>
+            <Button size="sm" onClick={() => setNewAct(true)}>
+              Thêm hoạt động
+            </Button>
+          </div>
+          <ActivityList where={{ customerId: data.id }} />
+          {newAct && (
+            <ActivityDialog
+              customer={{ id: data.id, name: data.name }}
+              onClose={() => setNewAct(false)}
+            />
+          )}
+        </div>
+      ),
     },
     {
       key: "tickets",
