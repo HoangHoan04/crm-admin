@@ -21,10 +21,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useReasonOptions, useSalesStageOptions } from "@/hooks/catalog";
 import { opportunityHooks, useOpportunityActions } from "@/hooks/opportunity";
+import { quotationHooks } from "@/hooks/sales";
+import { QUOTATION_STATUS } from "@/common/enums";
 import {
   ArrowLeft,
   CalendarClock,
   Edit,
+  FilePlus2,
   History,
   Info,
   RotateCcw,
@@ -47,6 +50,9 @@ export default function DetailOpportunityPage() {
   const { data: lostReasons } = useReasonOptions("opportunity_lost");
   const a = useOpportunityActions();
   const [dialog, setDialog] = useState<DialogKey | null>(null);
+  const quotes = quotationHooks.usePagination(
+    id ? { skip: 0, take: 20, where: { opportunityId: id } } : undefined,
+  );
 
   if (isLoading) return <BaseView isLoading />;
   if (!data)
@@ -231,6 +237,19 @@ export default function DetailOpportunityPage() {
                   </Button>
                 )}
                 {open && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      navigate(
+                        `${ROUTES.MAIN.SALES.children.QUOTATION.children.ADD.path}?opportunityId=${data.id}`,
+                      )
+                    }
+                  >
+                    <FilePlus2 className="size-3.5" /> Tạo báo giá
+                  </Button>
+                )}
+                {open && (
                   <Button size="sm" onClick={() => setDialog("won")}>
                     <Trophy className="size-3.5" /> Chốt thắng
                   </Button>
@@ -334,6 +353,43 @@ export default function DetailOpportunityPage() {
               )}
               {data.closedAt && (
                 <InfoItem label="Đóng lúc" value={dmyhm(data.closedAt)} />
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">
+                Báo giá ({quotes.total})
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-2">
+              {quotes.data.map((q) => (
+                <button
+                  key={q.id}
+                  className="flex items-center justify-between rounded-md border p-2 text-left text-sm hover:border-primary"
+                  onClick={() =>
+                    navigate(
+                      ROUTES.MAIN.SALES.children.QUOTATION.children.DETAIL.path.replace(
+                        ":id",
+                        q.id,
+                      ),
+                    )
+                  }
+                >
+                  <span>
+                    {q.code} lần {q.revision} · hiệu lực đến {dmy(q.validUntil)}
+                  </span>
+                  <span className="flex items-center gap-2">
+                    {money(q.grandTotal)}{" "}
+                    <CrmTag items={QUOTATION_STATUS} code={q.status} />
+                  </span>
+                </button>
+              ))}
+              {!quotes.data.length && (
+                <p className="text-sm text-muted-foreground">
+                  Chưa có báo giá.
+                </p>
               )}
             </CardContent>
           </Card>

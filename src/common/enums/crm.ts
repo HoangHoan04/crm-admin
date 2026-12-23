@@ -111,6 +111,82 @@ export const STAGE_TYPE: Record<string, EnumItem> = {
   lost: { code: "lost", name: "Thua", severity: "danger" },
 };
 
+export const QUOTATION_STATUS: Record<string, EnumItem> = {
+  draft: { code: "draft", name: "Nháp", severity: "secondary" },
+  pending: { code: "pending", name: "Chờ duyệt", severity: "warning" },
+  approved: { code: "approved", name: "Đã duyệt", severity: "info" },
+  sent: { code: "sent", name: "Đã gửi khách", severity: "info" },
+  accepted: { code: "accepted", name: "Khách chấp nhận", severity: "success" },
+  rejected: { code: "rejected", name: "Khách từ chối", severity: "danger" },
+  expired: { code: "expired", name: "Hết hạn", severity: "danger" },
+  superseded: {
+    code: "superseded",
+    name: "Đã thay bằng bản mới",
+    severity: "secondary",
+  },
+};
+
+export const ORDER_STATUS: Record<string, EnumItem> = {
+  draft: { code: "draft", name: "Nháp", severity: "secondary" },
+  confirmed: { code: "confirmed", name: "Đã xác nhận", severity: "info" },
+  in_progress: { code: "in_progress", name: "Đang giao", severity: "info" },
+  completed: { code: "completed", name: "Hoàn thành", severity: "success" },
+  on_hold: { code: "on_hold", name: "Tạm giữ", severity: "warning" },
+  closed: { code: "closed", name: "Đã đóng", severity: "secondary" },
+  cancelled: { code: "cancelled", name: "Đã hủy", severity: "danger" },
+};
+
+export const DELIVERY_STATUS: Record<string, EnumItem> = {
+  none: { code: "none", name: "Chưa giao", severity: "secondary" },
+  partial: { code: "partial", name: "Giao một phần", severity: "warning" },
+  full: { code: "full", name: "Đã giao đủ", severity: "success" },
+};
+
+export const HOLD_REASON: Record<string, EnumItem> = {
+  credit_limit: {
+    code: "credit_limit",
+    name: "Vượt hạn mức nợ",
+    severity: "warning",
+  },
+  overdue: { code: "overdue", name: "Nợ quá hạn", severity: "warning" },
+  price_floor: {
+    code: "price_floor",
+    name: "Dưới giá sàn",
+    severity: "warning",
+  },
+  stock: { code: "stock", name: "Thiếu hàng", severity: "warning" },
+};
+
+export const CREDIT_CONTROL: Record<string, EnumItem> = {
+  block: { code: "block", name: "Tạm giữ đơn", severity: "danger" },
+  warn: { code: "warn", name: "Chỉ cảnh báo", severity: "warning" },
+  allow: { code: "allow", name: "Không kiểm tra", severity: "secondary" },
+};
+
+export const DUE_BASIS: Record<string, EnumItem> = {
+  order_date: {
+    code: "order_date",
+    name: "Từ ngày đặt hàng",
+    severity: "secondary",
+  },
+  invoice_date: {
+    code: "invoice_date",
+    name: "Từ ngày hóa đơn",
+    severity: "secondary",
+  },
+  delivery_date: {
+    code: "delivery_date",
+    name: "Từ ngày giao hàng",
+    severity: "secondary",
+  },
+};
+
+export const PRICE_LIST_STATUS: Record<string, EnumItem> = {
+  draft: { code: "draft", name: "Nháp", severity: "secondary" },
+  approved: { code: "approved", name: "Đã duyệt", severity: "success" },
+  expired: { code: "expired", name: "Hết hiệu lực", severity: "danger" },
+};
+
 export const ACTIVE_FILTER = [
   { label: "Đang sử dụng", value: true },
   { label: "Ngừng sử dụng", value: false },
@@ -128,6 +204,11 @@ export const crmOptions = {
   leadChannel: toOptions(LEAD_CHANNEL),
   reasonAppliesTo: toOptions(REASON_APPLIES_TO),
   stageType: toOptions(STAGE_TYPE),
+  quotationStatus: toOptions(QUOTATION_STATUS),
+  orderStatus: toOptions(ORDER_STATUS),
+  deliveryStatus: toOptions(DELIVERY_STATUS),
+  priceListStatus: toOptions(PRICE_LIST_STATUS),
+  creditControl: toOptions(CREDIT_CONTROL),
 };
 
 /** Dùng cho FormCustom (options dạng {id, name}). */

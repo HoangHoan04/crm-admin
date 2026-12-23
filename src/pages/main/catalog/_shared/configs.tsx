@@ -1,12 +1,14 @@
 import { ROUTES } from "@/common/constants";
 import {
+  DUE_BASIS,
   enumLabel,
   LEAD_CHANNEL,
   REASON_APPLIES_TO,
   STAGE_TYPE,
   toFormOptions,
 } from "@/common/enums";
-import { CrmTag, percent } from "@/components/crm";
+import { CrmTag, money, percent } from "@/components/crm";
+import { paymentTermHooks, productHooks } from "@/hooks/sales";
 import { useEmployeeSelectBox } from "@/hooks/employee";
 import {
   customerGroupHooks,
@@ -180,5 +182,133 @@ export const salesStageConfig: CatalogConfig = {
     stageOrder: v.stageOrder !== undefined ? Number(v.stageOrder) : undefined,
     probability:
       v.probability !== undefined ? Number(v.probability) : undefined,
+  }),
+};
+
+export const productConfig: CatalogConfig = {
+  noun: "hàng hóa",
+  entityType: "ProductEntity",
+  routes: ROUTES.MAIN.PRICING.children.PRODUCT,
+  hooks: productHooks,
+  extraColumns: [
+    { field: "uomCode", header: "ĐVT", width: 90 },
+    {
+      field: "vatRate",
+      header: "Thuế GTGT",
+      width: 110,
+      align: "right",
+      body: (r: any) => percent(r.vatRate),
+    },
+    {
+      field: "standardCost",
+      header: "Giá vốn",
+      width: 150,
+      align: "right",
+      body: (r: any) => money(r.standardCost),
+    },
+  ],
+  useExtraFields: () => [
+    {
+      name: "uomCode",
+      label: "Đơn vị tính",
+      type: "input",
+      required: true,
+      maxLength: 50,
+      placeholder: "Cái, Bộ, Hộp…",
+    },
+    {
+      name: "vatRate",
+      label: "Thuế GTGT (%)",
+      type: "number",
+      required: true,
+      min: 0,
+      max: 100,
+    },
+    {
+      name: "standardCost",
+      label: "Giá vốn chuẩn (₫)",
+      type: "number",
+      min: 0,
+    },
+  ],
+  extraInfo: (r: any) => [
+    { label: "Đơn vị tính", value: r.uomCode },
+    { label: "Thuế GTGT", value: percent(r.vatRate) },
+    { label: "Giá vốn chuẩn", value: money(r.standardCost) },
+  ],
+  defaultValues: { vatRate: 10 } as any,
+  toPayload: (v) => ({
+    ...v,
+    vatRate:
+      v.vatRate !== undefined && v.vatRate !== ""
+        ? Number(v.vatRate)
+        : undefined,
+    standardCost:
+      v.standardCost !== undefined && v.standardCost !== ""
+        ? Number(v.standardCost)
+        : undefined,
+  }),
+};
+
+export const paymentTermConfig: CatalogConfig = {
+  noun: "điều khoản thanh toán",
+  entityType: "PaymentTermEntity",
+  routes: ROUTES.MAIN.PRICING.children.PAYMENT_TERM,
+  hooks: paymentTermHooks,
+  extraColumns: [
+    {
+      field: "depositPercent",
+      header: "Đặt cọc",
+      width: 100,
+      align: "right",
+      body: (r: any) => percent(r.depositPercent),
+    },
+    { field: "creditDays", header: "Số ngày nợ", width: 110, align: "right" },
+    {
+      field: "dueBasis",
+      header: "Tính hạn",
+      width: 170,
+      body: (r: any) => enumLabel(DUE_BASIS, r.dueBasis),
+    },
+  ],
+  useExtraFields: () => [
+    {
+      name: "depositPercent",
+      label: "Đặt cọc (%)",
+      type: "number",
+      required: true,
+      min: 0,
+      max: 100,
+    },
+    {
+      name: "creditDays",
+      label: "Số ngày nợ",
+      type: "number",
+      required: true,
+      min: 0,
+    },
+    {
+      name: "dueBasis",
+      label: "Tính hạn từ",
+      type: "select",
+      required: true,
+      options: toFormOptions(DUE_BASIS),
+    },
+  ],
+  extraInfo: (r: any) => [
+    { label: "Đặt cọc", value: percent(r.depositPercent) },
+    { label: "Số ngày nợ", value: r.creditDays },
+    { label: "Tính hạn", value: enumLabel(DUE_BASIS, r.dueBasis) },
+  ],
+  defaultValues: {
+    depositPercent: 0,
+    creditDays: 30,
+    dueBasis: "invoice_date",
+  } as any,
+  toPayload: (v) => ({
+    ...v,
+    depositPercent:
+      v.depositPercent !== undefined ? Number(v.depositPercent) : undefined,
+    creditDays: v.creditDays !== undefined ? Number(v.creditDays) : undefined,
   }),
 };

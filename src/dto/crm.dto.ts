@@ -234,3 +234,262 @@ export interface ForecastResult {
   months: ForecastBucket[];
   total: ForecastBucket;
 }
+
+// ---------- CRM-05: bán hàng ----------
+export interface ProductOption extends SelectOption {
+  code: string;
+  name: string;
+  uomCode: string;
+  vatRate: string | number;
+  standardCost?: string | number;
+}
+
+export interface ApprovalRuleDto {
+  id?: string;
+  level: number;
+  name: string;
+  maxDiscountPercent: number | string;
+  approverRoleCode?: string | null;
+}
+
+export interface PriceListItemDto {
+  id?: string;
+  productId: string;
+  uomCode?: string;
+  minQty?: number | string;
+  unitPrice: number | string;
+  floorPrice?: number | string | null;
+  product?: { code: string; name: string; uomCode: string };
+}
+
+export interface PriceListDto extends BaseDto {
+  code: string;
+  name: string;
+  currency: string;
+  validFrom: string;
+  validTo?: string | null;
+  customerGroupId?: string | null;
+  customerId?: string | null;
+  status: string;
+  approvedAt?: string;
+  customer?: CustomerDto;
+  customerGroup?: CatalogDto;
+  items?: PriceListItemDto[];
+}
+
+export interface SavePriceListDto {
+  code?: string;
+  name: string;
+  validFrom: string;
+  validTo?: string;
+  customerGroupId?: string;
+  customerId?: string;
+  items: PriceListItemDto[];
+}
+
+export interface CreditSummaryDto {
+  credit: {
+    creditLimit: string;
+    controlLevel: string;
+    effectiveFrom: string;
+    maxOverdueDays: number;
+  } | null;
+  exposure: number;
+  available: number | null;
+  history?: {
+    id: string;
+    creditLimit: string;
+    controlLevel: string;
+    effectiveFrom: string;
+    approvedBy: string;
+  }[];
+}
+
+export interface DocLineInput {
+  productId: string;
+  description?: string;
+  qty: number;
+  listPrice?: number;
+  lineDiscountPercent?: number;
+  taxRate?: number;
+  overDeliveryPercent?: number;
+}
+
+export interface QuotationLineDto extends BaseDto {
+  lineNo: number;
+  productId: string;
+  description: string;
+  uomCode: string;
+  qty: string | number;
+  listPrice: string | number;
+  floorPrice?: string | number | null;
+  lineDiscountPercent: string | number;
+  lineAmount: string | number;
+  allocatedOrderDiscount: string | number;
+  netAmount: string | number;
+  taxRate: string | number;
+  taxAmount: string | number;
+  product?: { code: string; name: string };
+}
+
+export interface ApprovalLogDto {
+  id: string;
+  action: string;
+  stepNo: number;
+  actorName?: string;
+  actedAt: string;
+  comment?: string;
+}
+
+export interface QuotationDto extends BaseDto {
+  code: string;
+  revision: number;
+  supersedesId?: string;
+  opportunityId?: string;
+  customerId: string;
+  contactId?: string;
+  ownerEmployeeId: string;
+  quoteDate: string;
+  validUntil: string;
+  status: string;
+  grossAmount: string | number;
+  lineDiscountAmount: string | number;
+  orderDiscountPercent: string | number;
+  orderDiscountAmount: string | number;
+  netAmount: string | number;
+  taxAmount: string | number;
+  grandTotal: string | number;
+  totalDiscountPercent: string | number;
+  belowFloor: boolean;
+  requiredApprovalLevel: number;
+  requiredApprover?: string | null;
+  marginPercent?: number | null;
+  note?: string;
+  terms?: string;
+  customer?: CustomerDto;
+  contact?: ContactDto;
+  opportunity?: OpportunityDto;
+  ownerEmployee?: EmployeeRef;
+  lines?: QuotationLineDto[];
+  approvals?: ApprovalLogDto[];
+  revisions?: {
+    id: string;
+    revision: number;
+    status: string;
+    grandTotal: string;
+  }[];
+}
+
+export interface SaveQuotationDto {
+  opportunityId?: string;
+  customerId?: string;
+  contactId?: string;
+  quoteDate?: string;
+  validUntil: string;
+  orderDiscountPercent?: number;
+  note?: string;
+  terms?: string;
+  lines: DocLineInput[];
+}
+
+export interface QuotationPreview {
+  grossAmount: number;
+  lineDiscountAmount: number;
+  orderDiscountAmount: number;
+  netAmount: number;
+  taxAmount: number;
+  grandTotal: number;
+  totalDiscountPercent: number;
+  belowFloor: boolean;
+  requiredApprovalLevel: number;
+  lines: {
+    listPrice: number;
+    floorPrice?: number | null;
+    taxRate: number;
+    netAmount: number;
+    effectiveUnitPrice: number;
+    belowFloor: boolean;
+  }[];
+}
+
+export interface QuotationFilterDto {
+  keyword?: string;
+  status?: string;
+  customerId?: string;
+  opportunityId?: string;
+  ownerEmployeeId?: string;
+  awaitingMyApproval?: boolean;
+}
+
+export interface SalesOrderLineDto extends BaseDto {
+  lineNo: number;
+  productId: string;
+  description: string;
+  uomCode: string;
+  qty: string | number;
+  listPrice: string | number;
+  unitPrice: string | number;
+  discountAmount: string | number;
+  netAmount: string | number;
+  taxRate: string | number;
+  taxAmount: string | number;
+  deliveredQty: string | number;
+  overDeliveryPercent: string | number;
+  product?: { code: string; name: string };
+}
+
+export interface SalesOrderDto extends BaseDto {
+  code: string;
+  channel: string;
+  customerId: string;
+  contactId?: string;
+  quotationId?: string;
+  opportunityId?: string;
+  ownerEmployeeId: string;
+  orderDate: string;
+  expectedDeliveryDate?: string;
+  shipToAddress?: string;
+  paymentTermId?: string;
+  status: string;
+  holdReason?: string;
+  holdNote?: string;
+  deliveryStatus: string;
+  billingStatus: string;
+  grossAmount: string | number;
+  discountAmount: string | number;
+  netAmount: string | number;
+  taxAmount: string | number;
+  grandTotal: string | number;
+  depositAmount: string | number;
+  closeReason?: string;
+  note?: string;
+  customer?: CustomerDto;
+  contact?: ContactDto;
+  quotation?: QuotationDto;
+  ownerEmployee?: EmployeeRef;
+  paymentTerm?: CatalogDto & { depositPercent: string; creditDays: number };
+  lines?: SalesOrderLineDto[];
+  approvals?: ApprovalLogDto[];
+  credit?: CreditSummaryDto;
+}
+
+export interface SaveOrderDto {
+  customerId: string;
+  contactId?: string;
+  opportunityId?: string;
+  orderDate?: string;
+  expectedDeliveryDate?: string;
+  shipToAddress?: string;
+  paymentTermId?: string;
+  orderDiscountPercent?: number;
+  note?: string;
+  lines: DocLineInput[];
+}
+
+export interface OrderFilterDto {
+  keyword?: string;
+  status?: string;
+  customerId?: string;
+  ownerEmployeeId?: string;
+  deliveryStatus?: string;
+}

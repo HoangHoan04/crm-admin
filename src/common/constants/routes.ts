@@ -4,6 +4,7 @@ import {
   ListChecks,
   Settings,
   Shield,
+  Tags,
   Target,
   Users,
 } from "lucide-react";
@@ -88,6 +89,56 @@ export const ROUTES = {
             },
           },
         },
+        QUOTATION: {
+          key: "QUOTATION",
+          label: "Báo giá",
+          path: "/sales/quotations",
+          children: {
+            ADD: {
+              key: "ADD_QUOTATION",
+              label: "Thêm báo giá",
+              path: "/sales/quotations/add",
+              isShow: false,
+            },
+            EDIT: {
+              key: "EDIT_QUOTATION",
+              label: "Sửa báo giá",
+              path: "/sales/quotations/edit/:id",
+              isShow: false,
+            },
+            DETAIL: {
+              key: "DETAIL_QUOTATION",
+              label: "Chi tiết báo giá",
+              path: "/sales/quotations/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+        SALES_ORDER: {
+          key: "SALES_ORDER",
+          label: "Đơn hàng",
+          path: "/sales/orders",
+          children: {
+            ADD: {
+              key: "ADD_SALES_ORDER",
+              label: "Thêm đơn hàng",
+              path: "/sales/orders/add",
+              isShow: false,
+            },
+            EDIT: {
+              key: "EDIT_SALES_ORDER",
+              label: "Sửa đơn hàng",
+              path: "/sales/orders/edit/:id",
+              isShow: false,
+            },
+            DETAIL: {
+              key: "DETAIL_SALES_ORDER",
+              label: "Chi tiết đơn hàng",
+              path: "/sales/orders/detail/:id",
+              isShow: false,
+            },
+          },
+        },
         FORECAST: {
           key: "FORECAST",
           label: "Dự báo doanh số",
@@ -126,6 +177,95 @@ export const ROUTES = {
               isShow: false,
             },
           },
+        },
+      },
+    },
+
+    PRICING: {
+      key: "PRICING",
+      label: "Hàng hóa & giá",
+      icon: Tags,
+      path: "/pricing",
+      children: {
+        PRODUCT: {
+          key: "PRODUCT",
+          label: "Hàng hóa",
+          path: "/pricing/products",
+          children: {
+            ADD: {
+              key: "ADD_PRODUCT",
+              label: "Thêm hàng hóa",
+              path: "/pricing/products/add",
+              isShow: false,
+            },
+            EDIT: {
+              key: "EDIT_PRODUCT",
+              label: "Sửa hàng hóa",
+              path: "/pricing/products/edit/:id",
+              isShow: false,
+            },
+            DETAIL: {
+              key: "DETAIL_PRODUCT",
+              label: "Chi tiết hàng hóa",
+              path: "/pricing/products/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+        PRICE_LIST: {
+          key: "PRICE_LIST",
+          label: "Bảng giá",
+          path: "/pricing/price-lists",
+          children: {
+            ADD: {
+              key: "ADD_PRICE_LIST",
+              label: "Thêm bảng giá",
+              path: "/pricing/price-lists/add",
+              isShow: false,
+            },
+            EDIT: {
+              key: "EDIT_PRICE_LIST",
+              label: "Sửa bảng giá",
+              path: "/pricing/price-lists/edit/:id",
+              isShow: false,
+            },
+            DETAIL: {
+              key: "DETAIL_PRICE_LIST",
+              label: "Chi tiết bảng giá",
+              path: "/pricing/price-lists/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+        PAYMENT_TERM: {
+          key: "PAYMENT_TERM",
+          label: "Điều khoản thanh toán",
+          path: "/pricing/payment-terms",
+          children: {
+            ADD: {
+              key: "ADD_PAYMENT_TERM",
+              label: "Thêm điều khoản",
+              path: "/pricing/payment-terms/add",
+              isShow: false,
+            },
+            EDIT: {
+              key: "EDIT_PAYMENT_TERM",
+              label: "Sửa điều khoản",
+              path: "/pricing/payment-terms/edit/:id",
+              isShow: false,
+            },
+            DETAIL: {
+              key: "DETAIL_PAYMENT_TERM",
+              label: "Chi tiết điều khoản",
+              path: "/pricing/payment-terms/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+        APPROVAL_RULES: {
+          key: "APPROVAL_RULES",
+          label: "Ma trận duyệt chiết khấu",
+          path: "/pricing/approval-rules",
         },
       },
     },

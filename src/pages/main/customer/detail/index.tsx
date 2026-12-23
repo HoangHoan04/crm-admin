@@ -32,6 +32,7 @@ import {
 } from "@/hooks/customer";
 import { useEmployeeSelectBox } from "@/hooks/employee";
 import { opportunityHooks } from "@/hooks/opportunity";
+import { CustomerCreditTab } from "./CreditTab";
 import {
   ArrowLeft,
   Ban,
@@ -45,6 +46,7 @@ import {
   Trash2,
   UserCog,
   Users,
+  Wallet,
 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -355,6 +357,12 @@ export default function DetailCustomerPage() {
           />
         </div>
       ),
+    },
+    {
+      key: "credit",
+      title: "Công nợ & đơn hàng",
+      icon: <Wallet className="size-3.5" />,
+      content: <CustomerCreditTab customerId={data.id} />,
     },
     {
       key: "logs",

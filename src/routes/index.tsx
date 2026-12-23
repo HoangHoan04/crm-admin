@@ -49,6 +49,27 @@ import AppSettingPage from "@/pages/main/settings/app-setting";
 import AddAppSettingPage from "@/pages/main/settings/app-setting/add";
 import EditAppSettingPage from "@/pages/main/settings/app-setting/edit";
 import DetailAppSettingPage from "@/pages/main/settings/app-setting/detail";
+import QuotationListPage from "@/pages/main/sales/quotation";
+import QuotationAddPage from "@/pages/main/sales/quotation/add";
+import QuotationEditPage from "@/pages/main/sales/quotation/edit";
+import QuotationDetailPage from "@/pages/main/sales/quotation/detail";
+import SalesOrderListPage from "@/pages/main/sales/order";
+import SalesOrderAddPage from "@/pages/main/sales/order/add";
+import SalesOrderEditPage from "@/pages/main/sales/order/edit";
+import SalesOrderDetailPage from "@/pages/main/sales/order/detail";
+import ProductListPage from "@/pages/main/catalog/product";
+import ProductAddPage from "@/pages/main/catalog/product/add";
+import ProductEditPage from "@/pages/main/catalog/product/edit";
+import ProductDetailPage from "@/pages/main/catalog/product/detail";
+import PaymentTermListPage from "@/pages/main/catalog/payment-term";
+import PaymentTermAddPage from "@/pages/main/catalog/payment-term/add";
+import PaymentTermEditPage from "@/pages/main/catalog/payment-term/edit";
+import PaymentTermDetailPage from "@/pages/main/catalog/payment-term/detail";
+import PriceListListPage from "@/pages/main/pricing/price-list";
+import PriceListAddPage from "@/pages/main/pricing/price-list/add";
+import PriceListEditPage from "@/pages/main/pricing/price-list/edit";
+import PriceListDetailPage from "@/pages/main/pricing/price-list/detail";
+import ApprovalRulesPage from "@/pages/main/pricing/approval-rules";
 import NotFound from "@/pages/other/NotFound";
 import { Route, Routes } from "react-router-dom";
 import AuthBootstrap from "./AuthBootstrap";
@@ -300,6 +321,96 @@ export default function AppRoutes() {
                   .DETAIL_SETTING.path
               }
               element={<DetailAppSettingPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.QUOTATION.path}
+              element={<QuotationListPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.QUOTATION.children.ADD.path}
+              element={<QuotationAddPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.QUOTATION.children.EDIT.path}
+              element={<QuotationEditPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.QUOTATION.children.DETAIL.path}
+              element={<QuotationDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.SALES_ORDER.path}
+              element={<SalesOrderListPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.SALES_ORDER.children.ADD.path}
+              element={<SalesOrderAddPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.SALES_ORDER.children.EDIT.path}
+              element={<SalesOrderEditPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.SALES_ORDER.children.DETAIL.path}
+              element={<SalesOrderDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRICING.children.PRODUCT.path}
+              element={<ProductListPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRICING.children.PRODUCT.children.ADD.path}
+              element={<ProductAddPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRICING.children.PRODUCT.children.EDIT.path}
+              element={<ProductEditPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRICING.children.PRODUCT.children.DETAIL.path}
+              element={<ProductDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRICING.children.PAYMENT_TERM.path}
+              element={<PaymentTermListPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRICING.children.PAYMENT_TERM.children.ADD.path}
+              element={<PaymentTermAddPage />}
+            />
+            <Route
+              path={
+                ROUTES.MAIN.PRICING.children.PAYMENT_TERM.children.EDIT.path
+              }
+              element={<PaymentTermEditPage />}
+            />
+            <Route
+              path={
+                ROUTES.MAIN.PRICING.children.PAYMENT_TERM.children.DETAIL.path
+              }
+              element={<PaymentTermDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRICING.children.PRICE_LIST.path}
+              element={<PriceListListPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRICING.children.PRICE_LIST.children.ADD.path}
+              element={<PriceListAddPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRICING.children.PRICE_LIST.children.EDIT.path}
+              element={<PriceListEditPage />}
+            />
+            <Route
+              path={
+                ROUTES.MAIN.PRICING.children.PRICE_LIST.children.DETAIL.path
+              }
+              element={<PriceListDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRICING.children.APPROVAL_RULES.path}
+              element={<ApprovalRulesPage />}
             />
           </Route>
         </Route>
