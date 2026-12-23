@@ -76,6 +76,26 @@ import TicketDetailPage from "@/pages/main/support/ticket/detail";
 import SlaPolicyPage from "@/pages/main/support/sla-policy";
 import CalendarListPage from "@/pages/main/support/calendar";
 import CalendarDetailPage from "@/pages/main/support/calendar/detail";
+import ConsentPage from "@/pages/main/privacy/consent";
+import CampaignListPage from "@/pages/main/privacy/campaign";
+import CampaignDetailPage from "@/pages/main/privacy/campaign/detail";
+import MessageLogPage from "@/pages/main/privacy/message";
+import DncPage from "@/pages/main/privacy/dnc";
+import SendingRulePage from "@/pages/main/privacy/sending-rule";
+import DataRequestListPage from "@/pages/main/privacy/data-request";
+import DataRequestDetailPage from "@/pages/main/privacy/data-request/detail";
+import PosSellPage from "@/pages/main/channel/pos";
+import PosSaleListPage from "@/pages/main/channel/pos-sale";
+import PosShiftListPage from "@/pages/main/channel/pos-shift";
+import PosProfilePage from "@/pages/main/channel/pos-profile";
+import ShopListPage from "@/pages/main/channel/shop";
+import ShopDetailPage from "@/pages/main/channel/shop/detail";
+import MpOrderPage from "@/pages/main/channel/mp-order";
+import SettlementListPage from "@/pages/main/channel/settlement";
+import SettlementDetailPage from "@/pages/main/channel/settlement/detail";
+import DistributorListPage from "@/pages/main/channel/distributor";
+import DistributorDetailPage from "@/pages/main/channel/distributor/detail";
+import DistributorOrderPage from "@/pages/main/channel/distributor-order";
 import NotFound from "@/pages/other/NotFound";
 import { Route, Routes } from "react-router-dom";
 import AuthBootstrap from "./AuthBootstrap";
@@ -441,6 +461,96 @@ export default function AppRoutes() {
             <Route
               path={ROUTES.MAIN.SUPPORT.children.CALENDAR.children.DETAIL.path}
               element={<CalendarDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRIVACY.children.CONSENT.path}
+              element={<ConsentPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRIVACY.children.CAMPAIGN.path}
+              element={<CampaignListPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRIVACY.children.CAMPAIGN.children.DETAIL.path}
+              element={<CampaignDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRIVACY.children.MESSAGE_LOG.path}
+              element={<MessageLogPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRIVACY.children.DO_NOT_CONTACT.path}
+              element={<DncPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRIVACY.children.SENDING_RULE.path}
+              element={<SendingRulePage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRIVACY.children.DATA_REQUEST.path}
+              element={<DataRequestListPage />}
+            />
+            <Route
+              path={
+                ROUTES.MAIN.PRIVACY.children.DATA_REQUEST.children.DETAIL.path
+              }
+              element={<DataRequestDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CHANNEL.children.POS_SELL.path}
+              element={<PosSellPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CHANNEL.children.POS_SALE.path}
+              element={<PosSaleListPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CHANNEL.children.POS_SHIFT.path}
+              element={<PosShiftListPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CHANNEL.children.POS_PROFILE.path}
+              element={<PosProfilePage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CHANNEL.children.MARKETPLACE_SHOP.path}
+              element={<ShopListPage />}
+            />
+            <Route
+              path={
+                ROUTES.MAIN.CHANNEL.children.MARKETPLACE_SHOP.children.DETAIL
+                  .path
+              }
+              element={<ShopDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CHANNEL.children.MARKETPLACE_ORDER.path}
+              element={<MpOrderPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CHANNEL.children.MARKETPLACE_SETTLEMENT.path}
+              element={<SettlementListPage />}
+            />
+            <Route
+              path={
+                ROUTES.MAIN.CHANNEL.children.MARKETPLACE_SETTLEMENT.children
+                  .DETAIL.path
+              }
+              element={<SettlementDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CHANNEL.children.DISTRIBUTOR.path}
+              element={<DistributorListPage />}
+            />
+            <Route
+              path={
+                ROUTES.MAIN.CHANNEL.children.DISTRIBUTOR.children.DETAIL.path
+              }
+              element={<DistributorDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CHANNEL.children.DISTRIBUTOR_ORDER.path}
+              element={<DistributorOrderPage />}
             />
           </Route>
         </Route>

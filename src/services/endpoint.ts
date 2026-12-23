@@ -250,4 +250,113 @@ export const API_ENDPOINTS = {
     ACTION: (id: string, action: string) =>
       `/api/admin/tickets/${id}/${action}`,
   },
+  // CRM-07
+  CONSENT: {
+    PAGINATION: "/api/admin/consents/pagination",
+    SUMMARY: "/api/admin/consents/summary",
+    GRANT: "/api/admin/consents/grant",
+    REVOKE: "/api/admin/consents/revoke",
+    SUBJECT: (type: string, id: string) =>
+      `/api/admin/consents/subject/${type}/${id}`,
+    HISTORY: (id: string) => `/api/admin/consents/${id}/history`,
+  },
+  DNC: {
+    ROOT: "/api/admin/do-not-contact",
+    PAGINATION: "/api/admin/do-not-contact/pagination",
+    IMPORT: "/api/admin/do-not-contact/import",
+    DELETE: (id: string) => `/api/admin/do-not-contact/${id}`,
+  },
+  SENDING_RULE: { ROOT: "/api/admin/sending-rules" },
+  MESSAGE: {
+    CHECK: "/api/admin/messages/check",
+    SEND: "/api/admin/messages/send",
+    PAGINATION: "/api/admin/messages/pagination",
+  },
+  CAMPAIGN: {
+    ROOT: "/api/admin/campaigns",
+    PAGINATION: "/api/admin/campaigns/pagination",
+    DETAIL: (id: string) => `/api/admin/campaigns/${id}`,
+    MEMBERS: (id: string) => `/api/admin/campaigns/${id}/members`,
+    MEMBER_PAGINATION: (id: string) =>
+      `/api/admin/campaigns/${id}/members/pagination`,
+    ACTION: (id: string, a: string) => `/api/admin/campaigns/${id}/${a}`,
+  },
+  DATA_REQUEST: {
+    ROOT: "/api/admin/data-requests",
+    PAGINATION: "/api/admin/data-requests/pagination",
+    SUMMARY: "/api/admin/data-requests/summary",
+    DETAIL: (id: string) => `/api/admin/data-requests/${id}`,
+    ACTION: (id: string, a: string) => `/api/admin/data-requests/${id}/${a}`,
+  },
+  // CRM-08
+  POS_PROFILE: {
+    ROOT: "/api/admin/pos-profiles",
+    PAGINATION: "/api/admin/pos-profiles/pagination",
+    SELECT_BOX: "/api/admin/pos-profiles/select-box",
+    CREATE: "/api/admin/pos-profiles",
+    UPDATE: (id: string) => `/api/admin/pos-profiles/${id}`,
+    FIND_BY_ID: (id: string) => `/api/admin/pos-profiles/${id}`,
+    ACTIVATE: (id: string) => `/api/admin/pos-profiles/activate/${id}`,
+    DEACTIVATE: (id: string) => `/api/admin/pos-profiles/deactivate/${id}`,
+  },
+  POS_SHIFT: {
+    ROOT: "/api/admin/pos-shifts",
+    CURRENT: "/api/admin/pos-shifts/current",
+    OPEN: "/api/admin/pos-shifts/open",
+    CLOSE: "/api/admin/pos-shifts/close",
+    CASH_MOVE: "/api/admin/pos-shifts/cash-move",
+    PAGINATION: "/api/admin/pos-shifts/pagination",
+    DETAIL: (id: string) => `/api/admin/pos-shifts/${id}`,
+    APPROVE: (id: string) => `/api/admin/pos-shifts/${id}/approve`,
+  },
+  POS_SALE: {
+    ROOT: "/api/admin/pos-sales",
+    PAGINATION: "/api/admin/pos-sales/pagination",
+    DETAIL: (id: string) => `/api/admin/pos-sales/${id}`,
+    RETURN: (id: string) => `/api/admin/pos-sales/${id}/return`,
+    CANCEL: (id: string) => `/api/admin/pos-sales/${id}/cancel`,
+  },
+  MP_SHOP: {
+    ROOT: "/api/admin/marketplace-shops",
+    DETAIL: (id: string) => `/api/admin/marketplace-shops/${id}`,
+    MAPS: (id: string) => `/api/admin/marketplace-shops/${id}/maps`,
+    MAP: (id: string, mapId: string) =>
+      `/api/admin/marketplace-shops/${id}/maps/${mapId}`,
+    STOCK_PUSH: (id: string) => `/api/admin/marketplace-shops/${id}/stock-push`,
+  },
+  MP_ORDER: {
+    ROOT: "/api/admin/marketplace-orders",
+    PAGINATION: "/api/admin/marketplace-orders/pagination",
+    SUMMARY: "/api/admin/marketplace-orders/summary",
+    INGEST: "/api/admin/marketplace-orders/ingest",
+    STATUS: "/api/admin/marketplace-orders/status",
+    DETAIL: (id: string) => `/api/admin/marketplace-orders/${id}`,
+    RECEIVE_RETURN: (id: string) =>
+      `/api/admin/marketplace-orders/${id}/receive-return`,
+  },
+  MP_SETTLEMENT: {
+    ROOT: "/api/admin/marketplace-settlements",
+    PAGINATION: "/api/admin/marketplace-settlements/pagination",
+    DETAIL: (id: string) => `/api/admin/marketplace-settlements/${id}`,
+  },
+  DISTRIBUTOR: {
+    ROOT: "/api/admin/distributors",
+    SELECT_BOX: "/api/admin/distributors/select-box",
+    DETAIL: (id: string) => `/api/admin/distributors/${id}`,
+    OUTLETS: (id: string) => `/api/admin/distributors/${id}/outlets`,
+    END_OUTLET: (id: string) => `/api/admin/distributors/outlets/${id}/end`,
+    MOVES: (id: string) => `/api/admin/distributors/${id}/stock-moves`,
+    REPORT: (id: string, from: string, to: string) =>
+      `/api/admin/distributors/${id}/stock-report?from=${from}&to=${to}`,
+  },
+  DIST_ORDER: {
+    ROOT: "/api/admin/distributor-orders",
+    PAGINATION: "/api/admin/distributor-orders/pagination",
+    DISTRIBUTOR_OPTIONS: "/api/admin/distributor-orders/distributor-options",
+    OUTLET_OPTIONS: (id: string) =>
+      `/api/admin/distributor-orders/outlet-options/${id}`,
+    DETAIL: (id: string) => `/api/admin/distributor-orders/${id}`,
+    ACTION: (id: string, a: string) =>
+      `/api/admin/distributor-orders/${id}/${a}`,
+  },
 };

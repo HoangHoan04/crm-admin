@@ -34,6 +34,7 @@ import { useEmployeeSelectBox } from "@/hooks/employee";
 import { opportunityHooks } from "@/hooks/opportunity";
 import { CustomerCreditTab } from "./CreditTab";
 import { CustomerTicketsTab } from "./TicketsTab";
+import { CustomerPrivacyTab } from "./PrivacyTab";
 import {
   ArrowLeft,
   Ban,
@@ -49,6 +50,7 @@ import {
   Users,
   Wallet,
   Headset,
+  ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -371,6 +373,14 @@ export default function DetailCustomerPage() {
       title: "Chăm sóc",
       icon: <Headset className="size-3.5" />,
       content: <CustomerTicketsTab customerId={data.id} />,
+    },
+    {
+      key: "privacy",
+      title: "Dữ liệu cá nhân",
+      icon: <ShieldCheck className="size-3.5" />,
+      content: (
+        <CustomerPrivacyTab customer={{ id: data.id, name: data.name }} />
+      ),
     },
     {
       key: "logs",

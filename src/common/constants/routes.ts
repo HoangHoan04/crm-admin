@@ -1,5 +1,7 @@
 import {
   Building2,
+  ShieldCheck,
+  Store,
   Headset,
   Home,
   ListChecks,
@@ -224,6 +226,139 @@ export const ROUTES = {
               isShow: false,
             },
           },
+        },
+      },
+    },
+
+    PRIVACY: {
+      key: "PRIVACY",
+      label: "Dữ liệu cá nhân",
+      icon: ShieldCheck,
+      path: "/privacy",
+      children: {
+        CONSENT: {
+          key: "CONSENT",
+          label: "Sự đồng ý",
+          path: "/privacy/consents",
+        },
+        CAMPAIGN: {
+          key: "CAMPAIGN",
+          label: "Chiến dịch gửi tin",
+          path: "/privacy/campaigns",
+          children: {
+            DETAIL: {
+              key: "DETAIL_CAMPAIGN",
+              label: "Chi tiết chiến dịch",
+              path: "/privacy/campaigns/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+        MESSAGE_LOG: {
+          key: "MESSAGE_LOG",
+          label: "Nhật ký gửi tin",
+          path: "/privacy/messages",
+        },
+        DO_NOT_CONTACT: {
+          key: "DO_NOT_CONTACT",
+          label: "Không quảng cáo",
+          path: "/privacy/do-not-contact",
+        },
+        SENDING_RULE: {
+          key: "SENDING_RULE",
+          label: "Giới hạn gửi",
+          path: "/privacy/sending-rules",
+        },
+        DATA_REQUEST: {
+          key: "DATA_REQUEST",
+          label: "Yêu cầu dữ liệu",
+          path: "/privacy/data-requests",
+          children: {
+            DETAIL: {
+              key: "DETAIL_DATA_REQUEST",
+              label: "Chi tiết yêu cầu",
+              path: "/privacy/data-requests/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+      },
+    },
+
+    CHANNEL: {
+      key: "CHANNEL",
+      label: "Kênh bán",
+      icon: Store,
+      path: "/channels",
+      children: {
+        POS_SELL: {
+          key: "POS_SELL",
+          label: "Bán tại quầy",
+          path: "/channels/pos",
+        },
+        POS_SALE: {
+          key: "POS_SALE",
+          label: "Hóa đơn quầy",
+          path: "/channels/pos-sales",
+        },
+        POS_SHIFT: {
+          key: "POS_SHIFT",
+          label: "Ca bán",
+          path: "/channels/pos-shifts",
+        },
+        POS_PROFILE: {
+          key: "POS_PROFILE",
+          label: "Quầy bán",
+          path: "/channels/pos-profiles",
+        },
+        MARKETPLACE_SHOP: {
+          key: "MARKETPLACE_SHOP",
+          label: "Gian hàng sàn",
+          path: "/channels/shops",
+          children: {
+            DETAIL: {
+              key: "DETAIL_MARKETPLACE_SHOP",
+              label: "Chi tiết gian hàng",
+              path: "/channels/shops/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+        MARKETPLACE_ORDER: {
+          key: "MARKETPLACE_ORDER",
+          label: "Đơn sàn",
+          path: "/channels/marketplace-orders",
+        },
+        MARKETPLACE_SETTLEMENT: {
+          key: "MARKETPLACE_SETTLEMENT",
+          label: "Đối soát sàn",
+          path: "/channels/settlements",
+          children: {
+            DETAIL: {
+              key: "DETAIL_MARKETPLACE_SETTLEMENT",
+              label: "Chi tiết đối soát",
+              path: "/channels/settlements/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+        DISTRIBUTOR: {
+          key: "DISTRIBUTOR",
+          label: "Nhà phân phối",
+          path: "/channels/distributors",
+          children: {
+            DETAIL: {
+              key: "DETAIL_DISTRIBUTOR",
+              label: "Chi tiết nhà phân phối",
+              path: "/channels/distributors/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+        DISTRIBUTOR_ORDER: {
+          key: "DISTRIBUTOR_ORDER",
+          label: "Đơn bán ra của NPP",
+          path: "/channels/distributor-orders",
         },
       },
     },

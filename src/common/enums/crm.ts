@@ -276,3 +276,145 @@ export const enumLabel = (
   items: Record<string, EnumItem>,
   code?: string | null,
 ) => (code && items[code]?.name) || code || "—";
+
+// ---------- CRM-07: dữ liệu cá nhân ----------
+const e = (rows: [string, string, Severity][]): Record<string, EnumItem> =>
+  Object.fromEntries(
+    rows.map(([code, name, severity]) => [code, { code, name, severity }]),
+  );
+
+export const SUBJECT_TYPE = e([
+  ["customer", "Khách hàng", "info"],
+  ["contact", "Người liên hệ", "secondary"],
+  ["lead", "Tiềm năng", "violet"],
+]);
+export const MSG_CHANNEL = e([
+  ["sms", "Tin nhắn SMS", "info"],
+  ["call", "Gọi điện", "warning"],
+  ["email", "Email", "secondary"],
+  ["zalo", "Zalo", "violet"],
+]);
+export const PURPOSE = e([
+  ["marketing", "Quảng cáo", "warning"],
+  ["service", "Phục vụ giao dịch", "info"],
+]);
+export const CONSENT_STATUS = e([
+  ["granted", "Đã đồng ý", "success"],
+  ["revoked", "Đã rút", "danger"],
+]);
+export const CONSENT_SOURCE = e([
+  ["web_form", "Biểu mẫu web", "secondary"],
+  ["phone", "Điện thoại", "secondary"],
+  ["paper", "Giấy tờ ký", "secondary"],
+  ["in_store", "Tại cửa hàng", "secondary"],
+  ["app", "Ứng dụng", "secondary"],
+  ["email_reply", "Trả lời email", "secondary"],
+  ["import", "Nhập từ tệp", "secondary"],
+  ["data_request", "Yêu cầu dữ liệu", "secondary"],
+]);
+export const DNC_SOURCE = e([
+  ["national_registry", "Danh sách quốc gia", "info"],
+  ["customer_request", "Khách yêu cầu", "warning"],
+  ["internal", "Nội bộ", "secondary"],
+]);
+export const BLOCK_REASON = e([
+  ["no_address", "Chưa có số/email", "secondary"],
+  ["revoked", "Đã rút đồng ý", "danger"],
+  ["no_consent", "Chưa đồng ý", "danger"],
+  ["do_not_contact", "Danh sách không quảng cáo", "danger"],
+  ["open_complaint", "Đang khiếu nại", "warning"],
+  ["outside_hours", "Ngoài khung giờ", "warning"],
+  ["limit_24h", "Đủ số tin 24 giờ", "warning"],
+  ["not_found", "Không còn hồ sơ", "secondary"],
+]);
+export const MESSAGE_STATUS = e([
+  ["sent", "Đã gửi", "success"],
+  ["blocked", "Bị chặn", "danger"],
+]);
+export const CAMPAIGN_STATUS = e([
+  ["draft", "Nháp", "secondary"],
+  ["running", "Đang chạy", "info"],
+  ["completed", "Đã xong", "success"],
+  ["cancelled", "Đã hủy", "danger"],
+]);
+export const MEMBER_STATUS = e([
+  ["pending", "Chờ gửi", "warning"],
+  ["sent", "Đã gửi", "success"],
+  ["blocked", "Bị chặn", "danger"],
+  ["opted_out", "Đã rút đồng ý", "secondary"],
+]);
+export const DSR_TYPE = e([
+  ["withdraw", "Rút đồng ý", "warning"],
+  ["restrict", "Hạn chế xử lý", "warning"],
+  ["object", "Phản đối xử lý", "warning"],
+  ["access", "Xem dữ liệu", "info"],
+  ["correct", "Sửa dữ liệu", "info"],
+  ["copy", "Nhận bản sao", "info"],
+  ["delete", "Xóa dữ liệu", "danger"],
+]);
+export const DSR_STATUS = e([
+  ["new", "Mới nhận", "warning"],
+  ["acknowledged", "Đã phản hồi", "info"],
+  ["completed", "Đã xong", "success"],
+  ["rejected", "Từ chối", "danger"],
+]);
+
+// ---------- CRM-08: kênh bán ----------
+export const PAY_METHOD = e([
+  ["cash", "Tiền mặt", "success"],
+  ["card", "Thẻ", "info"],
+  ["qr", "Mã QR", "violet"],
+  ["transfer", "Chuyển khoản", "secondary"],
+]);
+export const SHIFT_STATUS = e([
+  ["open", "Đang mở", "info"],
+  ["closed", "Chờ duyệt", "warning"],
+  ["approved", "Đã duyệt", "success"],
+]);
+export const POS_SALE_TYPE = e([
+  ["sale", "Bán", "success"],
+  ["return", "Trả hàng", "warning"],
+]);
+export const PLATFORM = e([
+  ["shopee", "Shopee", "warning"],
+  ["lazada", "Lazada", "info"],
+  ["tiktok", "TikTok Shop", "secondary"],
+  ["tiki", "Tiki", "info"],
+]);
+export const MP_STATUS = e([
+  ["unpaid", "Chưa thanh toán", "secondary"],
+  ["new", "Mới", "info"],
+  ["ready_to_ship", "Chờ giao vận chuyển", "info"],
+  ["shipped", "Đang giao", "info"],
+  ["delivered", "Đã giao", "success"],
+  ["failed_delivery", "Giao thất bại", "danger"],
+  ["returning", "Đang hoàn", "warning"],
+  ["returned", "Đã hoàn về kho", "secondary"],
+  ["cancelled", "Đã hủy", "danger"],
+]);
+export const MATCH_STATUS = e([
+  ["matched", "Khớp", "success"],
+  ["amount_mismatch", "Lệch giá trị bán", "danger"],
+  ["net_mismatch", "Lệch tiền nhận", "danger"],
+  ["order_not_found", "Không có đơn", "danger"],
+  ["not_delivered", "Đơn chưa giao", "warning"],
+]);
+export const STOCK_POLICY = e([
+  ["warn", "Cảnh báo", "warning"],
+  ["block", "Chặn", "danger"],
+]);
+export const DIST_ORDER_STATUS = e([
+  ["draft", "Nháp", "secondary"],
+  ["confirmed", "Đã xác nhận", "info"],
+  ["delivered", "Đã giao", "success"],
+  ["cancelled", "Đã hủy", "danger"],
+]);
+export const MOVE_TYPE = e([
+  ["opening", "Tồn đầu kỳ", "secondary"],
+  ["sell_in", "Nhập từ công ty", "info"],
+  ["return_to_company", "Trả công ty", "warning"],
+  ["sell_out", "Bán ra", "success"],
+  ["outlet_return", "Điểm bán trả", "warning"],
+  ["adjustment", "Kiểm kê", "danger"],
+]);
+export const opts = toOptions;

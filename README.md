@@ -27,8 +27,12 @@ npm run dev              # http://localhost:5173
 | Bán hàng › Đơn hàng | Tạo thẳng hoặc từ báo giá; xác nhận có kiểm tra hạn mức nợ, mở tạm giữ, ghi nhận giao hàng, hủy/đóng phần còn lại |
 | Chăm sóc khách hàng › Phiếu yêu cầu | Tiếp nhận (hiện SLA áp dụng), danh sách lọc Đang mở / Của tôi / Chưa giao / Quá hạn; chi tiết có trao đổi (trả lời khách, ghi chú nội bộ, ghi lời khách), Giao, Đổi ưu tiên, Chờ khách, Giải quyết, Đóng, Đánh giá, Mở lại hoặc tạo phiếu liên kết; thanh SLA phản hồi và giải quyết |
 | Chăm sóc khách hàng › Cam kết SLA, Lịch làm việc | Thời hạn theo mức ưu tiên; giờ làm theo thứ trong tuần và ngày nghỉ (Tết, Giỗ Tổ nhập tay hằng năm) |
+| Dữ liệu cá nhân | Sự đồng ý theo kênh (ghi nhận có nguồn, nội dung, bằng chứng; rút; lịch sử), chiến dịch gửi tin (thêm người nhận, gửi qua cổng kiểm tra, kết quả theo lý do chặn), nhật ký gửi tin và gửi lẻ có kiểm tra trước, danh sách không quảng cáo (thêm, nhập hàng loạt), giới hạn gửi có ngày hiệu lực, yêu cầu dữ liệu (đồng hồ hạn 2 ngày làm việc và hạn hoàn thành, gia hạn một lần, tải bản sao, hoàn thành/từ chối) |
+| Kênh bán › Quầy | Bán tại quầy (mở ca, giỏ hàng tính tiền theo bảng giá, thu nhiều hình thức, tiền thối, nộp/rút tiền, trả hàng theo hóa đơn gốc, đóng ca đếm mù), hóa đơn quầy, ca bán (số hệ thống, chênh lệch, duyệt), quầy bán |
+| Kênh bán › Sàn | Gian hàng (ghép mã, mã chờ ghép, tính tồn đẩy lên sàn), đơn sàn (chờ ghép mã, cần giao, đang hoàn, quá hạn chưa được trả; lịch sử trạng thái; kho nhận hàng hoàn), đối soát (dán bảng sàn trả tiền, kết quả từng đơn) |
+| Kênh bán › Nhà phân phối | Nhà phân phối (cấp, cấp trên, chặn/cảnh báo vượt tồn), điểm bán theo thời gian, tồn và tốc độ bán ra theo kỳ, ghi tồn/kiểm kê; đơn bán ra (lấy đơn, xác nhận kiểm tồn, giao, điểm bán trả, đánh dấu ngoài địa bàn/vượt tồn) |
 | Hàng hóa & giá | Hàng hóa, bảng giá (theo khách/loại khách/chung, bậc số lượng, giá sàn, duyệt), điều khoản thanh toán, ma trận duyệt chiết khấu |
-| Khách hàng | Danh sách, thêm/sửa có cảnh báo trùng, chi tiết có liên hệ, cơ hội, hạn mức nợ, báo giá, đơn hàng, phiếu chăm sóc, bàn giao, lịch sử |
+| Khách hàng | Danh sách, thêm/sửa có cảnh báo trùng, chi tiết có liên hệ, cơ hội, hạn mức nợ, báo giá, đơn hàng, phiếu chăm sóc, dữ liệu cá nhân, bàn giao, lịch sử |
 | Danh mục | Nguồn tiềm năng, giai đoạn cơ hội, lý do, loại khách hàng, khu vực |
 | Nhân sự, Phân quyền, Cài đặt | Giữ từ picksport-admin |
 

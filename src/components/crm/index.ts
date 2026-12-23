@@ -5,3 +5,5 @@ export * from "./money";
 export * from "./PromptDialog";
 export * from "./LineItemsEditor";
 export * from "./SlaBadge";
+export * from "./PagedTable";
+export * from "./FormBits";
