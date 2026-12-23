@@ -1,0 +1,184 @@
+import { ROUTES } from "@/common/constants";
+import {
+  enumLabel,
+  LEAD_CHANNEL,
+  REASON_APPLIES_TO,
+  STAGE_TYPE,
+  toFormOptions,
+} from "@/common/enums";
+import { CrmTag, percent } from "@/components/crm";
+import { useEmployeeSelectBox } from "@/hooks/employee";
+import {
+  customerGroupHooks,
+  leadSourceHooks,
+  reasonCodeHooks,
+  salesStageHooks,
+  territoryHooks,
+  useTerritoryOptions,
+} from "@/hooks/catalog";
+import type { CatalogConfig } from "./types";
+
+const C = ROUTES.MAIN.CATALOG.children;
+
+export const leadSourceConfig: CatalogConfig = {
+  noun: "nguồn tiềm năng",
+  entityType: "LeadSourceEntity",
+  routes: C.LEAD_SOURCE,
+  hooks: leadSourceHooks,
+  extraColumns: [
+    {
+      field: "channel",
+      header: "Kênh",
+      width: 150,
+      body: (r) => <CrmTag items={LEAD_CHANNEL} code={r.channel} />,
+    },
+  ],
+  useExtraFields: () => [
+    {
+      name: "channel",
+      label: "Kênh",
+      type: "select",
+      required: true,
+      options: toFormOptions(LEAD_CHANNEL),
+    },
+  ],
+  extraInfo: (r) => [
+    { label: "Kênh", value: enumLabel(LEAD_CHANNEL, r.channel) },
+  ],
+  defaultValues: { channel: "web" },
+};
+
+export const reasonCodeConfig: CatalogConfig = {
+  noun: "lý do",
+  entityType: "ReasonCodeEntity",
+  routes: C.REASON_CODE,
+  hooks: reasonCodeHooks,
+  extraColumns: [
+    {
+      field: "appliesTo",
+      header: "Dùng cho",
+      width: 180,
+      body: (r) => <CrmTag items={REASON_APPLIES_TO} code={r.appliesTo} />,
+    },
+  ],
+  useExtraFields: () => [
+    {
+      name: "appliesTo",
+      label: "Dùng cho",
+      type: "select",
+      required: true,
+      options: toFormOptions(REASON_APPLIES_TO),
+    },
+  ],
+  extraInfo: (r) => [
+    { label: "Dùng cho", value: enumLabel(REASON_APPLIES_TO, r.appliesTo) },
+  ],
+  defaultValues: { appliesTo: "lead_disqualify" },
+};
+
+export const customerGroupConfig: CatalogConfig = {
+  noun: "loại khách hàng",
+  entityType: "CustomerGroupEntity",
+  routes: C.CUSTOMER_GROUP,
+  hooks: customerGroupHooks,
+};
+
+function useTerritoryFields(_isEdit: boolean, current?: { id?: string }) {
+  const { data: territories } = useTerritoryOptions();
+  const { data: employees } = useEmployeeSelectBox();
+  return [
+    {
+      name: "parentId",
+      label: "Khu vực cha",
+      type: "select" as const,
+      options: territories
+        .filter((t) => t.value !== current?.id)
+        .map((t) => ({ id: t.value, name: t.label })),
+    },
+    {
+      name: "managerEmployeeId",
+      label: "Người quản lý",
+      type: "select" as const,
+      options: (employees as any[]).map((e) => ({
+        id: e.value ?? e.id,
+        name: e.label ?? e.fullName,
+      })),
+    },
+  ];
+}
+
+export const territoryConfig: CatalogConfig = {
+  noun: "khu vực",
+  entityType: "TerritoryEntity",
+  routes: C.TERRITORY,
+  hooks: territoryHooks,
+  useExtraFields: useTerritoryFields,
+};
+
+export const salesStageConfig: CatalogConfig = {
+  noun: "giai đoạn cơ hội",
+  entityType: "SalesStageEntity",
+  routes: C.SALES_STAGE,
+  hooks: salesStageHooks,
+  sortByOrder: true,
+  extraColumns: [
+    { field: "stageOrder", header: "Thứ tự", width: 90, align: "center" },
+    {
+      field: "stageType",
+      header: "Loại",
+      width: 120,
+      body: (r) => <CrmTag items={STAGE_TYPE} code={r.stageType} />,
+    },
+    {
+      field: "probability",
+      header: "Xác suất",
+      width: 110,
+      align: "right",
+      body: (r) => percent(r.probability),
+    },
+  ],
+  useExtraFields: () => [
+    {
+      name: "stageOrder",
+      label: "Thứ tự",
+      type: "number",
+      required: true,
+      min: 1,
+    },
+    {
+      name: "stageType",
+      label: "Loại giai đoạn",
+      type: "select",
+      required: true,
+      options: toFormOptions(STAGE_TYPE),
+    },
+    {
+      name: "probability",
+      label: "Xác suất (%)",
+      type: "number",
+      required: true,
+      min: 0,
+      max: 100,
+    },
+    {
+      name: "entryCriteria",
+      label: "Điều kiện vào giai đoạn",
+      type: "textarea",
+      gridColumn: "span 3",
+      maxLength: 500,
+    },
+  ],
+  extraInfo: (r) => [
+    { label: "Thứ tự", value: r.stageOrder },
+    { label: "Loại", value: enumLabel(STAGE_TYPE, r.stageType) },
+    { label: "Xác suất", value: percent(r.probability) },
+    { label: "Điều kiện vào giai đoạn", value: r.entryCriteria || "—" },
+  ],
+  defaultValues: { stageType: "open" },
+  toPayload: (v) => ({
+    ...v,
+    stageOrder: v.stageOrder !== undefined ? Number(v.stageOrder) : undefined,
+    probability:
+      v.probability !== undefined ? Number(v.probability) : undefined,
+  }),
+};

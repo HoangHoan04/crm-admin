@@ -1,0 +1,16 @@
+{
+  "name": "Pickleball Admin",
+  "short_name": "Admin",
+  "description": "Hệ thống quản trị Pickleball",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBFAF6",
+  "theme_color": "#0E4A54",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
