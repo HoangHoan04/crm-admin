@@ -1,5 +1,5 @@
 import { ROUTES } from "@/common/constants";
-import { LEAD_RATING, LEAD_STATUS } from "@/common/enums";
+import { LEAD_RATING, LEAD_SIGNAL, LEAD_STATUS } from "@/common/enums";
 import {
   CrmTag,
   dmy,
@@ -35,6 +35,7 @@ import {
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { isOverdue } from "..";
+import { BANT } from "../Qualify";
 
 const R = ROUTES.MAIN.SALES.children.LEAD;
 type DialogKey = "assign" | "nurture" | "disqualify" | "convert";
@@ -288,6 +289,18 @@ export default function DetailLeadPage() {
                 value={money(data.expectedAmount)}
               />
               <InfoItem label="Điểm" value={data.score} />
+              <InfoItem
+                label="Dấu hiệu"
+                className="md:col-span-2"
+                value={
+                  data.signals
+                    ?.map((s) => LEAD_SIGNAL[s]?.name ?? s)
+                    .join(", ") || "—"
+                }
+              />
+              {BANT.filter(([k]) => data.bant?.[k]).map(([k, label]) => (
+                <InfoItem key={k} label={label} value={data.bant?.[k]} />
+              ))}
               <InfoItem
                 label="Hạn liên hệ lần đầu"
                 value={dmyhm(data.firstContactDueAt)}

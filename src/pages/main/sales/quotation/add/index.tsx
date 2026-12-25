@@ -1,5 +1,5 @@
 import { ROUTES } from "@/common/constants";
-import { LineItemsEditor, TotalsBox } from "@/components/crm";
+import { LineItemsEditor, RedeemField, TotalsBox } from "@/components/crm";
 import BaseView from "@/components/layout/BaseView";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -47,6 +47,9 @@ export function QuotationForm({ initData }: { initData?: QuotationDto }) {
   const [orderDiscountPercent, setOrderDiscount] = useState<number | undefined>(
     initData ? Number(initData.orderDiscountPercent) : undefined,
   );
+  const [redeemPoints, setRedeem] = useState<number | undefined>(
+    Number(initData?.redeemPoints) || undefined,
+  );
   const [note, setNote] = useState(initData?.note ?? "");
   const [terms, setTerms] = useState(
     initData?.terms ??
@@ -72,6 +75,7 @@ export function QuotationForm({ initData }: { initData?: QuotationDto }) {
             contactId: contactId || undefined,
             validUntil,
             orderDiscountPercent,
+            redeemPoints,
             note: note || undefined,
             terms: terms || undefined,
             lines: lines.filter((l) => l.productId),
@@ -83,6 +87,7 @@ export function QuotationForm({ initData }: { initData?: QuotationDto }) {
       contactId,
       validUntil,
       orderDiscountPercent,
+      redeemPoints,
       note,
       terms,
       lines,
@@ -186,6 +191,11 @@ export function QuotationForm({ initData }: { initData?: QuotationDto }) {
                 }
               />
             </div>
+            <RedeemField
+              customerId={effectiveCustomer}
+              value={redeemPoints}
+              onChange={setRedeem}
+            />
           </CardContent>
         </Card>
         <Card>

@@ -24,6 +24,8 @@ export interface UserSessionDto {
   avatar?: string;
   isAdmin: boolean;
   employeeId?: string | null;
+  /** Có giá trị khi là tài khoản nhà phân phối: chỉ vào được cổng. */
+  customerId?: string | null;
   employeeCode?: string | null;
   roles?: UserRoleDto[];
   permissions?: string[];

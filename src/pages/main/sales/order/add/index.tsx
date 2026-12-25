@@ -1,5 +1,5 @@
 import { ROUTES } from "@/common/constants";
-import { LineItemsEditor, TotalsBox } from "@/components/crm";
+import { LineItemsEditor, RedeemField, TotalsBox } from "@/components/crm";
 import BaseView from "@/components/layout/BaseView";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -50,6 +50,9 @@ export function OrderForm({ initData }: { initData?: SalesOrderDto }) {
   const [orderDiscountPercent, setOrderDiscount] = useState<
     number | undefined
   >();
+  const [redeemPoints, setRedeem] = useState<number | undefined>(
+    Number(initData?.redeemPoints) || undefined,
+  );
   const [note, setNote] = useState(initData?.note ?? "");
   const [lines, setLines] = useState<DocLineInput[]>(
     initData?.lines?.map((l) => ({
@@ -78,6 +81,7 @@ export function OrderForm({ initData }: { initData?: SalesOrderDto }) {
             expectedDeliveryDate: expectedDeliveryDate || undefined,
             shipToAddress: shipToAddress || customer?.address || undefined,
             orderDiscountPercent,
+            redeemPoints,
             note: note || undefined,
             lines: lines.filter((l) => l.productId),
           }
@@ -89,6 +93,7 @@ export function OrderForm({ initData }: { initData?: SalesOrderDto }) {
       expectedDeliveryDate,
       shipToAddress,
       orderDiscountPercent,
+      redeemPoints,
       note,
       lines,
       customer?.address,
@@ -100,6 +105,7 @@ export function OrderForm({ initData }: { initData?: SalesOrderDto }) {
           customerId: payload.customerId,
           validUntil: dayjs().format("YYYY-MM-DD"),
           orderDiscountPercent,
+          redeemPoints,
           lines: payload.lines,
         }
       : null,
@@ -214,6 +220,13 @@ export function OrderForm({ initData }: { initData?: SalesOrderDto }) {
                   }
                 />
               </div>
+            )}
+            {!fromQuotation && (
+              <RedeemField
+                customerId={customerId}
+                value={redeemPoints}
+                onChange={setRedeem}
+              />
             )}
           </CardContent>
         </Card>

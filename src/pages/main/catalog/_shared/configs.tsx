@@ -225,6 +225,12 @@ export const productConfig: CatalogConfig = {
       max: 100,
     },
     {
+      name: "warrantyMonths",
+      label: "Bảo hành (tháng)",
+      type: "number",
+      min: 0,
+    },
+    {
       name: "standardCost",
       label: "Giá vốn chuẩn (₫)",
       type: "number",
@@ -235,10 +241,15 @@ export const productConfig: CatalogConfig = {
     { label: "Đơn vị tính", value: r.uomCode },
     { label: "Thuế GTGT", value: percent(r.vatRate) },
     { label: "Giá vốn chuẩn", value: money(r.standardCost) },
+    {
+      label: "Bảo hành",
+      value: r.warrantyMonths ? `${r.warrantyMonths} tháng` : "Không",
+    },
   ],
   defaultValues: { vatRate: 10 } as any,
   toPayload: (v) => ({
     ...v,
+    warrantyMonths: Number(v.warrantyMonths || 0),
     vatRate:
       v.vatRate !== undefined && v.vatRate !== ""
         ? Number(v.vatRate)

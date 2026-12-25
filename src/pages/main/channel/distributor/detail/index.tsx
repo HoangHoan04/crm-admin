@@ -16,6 +16,7 @@ import { API_ENDPOINTS } from "@/services/endpoint";
 import dayjs from "dayjs";
 import { ClipboardList, MapPinPlus } from "lucide-react";
 import { useState } from "react";
+import { PortalAccounts } from "../PortalAccounts";
 import { useParams } from "react-router-dom";
 
 const EP = API_ENDPOINTS.DISTRIBUTOR;
@@ -242,6 +243,7 @@ export default function DistributorDetailPage() {
             </table>
           </CardContent>
         </Card>
+        <PortalAccounts customerId={id} />
       </div>
       <FormDialog
         open={dlg === "outlet"}

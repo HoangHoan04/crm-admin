@@ -7,7 +7,7 @@ import {
   CrmTag,
   dmy,
   dmyhm,
-  downloadText,
+  downloadFile,
   Field,
   FormDialog,
   money,
@@ -149,10 +149,10 @@ export default function CommissionPage() {
     },
     { field: "disputeNote", header: "Khiếu nại", width: 200 },
   ];
-  const exportCsv = async () => {
+  const exportFile = async () => {
     const r: any = await rootApiService.get(`${EP}/export/${period}`);
     const d = r?.data ?? r;
-    downloadText(d.filename, d.content);
+    downloadFile(d);
   };
   return (
     <BaseView>
@@ -248,7 +248,7 @@ export default function CommissionPage() {
                 </Button>
               )}
               {["approved", "exported"].includes(p?.status) && (
-                <Button size="sm" variant="outline" onClick={exportCsv}>
+                <Button size="sm" variant="outline" onClick={exportFile}>
                   <Download className="size-3.5" /> Tệp chuyển lương
                 </Button>
               )}

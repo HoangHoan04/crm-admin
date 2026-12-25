@@ -128,6 +128,16 @@ export interface LeadDto extends BaseDto {
   ownerEmployeeId?: string;
   score: number;
   rating?: string;
+  signals?: string[];
+  bant?: {
+    budget?: string;
+    authority?: string;
+    need?: string;
+    timeline?: string;
+  };
+  territoryId?: string;
+  productId?: string;
+  autoAssign?: boolean;
   status: string;
   disqualifyReasonId?: string;
   nurtureUntil?: string;
@@ -342,6 +352,7 @@ export interface ApprovalLogDto {
 }
 
 export interface QuotationDto extends BaseDto {
+  redeemPoints?: number;
   code: string;
   revision: number;
   supersedesId?: string;
@@ -386,6 +397,7 @@ export interface SaveQuotationDto {
   contactId?: string;
   quoteDate?: string;
   validUntil: string;
+  redeemPoints?: number;
   orderDiscountPercent?: number;
   note?: string;
   terms?: string;
@@ -439,6 +451,7 @@ export interface SalesOrderLineDto extends BaseDto {
 }
 
 export interface SalesOrderDto extends BaseDto {
+  redeemPoints?: number;
   code: string;
   channel: string;
   customerId: string;
@@ -481,6 +494,7 @@ export interface SaveOrderDto {
   expectedDeliveryDate?: string;
   shipToAddress?: string;
   paymentTermId?: string;
+  redeemPoints?: number;
   orderDiscountPercent?: number;
   note?: string;
   lines: DocLineInput[];

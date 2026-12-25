@@ -19,8 +19,20 @@ import {
 } from "@/hooks/employee";
 import { useRoleSelectBox } from "@/hooks/role";
 import { useRouter } from "@/routes/hooks";
-import { CheckCircle, Edit, Eye, Trash2 } from "lucide-react";
+import {
+  CheckCircle,
+  Edit,
+  Download,
+  Eye,
+  Trash2,
+  UserCog,
+} from "lucide-react";
 import { useMemo, useRef, useState } from "react";
+import { downloadFile } from "@/components/crm";
+import { Button } from "@/components/ui/button";
+import { useAct } from "@/hooks/_api";
+import { API_ENDPOINTS } from "@/services/endpoint";
+import { HandoverDialog } from "./HandoverDialog";
 
 const initFilter: FilterEmployeeDto = {};
 type ActionType = "delete" | "restore";
@@ -35,6 +47,8 @@ export default function EmployeeListPage() {
   const [selectedRows, setSelectedRows] = useState<EmployeeDto[]>([]);
   const [selected, setSelected] = useState<EmployeeDto | null>(null);
   const [actionType, setActionType] = useState<ActionType | null>(null);
+  const [handover, setHandover] = useState<EmployeeDto | null>(null);
+  const exporter = useAct([], (r) => downloadFile(r?.data ?? r));
   const confirmRef = useRef<ActionConfirmRef>(null);
 
   const { data, isLoading, refetch, total } = usePaginationEmployee(pagination);
@@ -194,6 +208,14 @@ export default function EmployeeListPage() {
         ),
     },
     {
+      key: "handover",
+      icon: <UserCog className="size-3.5" />,
+      tooltip: "Bàn giao việc",
+      severity: "help",
+      visible: (record) => !record.isDeleted,
+      onClick: (record) => setHandover(record),
+    },
+    {
       key: "delete",
       icon: <Trash2 className="size-3.5" />,
       tooltip: "Ngưng hoạt động",
@@ -249,20 +271,37 @@ export default function EmployeeListPage() {
           show: true,
           align: "between",
           leftContent: (
-            <RowActions
-              actions={[
-                CommonActions.create(() =>
-                  router.push(empRoutes.children.ADD_EMPLOYEE.path),
-                ),
-              ]}
-              justify="start"
-              gap="medium"
-            />
+            <div className="flex items-center gap-2">
+              <RowActions
+                actions={[
+                  CommonActions.create(() =>
+                    router.push(empRoutes.children.ADD_EMPLOYEE.path),
+                  ),
+                ]}
+                justify="start"
+                gap="medium"
+              />
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  exporter.mutate({
+                    method: "post",
+                    url: API_ENDPOINTS.EMPLOYEE.EXPORT_EXCEL,
+                  })
+                }
+              >
+                <Download className="size-3.5" /> Xuất Excel
+              </Button>
+            </div>
           ),
           showRefreshButton: true,
           onRefresh: refetch,
         }}
       />
+      {handover && (
+        <HandoverDialog employee={handover} onClose={() => setHandover(null)} />
+      )}
       <ActionConfirm
         ref={confirmRef}
         title={

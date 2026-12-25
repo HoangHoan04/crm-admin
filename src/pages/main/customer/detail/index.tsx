@@ -36,6 +36,7 @@ import { CustomerCreditTab } from "./CreditTab";
 import { CustomerTicketsTab } from "./TicketsTab";
 import { CustomerPrivacyTab } from "./PrivacyTab";
 import CustomerReceivableTab from "./ReceivableTab";
+import { MergeRequestDialog } from "../merge";
 import { ActivityDialog, ActivityList } from "@/pages/main/engagement/activity";
 import {
   ArrowLeft,
@@ -52,6 +53,7 @@ import {
   Users,
   Wallet,
   Headset,
+  GitMerge,
   ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
@@ -105,6 +107,7 @@ export default function DetailCustomerPage() {
     id ? { skip: 0, take: 100, where: { customerId: id } } : undefined,
   );
   const [dialog, setDialog] = useState<null | "owner" | "contact">(null);
+  const [merging, setMerging] = useState(false);
   const [newAct, setNewAct] = useState(false);
   const [editingContact, setEditingContact] = useState<
     ContactDto | undefined
@@ -241,6 +244,18 @@ export default function DetailCustomerPage() {
                 >
                   <Target className="size-3.5" /> Tạo cơ hội
                 </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setMerging(true)}
+                >
+                  <GitMerge className="size-3.5" /> Gộp hồ sơ trùng
+                </Button>
+                <MergeRequestDialog
+                  open={merging}
+                  onClose={() => setMerging(false)}
+                  target={{ id: data.id, name: `${data.code} - ${data.name}` }}
+                />
                 {data.isActive ? (
                   <Button
                     variant="destructive"

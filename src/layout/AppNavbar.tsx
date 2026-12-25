@@ -1,5 +1,6 @@
 import AppBreadcrumb from "@/components/common/Breadcrumb";
 import FullScreen from "@/components/common/FullScreen";
+import NotificationBell from "@/components/common/NotificationBell";
 import ToggeTheme from "@/components/common/ToggeTheme";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -305,6 +306,7 @@ export const AppNavbar: React.FC = () => {
             </kbd>
           </div>
 
+          <NotificationBell />
           <ToggeTheme />
           <FullScreen />
           <Button

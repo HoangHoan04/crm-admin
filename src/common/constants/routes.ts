@@ -8,11 +8,13 @@ import {
   Headset,
   Home,
   ListChecks,
+  Phone,
   Settings,
   Shield,
   Tags,
   Target,
   Users,
+  Workflow,
 } from "lucide-react";
 
 export const ROUTES = {
@@ -150,6 +152,16 @@ export const ROUTES = {
           label: "Dự báo doanh số",
           path: "/sales/forecast",
         },
+        OPPORTUNITY_POOL: {
+          key: "OPPORTUNITY_POOL",
+          label: "Bể cơ hội chung",
+          path: "/sales/opportunity-pool",
+        },
+        LEAD_SETTING: {
+          key: "LEAD_SETTING",
+          label: "Thiết lập tiềm năng",
+          path: "/sales/lead-settings",
+        },
       },
     },
 
@@ -183,6 +195,11 @@ export const ROUTES = {
               isShow: false,
             },
           },
+        },
+        CUSTOMER_MERGE: {
+          key: "CUSTOMER_MERGE",
+          label: "Gộp hồ sơ",
+          path: "/customers/merges",
         },
       },
     },
@@ -229,6 +246,73 @@ export const ROUTES = {
               isShow: false,
             },
           },
+        },
+        WARRANTY: {
+          key: "WARRANTY",
+          label: "Bảo hành",
+          path: "/support/warranties",
+        },
+      },
+    },
+
+    CALL_CENTER: {
+      key: "CALL_CENTER",
+      label: "Tổng đài",
+      icon: Phone,
+      path: "/calls",
+      children: {
+        CALL_DESK: { key: "CALL_DESK", label: "Bàn gọi", path: "/calls/desk" },
+        CALL_LOG: {
+          key: "CALL_LOG",
+          label: "Nhật ký cuộc gọi",
+          path: "/calls/logs",
+        },
+        CALL_LIST: {
+          key: "CALL_LIST",
+          label: "Danh sách gọi ra",
+          path: "/calls/lists",
+        },
+        CALL_REPORT: {
+          key: "CALL_REPORT",
+          label: "Chỉ số tổng đài",
+          path: "/calls/report",
+        },
+        CALL_SETTING: {
+          key: "CALL_SETTING",
+          label: "Thiết lập tổng đài",
+          path: "/calls/settings",
+        },
+      },
+    },
+
+    AUTOMATION_GROUP: {
+      key: "AUTOMATION_GROUP",
+      label: "Tiếp thị tự động",
+      icon: Workflow,
+      path: "/automation",
+      children: {
+        AUTOMATION: {
+          key: "AUTOMATION",
+          label: "Kịch bản",
+          path: "/automation/scenarios",
+          children: {
+            DETAIL: {
+              key: "DETAIL_AUTOMATION",
+              label: "Chi tiết kịch bản",
+              path: "/automation/scenarios/detail/:id",
+              isShow: false,
+            },
+          },
+        },
+        AB_TEST: {
+          key: "AB_TEST",
+          label: "So sánh mẫu tin",
+          path: "/automation/ab-tests",
+        },
+        ATTRIBUTION: {
+          key: "ATTRIBUTION",
+          label: "Ghi công chiến dịch",
+          path: "/automation/attribution",
         },
       },
     },
@@ -362,6 +446,11 @@ export const ROUTES = {
           key: "DISTRIBUTOR_ORDER",
           label: "Đơn bán ra của NPP",
           path: "/channels/distributor-orders",
+        },
+        DISTRIBUTOR_BONUS: {
+          key: "DISTRIBUTOR_BONUS",
+          label: "Thưởng nhà phân phối",
+          path: "/channels/bonuses",
         },
       },
     },

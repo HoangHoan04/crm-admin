@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useAct, useGet, usePaged } from "@/hooks/_api";
+import { useToast } from "@/store/toastStore";
 import rootApiService from "@/services/api.service";
 import { API_ENDPOINTS } from "@/services/endpoint";
 import {
@@ -22,7 +23,14 @@ import {
   Receipt,
   Trash2,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  flushSales,
+  isNetworkError,
+  localQuote,
+  posCache,
+  posQueue,
+} from "@/utils/posOffline";
 
 const EP = API_ENDPOINTS;
 const METHODS = ["cash", "card", "qr", "transfer"];
@@ -40,14 +48,18 @@ export default function PosSellPage() {
     isLoading,
     refetch,
   } = useGet<{ data: any }>(EP.POS_SHIFT.CURRENT);
-  const shift = cur?.data;
+  // Mất mạng thì dùng ca đã mở được giữ trên máy.
+  const shift = cur ? cur.data : posCache.get<any>("shift");
+  useEffect(() => {
+    if (cur) posCache.set("shift", cur.data ?? null);
+  }, [cur]);
   const inv = [
     [EP.POS_SHIFT.CURRENT],
     [EP.POS_SALE.PAGINATION],
     [EP.POS_SHIFT.PAGINATION],
   ];
   const act = useAct(inv);
-  if (isLoading) return <BaseView isLoading />;
+  if (isLoading && !shift) return <BaseView isLoading />;
   return (
     <BaseView>
       {shift ? (
@@ -120,7 +132,17 @@ function Register({
   act: ReturnType<typeof useAct>;
   onChange: () => void;
 }) {
-  const { data: products } = useGet<any[]>(EP.PRODUCT.SELECT_BOX);
+  const { data: liveProducts } = useGet<any[]>(EP.PRODUCT.SELECT_BOX);
+  const { data: liveBook } = useGet<any>(`${EP.POS_SALE.ROOT}/price-book`);
+  useEffect(() => {
+    if (liveProducts) posCache.set("products", liveProducts);
+  }, [liveProducts]);
+  useEffect(() => {
+    if (liveBook) posCache.set("book", liveBook.data);
+  }, [liveBook]);
+  const products = liveProducts ?? posCache.get<any[]>("products");
+  const [pending, setPending] = useState(posQueue.list());
+  const [redeem, setRedeem] = useState("");
   const [kw, setKw] = useState("");
   const [cart, setCart] = useState<Line[]>([]);
   const [quote, setQuote] = useState<any>(null);
@@ -135,15 +157,30 @@ function Register({
     take: 8,
     where: { shiftId: shift.id },
   });
-  const sell = useAct(
-    [[EP.POS_SHIFT.CURRENT], [EP.POS_SALE.PAGINATION]],
-    (r) => {
-      setLast(r?.data);
-      setCart([]);
-      setPay({ cash: "" });
-      setPhone("");
-    },
-  );
+  const reset = () => {
+    setCart([]);
+    setPay({ cash: "" });
+    setPhone("");
+    setRedeem("");
+  };
+  const sync = useCallback(async () => {
+    if (!posQueue.list().length) return;
+    const n = await flushSales();
+    setPending(posQueue.list());
+    if (n) onChange();
+  }, [onChange]);
+  useEffect(() => {
+    void sync();
+    const t = setInterval(() => void sync(), 30_000);
+    const on = () => void sync();
+    window.addEventListener("online", on);
+    return () => {
+      clearInterval(t);
+      window.removeEventListener("online", on);
+    };
+  }, [sync]);
+  const { showToast } = useToast();
+  const [selling, setSelling] = useState(false);
 
   useEffect(() => {
     setQuote(null);
@@ -156,12 +193,20 @@ function Register({
             qty,
             discountAmount,
           })),
+          customerPhone: phone || undefined,
+          redeemPoints: Number(redeem) || undefined,
         })
         .then((r) => setQuote(r.data))
-        .catch(() => setQuote({ error: true }));
+        .catch((e) =>
+          setQuote(
+            isNetworkError(e)
+              ? localQuote(cart, posCache.get<any[]>("book") ?? [])
+              : { error: true, message: e?.message },
+          ),
+        );
     }, 250);
     return () => clearTimeout(t);
-  }, [cart]);
+  }, [cart, phone, redeem]);
 
   const add = (p: any) =>
     setCart((c) => {
@@ -185,8 +230,71 @@ function Register({
   const paid = METHODS.reduce((s, m) => s + Number(pay[m] || 0), 0);
   const change = paid - total;
 
+  const submit = async () => {
+    const ref = `${shift.code}-${crypto.randomUUID().slice(0, 13)}`;
+    const body = {
+      lines: cart.map(({ productId, qty, discountAmount }) => ({
+        productId,
+        qty,
+        discountAmount,
+      })),
+      payments: METHODS.filter((m) => Number(pay[m] || 0) > 0).map((m) => ({
+        method: m,
+        amount: Number(pay[m]),
+      })),
+      customerPhone: phone || undefined,
+      redeemPoints: Number(redeem) || undefined,
+      clientRef: ref,
+      soldAt: new Date().toISOString(),
+    };
+    const later = () => {
+      posQueue.add({ ref, shiftId: shift.id, total, body });
+      setPending(posQueue.list());
+      setLast({ code: "chờ gửi", grandTotal: total, change });
+      reset();
+    };
+    if (quote?.offline) return later();
+    setSelling(true);
+    try {
+      const r = await rootApiService.post<any>(EP.POS_SALE.ROOT, body);
+      setLast(r.data);
+      reset();
+      onChange();
+      void sales.refetch();
+    } catch (e) {
+      // Mất mạng giữa chừng: xếp hàng gửi lại cùng mã, máy chủ đã nhận thì không tạo trùng.
+      if (isNetworkError(e)) later();
+      else
+        showToast({
+          type: "error",
+          title: "Chưa bán được",
+          message: (e as Error).message,
+          timeout: 5000,
+        });
+    } finally {
+      setSelling(false);
+    }
+  };
+
   return (
     <div className="grid gap-4 pb-6 xl:grid-cols-5">
+      {pending.length > 0 && (
+        <div className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 xl:col-span-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <b>{pending.length} hóa đơn chưa gửi lên máy chủ</b>
+            <Button size="sm" variant="outline" onClick={() => void sync()}>
+              Gửi lại ngay
+            </Button>
+          </div>
+          {pending
+            .filter((x) => x.error)
+            .map((x) => (
+              <div key={x.ref}>
+                {money(x.total)}: {x.error}
+              </div>
+            ))}
+        </div>
+      )}
       <div className="flex flex-col gap-3 xl:col-span-3">
         <Card>
           <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 pb-2">
@@ -211,6 +319,12 @@ function Register({
               <Button
                 size="sm"
                 variant="destructive"
+                disabled={pending.length > 0}
+                title={
+                  pending.length
+                    ? "Gửi hết hóa đơn chờ rồi mới đóng ca"
+                    : undefined
+                }
                 onClick={() => setDlg("close")}
               >
                 <Lock className="size-3.5" /> Đóng ca
@@ -353,7 +467,7 @@ function Register({
           )}
           {quote?.error && (
             <p className="text-sm text-red-600">
-              Có hàng chưa có giá trong bảng giá của quầy.
+              {quote.message ?? "Có hàng chưa có giá trong bảng giá của quầy."}
             </p>
           )}
           {quote && !quote.error && (
@@ -366,6 +480,12 @@ function Register({
                 <span>Thuế</span>
                 <span>{money(quote.vatAmount)}</span>
               </div>
+              {quote.redeemValue > 0 && (
+                <div className="flex justify-between text-emerald-700">
+                  <span>Đổi {quote.redeemPoints} điểm</span>
+                  <span>−{money(quote.redeemValue)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-lg font-bold">
                 <span>Khách trả</span>
                 <span>{money(total)}</span>
@@ -408,6 +528,22 @@ function Register({
           >
             <Input value={phone} onChange={(e) => setPhone(e.target.value)} />
           </Field>
+          {phone && !quote?.offline && (
+            <Field label="Đổi điểm">
+              <Input
+                type="number"
+                min={0}
+                value={redeem}
+                onChange={(e) => setRedeem(e.target.value)}
+              />
+            </Field>
+          )}
+          {quote?.offline && (
+            <p className="rounded-md bg-amber-50 p-2 text-sm text-amber-800">
+              Đang mất mạng. Vẫn bán được theo giá đã giữ trên máy, hóa đơn tự
+              gửi khi có mạng lại. Tạm thời không đổi điểm được.
+            </p>
+          )}
           <div
             className={`text-sm ${change < 0 ? "text-red-600" : "text-emerald-700"}`}
           >
@@ -419,25 +555,8 @@ function Register({
           </div>
           <Button
             size="lg"
-            disabled={!quote || quote.error || change < 0 || sell.isLoading}
-            onClick={() =>
-              sell.mutate({
-                method: "post",
-                url: EP.POS_SALE.ROOT,
-                body: {
-                  lines: cart.map(({ productId, qty, discountAmount }) => ({
-                    productId,
-                    qty,
-                    discountAmount,
-                  })),
-                  payments: METHODS.filter((m) => Number(pay[m] || 0) > 0).map(
-                    (m) => ({ method: m, amount: Number(pay[m]) }),
-                  ),
-                  customerPhone: phone || undefined,
-                  clientRef: `${shift.code}-${Date.now()}`,
-                },
-              })
-            }
+            disabled={!quote || quote.error || change < 0 || selling}
+            onClick={() => void submit()}
           >
             Thu tiền {total ? money(total) : ""}
           </Button>

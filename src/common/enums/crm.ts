@@ -529,4 +529,120 @@ export const ROUTE_WEEKDAYS: [number, string][] = [
   [6, "T7"],
   [7, "CN"],
 ];
+export const LEAD_SIGNAL = e([
+  ["target_industry", "Đúng ngành mục tiêu", "success"],
+  ["decision_maker", "Là người quyết định", "success"],
+  ["quote_requested", "Đã xin báo giá", "success"],
+  ["timeline_3m", "Cần mua trong 3 tháng", "success"],
+  ["no_response_3", "Ba lần liên hệ không phản hồi", "warning"],
+  ["bad_contact", "Số hoặc email sai", "danger"],
+]);
+export const ASSIGN_METHOD = e([
+  ["round_robin", "Xoay vòng", "info"],
+  ["least_busy", "Người ít việc nhất", "success"],
+]);
+export const MERGE_STATUS = e([
+  ["pending", "Chờ duyệt", "warning"],
+  ["approved", "Đã gộp", "success"],
+  ["rejected", "Từ chối", "danger"],
+]);
+export const CLAIM_STATUS = e([
+  ["received", "Đã nhận", "info"],
+  ["in_repair", "Đang sửa", "warning"],
+  ["ready", "Sửa xong", "success"],
+  ["returned", "Đã trả khách", "secondary"],
+  ["rejected", "Từ chối bảo hành", "danger"],
+]);
+export const CALL_DIRECTION = e([
+  ["inbound", "Gọi đến", "info"],
+  ["outbound", "Gọi đi", "violet"],
+]);
+export const CALL_STATUS = e([
+  ["ringing", "Đang đổ chuông", "warning"],
+  ["in_progress", "Đang nói chuyện", "info"],
+  ["completed", "Đã nói chuyện", "success"],
+  ["missed", "Nhỡ", "danger"],
+  ["no_answer", "Không nghe máy", "secondary"],
+  ["failed", "Lỗi", "danger"],
+]);
+export const CALL_OUTCOME = e([
+  ["reached", "Gặp", "success"],
+  ["no_answer", "Không nghe", "secondary"],
+  ["wrong_number", "Sai số", "warning"],
+  ["callback", "Hẹn gọi lại", "info"],
+  ["refused", "Từ chối", "danger"],
+]);
+export const CALL_PRESENCE = e([
+  ["available", "Sẵn sàng", "success"],
+  ["busy", "Bận", "warning"],
+  ["offline", "Nghỉ", "secondary"],
+]);
+export const CALL_PURPOSE = e([
+  ["sales", "Bán hàng", "info"],
+  ["service", "Chăm sóc", "success"],
+]);
+export const AUTOMATION_STATUS = e([
+  ["draft", "Nháp", "secondary"],
+  ["active", "Đang chạy", "success"],
+  ["paused", "Tạm dừng", "warning"],
+  ["archived", "Đã lưu trữ", "danger"],
+]);
+export const AUTOMATION_TRIGGER = e([
+  ["lead_created", "Có tiềm năng mới", "info"],
+  ["first_order", "Mua đơn đầu tiên", "info"],
+  ["no_purchase_days", "Lâu chưa mua lại", "info"],
+  ["order_delivered", "Sau khi giao hàng", "info"],
+  ["contract_expiring", "Hợp đồng sắp hết hạn", "info"],
+  ["warranty_expiring", "Bảo hành sắp hết hạn", "info"],
+  ["quotation_no_response", "Báo giá chưa phản hồi", "info"],
+  ["manual", "Thêm bằng tay", "secondary"],
+]);
+export const AUTOMATION_EXIT = e([
+  ["purchased", "Khách đã mua", "success"],
+  ["converted", "Đã chuyển đổi", "success"],
+  ["contacted_by_sales", "Nhân viên đã liên hệ", "info"],
+  ["score_reached", "Đạt mức điểm", "info"],
+]);
+export const AUTOMATION_CONDITION = e([
+  ["consent", "Đã đồng ý nhận tin qua kênh", "info"],
+  ["customer_type", "Loại hình khách", "info"],
+  ["customer_group", "Nhóm khách", "info"],
+  ["lead_score_min", "Điểm tiềm năng từ", "info"],
+]);
+export const AUTOMATION_STEP = e([
+  ["send", "Gửi tin", "info"],
+  ["wait", "Chờ", "secondary"],
+  ["task", "Giao việc cho nhân viên", "warning"],
+  ["score", "Cộng hoặc trừ điểm tiềm năng", "violet"],
+  ["points", "Tặng điểm tích lũy", "success"],
+  ["exit", "Kết thúc", "danger"],
+]);
+export const ENROLL_STATUS = e([
+  ["running", "Đang chạy", "info"],
+  ["completed", "Đi hết", "success"],
+  ["exited", "Đã ra", "secondary"],
+]);
+export const ENROLL_EXIT: Record<string, string> = {
+  purchased: "Khách đã mua",
+  converted: "Đã chuyển đổi",
+  contacted_by_sales: "Nhân viên đã liên hệ",
+  score_reached: "Đạt mức điểm",
+  opted_out: "Từ chối nhận tin",
+  step: "Kịch bản kết thúc sớm",
+  subject_gone: "Hồ sơ không còn",
+};
+export const AB_METRIC = e([
+  ["click_rate", "Tỷ lệ bấm", "info"],
+  ["conversion_rate", "Tỷ lệ mua", "success"],
+]);
+export const ATTRIBUTION_MODEL = e([
+  ["first", "Lần chạm đầu", "info"],
+  ["last", "Lần chạm cuối", "info"],
+  ["even", "Chia đều", "info"],
+]);
+export const SEND_CHANNEL = e([
+  ["email", "Email", "info"],
+  ["sms", "SMS", "success"],
+  ["zalo", "Zalo", "violet"],
+]);
 export const opts = toOptions;

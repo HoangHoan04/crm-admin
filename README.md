@@ -36,8 +36,18 @@ npm run dev              # http://localhost:5173
 | Kênh bán › Nhà phân phối | Nhà phân phối (cấp, cấp trên, chặn/cảnh báo vượt tồn), điểm bán theo thời gian, tồn và tốc độ bán ra theo kỳ, ghi tồn/kiểm kê; đơn bán ra (lấy đơn, xác nhận kiểm tồn, giao, điểm bán trả, đánh dấu ngoài địa bàn/vượt tồn) |
 | Hàng hóa & giá | Hàng hóa, bảng giá (theo khách/loại khách/chung, bậc số lượng, giá sàn, duyệt), điều khoản thanh toán, ma trận duyệt chiết khấu |
 | Khách hàng | Danh sách, thêm/sửa có cảnh báo trùng, chi tiết có liên hệ, cơ hội, hạn mức nợ, báo giá, đơn hàng, phiếu chăm sóc, dữ liệu cá nhân, bàn giao, lịch sử |
+| Bán hàng › Bể cơ hội chung, Thiết lập tiềm năng | Nhận cơ hội bị bỏ quên; quy tắc chia, chấm điểm, biểu mẫu web kèm mã nhúng |
+| Chăm sóc khách hàng › Bảo hành | Số sê-ri, hạn bảo hành, phiếu bảo hành |
+| Tổng đài | Bàn gọi (tra số, hồ sơ khách tự hiện, ghi kết quả), nhật ký, danh sách gọi ra, chỉ số, thiết lập máy lẻ |
+| Tiếp thị tự động | Kịch bản nhiều bước, so sánh mẫu tin A/B, ghi công chiến dịch |
+| Kênh bán › Thưởng nhà phân phối | Chính sách, kiểm chứng đơn bán ra, chốt thưởng tháng |
+| Khách hàng › Gộp hồ sơ | Đề nghị và duyệt gộp hồ sơ trùng |
+| Cổng nhà phân phối | Tài khoản gắn nhà phân phối đăng nhập vào giao diện riêng: đơn bán ra, tồn kho, đặt hàng công ty, đơn mua và hóa đơn |
 | Danh mục | Nguồn tiềm năng, giai đoạn cơ hội, lý do, loại khách hàng, khu vực |
 | Nhân sự, Phân quyền, Cài đặt | Giữ từ picksport-admin |
+
+Bán tại quầy chạy được khi mất mạng: danh mục và giá lưu sẵn trong trình duyệt, hóa đơn xếp hàng trong
+`src/utils/posOffline.ts` rồi tự gửi khi có mạng (`clientRef` chống trùng). Chưa gửi hết thì không đóng ca được.
 
 ## Cấu trúc
 

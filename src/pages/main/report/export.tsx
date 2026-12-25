@@ -1,4 +1,4 @@
-import { API, dmyhm, downloadText } from "@/components/crm";
+import { API, dmyhm, downloadFile } from "@/components/crm";
 import BaseView from "@/components/layout/BaseView";
 import TableCustom, { type TableColumn } from "@/components/layout/TableCustom";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,7 @@ export default function ExportPage() {
   const { data, isLoading } = useGet<any>(`${EP}/log`);
   const act = useAct([[`${EP}/log`]], (r) => {
     const d = r?.data ?? r;
-    if (d?.content) downloadText(d.filename, d.content);
+    if (d?.content) downloadFile(d);
   });
   const columns: TableColumn<any>[] = [
     {
@@ -36,7 +36,7 @@ export default function ExportPage() {
           size="sm"
           onClick={() => act.mutate({ method: "post", url: `${EP}/customers` })}
         >
-          <Download className="size-3.5" /> Xuất danh sách khách hàng (CSV)
+          <Download className="size-3.5" /> Xuất danh sách khách hàng (Excel)
         </Button>
       </div>
       <TableCustom<any>

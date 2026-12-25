@@ -1,5 +1,4 @@
 import { ROUTES } from "@/common/constants";
-import { LEAD_RATING, toFormOptions } from "@/common/enums";
 import { DuplicateAlert } from "@/components/crm";
 import BaseView from "@/components/layout/BaseView";
 import { FormCustom, type FormField } from "@/components/layout/FormCustom";
@@ -10,6 +9,8 @@ import { useEmployeeSelectBox } from "@/hooks/employee";
 import { leadHooks } from "@/hooks/lead";
 import { useRouter } from "@/routes/hooks";
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { type Qualify, QualifyCard } from "../Qualify";
 
 const R = ROUTES.MAIN.SALES.children.LEAD;
 const KEYS = [
@@ -23,14 +24,20 @@ const KEYS = [
   "expectedAmount",
   "leadSourceId",
   "ownerEmployeeId",
-  "score",
-  "rating",
 ];
 
 export function LeadForm({ initData }: { initData?: LeadDto }) {
   const router = useRouter();
   const isEdit = Boolean(initData?.id);
   const [watch, setWatch] = useState<Record<string, any>>({});
+  const [qs] = useSearchParams();
+  const [q, setQ] = useState<Qualify>({
+    signals: initData?.signals,
+    bant: initData?.bant,
+    territoryId: initData?.territoryId,
+    productId: initData?.productId,
+  });
+  const [touched, setTouched] = useState(false);
   const { data: sources } = useLeadSourceOptions();
   const { data: employees } = useEmployeeSelectBox();
   const { data: dup } = useCheckDuplicate(
@@ -90,13 +97,6 @@ export function LeadForm({ initData }: { initData?: LeadDto }) {
       type: "number",
       min: 0,
     },
-    {
-      name: "rating",
-      label: "Đánh giá",
-      type: "select",
-      options: toFormOptions(LEAD_RATING),
-    },
-    { name: "score", label: "Điểm (0–100)", type: "number", min: 0, max: 100 },
     { name: "need", label: "Nhu cầu", type: "textarea", gridColumn: "span 3" },
   ];
 
@@ -104,10 +104,21 @@ export function LeadForm({ initData }: { initData?: LeadDto }) {
     <BaseView>
       <div className="flex flex-col gap-3">
         <DuplicateAlert items={duplicates} />
+        <QualifyCard
+          value={q}
+          isEdit={isEdit}
+          onChange={(v) => {
+            setQ(v);
+            setTouched(true);
+          }}
+        />
         <FormCustom
           title={isEdit ? `Sửa tiềm năng ${initData?.code}` : "Thêm tiềm năng"}
           fields={fields}
-          initialValues={initData}
+          initialValues={
+            initData ??
+            (qs.get("phone") ? { phone: qs.get("phone") } : undefined)
+          }
           onChangeValue={(v) =>
             setWatch({ phone: v.phone, email: v.email, taxCode: v.taxCode })
           }
@@ -122,10 +133,9 @@ export function LeadForm({ initData }: { initData?: LeadDto }) {
             for (const k of KEYS) {
               const v = values[k];
               if (v === "" || v === undefined || v === null) continue;
-              (payload as any)[k] = ["expectedAmount", "score"].includes(k)
-                ? Number(v)
-                : v;
+              (payload as any)[k] = k === "expectedAmount" ? Number(v) : v;
             }
+            if (touched) Object.assign(payload, q);
             if (isEdit) onUpdate({ ...payload, id: initData!.id });
             else onCreate(payload);
           }}

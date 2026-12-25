@@ -111,6 +111,20 @@ import SettlementDetailPage from "@/pages/main/channel/settlement/detail";
 import DistributorListPage from "@/pages/main/channel/distributor";
 import DistributorDetailPage from "@/pages/main/channel/distributor/detail";
 import DistributorOrderPage from "@/pages/main/channel/distributor-order";
+import LeadSettingPage from "@/pages/main/sales/lead/settings";
+import OpportunityPoolPage from "@/pages/main/sales/opportunity/pool";
+import CustomerMergePage from "@/pages/main/customer/merge";
+import WarrantyPage from "@/pages/main/support/warranty";
+import CallDeskPage from "@/pages/main/call/desk";
+import CallLogPage from "@/pages/main/call/logs";
+import CallListPage from "@/pages/main/call/lists";
+import CallReportPage from "@/pages/main/call/report";
+import CallSettingPage from "@/pages/main/call/settings";
+import ScenarioListPage from "@/pages/main/automation/scenario";
+import ScenarioDetailPage from "@/pages/main/automation/scenario/detail";
+import AbTestPage from "@/pages/main/automation/ab-test";
+import AttributionPage from "@/pages/main/automation/attribution";
+import DistributorBonusPage from "@/pages/main/channel/bonus";
 import NotFound from "@/pages/other/NotFound";
 import { Route, Routes } from "react-router-dom";
 import AuthBootstrap from "./AuthBootstrap";
@@ -124,6 +138,65 @@ export default function AppRoutes() {
         <Route element={<PrivateRoute />}>
           <Route element={<AppLayout />}>
             <Route index element={<HomePage />} />
+            <Route
+              path={ROUTES.MAIN.SALES.children.LEAD_SETTING.path}
+              element={<LeadSettingPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.OPPORTUNITY_POOL.path}
+              element={<OpportunityPoolPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CUSTOMER_MANAGER.children.CUSTOMER_MERGE.path}
+              element={<CustomerMergePage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.WARRANTY.path}
+              element={<WarrantyPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CALL_CENTER.children.CALL_DESK.path}
+              element={<CallDeskPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CALL_CENTER.children.CALL_LOG.path}
+              element={<CallLogPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CALL_CENTER.children.CALL_LIST.path}
+              element={<CallListPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CALL_CENTER.children.CALL_REPORT.path}
+              element={<CallReportPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CALL_CENTER.children.CALL_SETTING.path}
+              element={<CallSettingPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.AUTOMATION_GROUP.children.AUTOMATION.path}
+              element={<ScenarioListPage />}
+            />
+            <Route
+              path={
+                ROUTES.MAIN.AUTOMATION_GROUP.children.AUTOMATION.children.DETAIL
+                  .path
+              }
+              element={<ScenarioDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.AUTOMATION_GROUP.children.AB_TEST.path}
+              element={<AbTestPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.AUTOMATION_GROUP.children.ATTRIBUTION.path}
+              element={<AttributionPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CHANNEL.children.DISTRIBUTOR_BONUS.path}
+              element={<DistributorBonusPage />}
+            />
             <Route
               path={ROUTES.MAIN.SALES.children.LEAD.path}
               element={<LeadListPage />}
