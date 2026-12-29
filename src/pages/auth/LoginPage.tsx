@@ -1,4 +1,4 @@
-import { Handshake } from "lucide-react";
+import logoUrl from "@/assets/icons/logo.svg";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuthStore } from "@/store/authStore";
@@ -136,9 +136,9 @@ export default function LoginPage() {
 
         <div className="relative z-10 w-full max-w-125 space-y-12">
           <div className="flex items-center gap-2.5 text-(--ball)">
-            <Handshake className="size-7" />
+            <img src={logoUrl} alt="" className="size-9" />
             <span className="font-['Syne'] text-xl font-extrabold tracking-[0.14em] uppercase text-(--line)">
-              CRM
+              THOHO CRM
             </span>
           </div>
 
@@ -168,9 +168,9 @@ export default function LoginPage() {
       <div className="flex w-full items-center justify-center bg-(--paper) p-10 text-(--ink) md:w-120 md:p-12">
         <div className="mx-auto w-full max-w-[384px]">
           <div className="mb-10 flex items-center gap-2.5 text-(--court) md:hidden">
-            <Handshake className="size-6" />
+            <img src={logoUrl} alt="" className="size-8" />
             <span className="font-['Syne'] text-base font-extrabold tracking-[0.14em] uppercase">
-              CRM
+              THOHO CRM
             </span>
           </div>
 
