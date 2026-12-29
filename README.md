@@ -1,11 +1,16 @@
-# CRM Admin
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
+  <img src=".github/assets/logo.svg" alt="THOHO CRM" height="72">
+</picture>
 
-Trang quản trị của phân hệ **CRM** trong bộ ERP, dành cho nhân viên văn phòng, chăm sóc khách hàng, kế toán công nợ, thu ngân và quản lý bán hàng. Trang này cũng có cổng riêng cho nhà phân phối.
+# THOHO CRM Admin
+
+Trang quản trị của phân hệ **CRM** trong bộ THOHO ERP, dành cho nhân viên văn phòng, chăm sóc khách hàng, kế toán công nợ, thu ngân và quản lý bán hàng. Trang này cũng có cổng riêng cho nhà phân phối.
 
 Viết bằng React 19, Vite 8, TypeScript, Tailwind 4, shadcn/ui, TanStack Query, React Router 7 và Zustand. Giao diện tiếng Việt.
 
-- Máy chủ: [crm-api](https://github.com/HoangHoan04/crm-api)
-- Ứng dụng cho nhân viên đi thị trường: [crm-mobile](https://github.com/HoangHoan04/crm-mobile)
+- Máy chủ: [thoho-crm-api](https://github.com/HoangHoan04/crm-api)
+- Ứng dụng cho nhân viên đi thị trường: [thoho-crm-mobile](https://github.com/HoangHoan04/crm-mobile)
 
 ## Màn hình
 
@@ -43,15 +48,15 @@ Viết bằng React 19, Vite 8, TypeScript, Tailwind 4, shadcn/ui, TanStack Quer
 
 ## Chạy trên máy
 
-Cần Node.js 22 và `crm-api` đang chạy ở `http://localhost:4041`.
+Cần Node.js 22 và `thoho-crm-api` đang chạy ở `http://localhost:4041`.
 
 ```bash
-cp .env.example .env     # VITE_API_BASE_URL trỏ tới crm-api
+cp .env.example .env     # VITE_API_BASE_URL trỏ tới thoho-crm-api
 npm install
 npm run dev
 ```
 
-Mở <http://localhost:3056>. Đăng nhập bằng tài khoản tạo từ `yarn seed:admin` bên crm-api.
+Mở <http://localhost:3056>. Đăng nhập bằng tài khoản tạo từ `yarn seed:admin` bên thoho-crm-api.
 
 | Lệnh                | Việc                                 |
 | ------------------- | ------------------------------------ |
@@ -78,7 +83,7 @@ src/
 ├── common/enums/crm.ts          # trạng thái, nhãn, màu
 ├── components/crm/              # thành phần riêng của CRM: cảnh báo trùng, nhãn, định dạng tiền và ngày
 ├── components/layout/           # khung trang, bảng, biểu mẫu, bộ lọc dùng chung
-├── dto/                         # kiểu dữ liệu khớp crm-api
+├── dto/                         # kiểu dữ liệu khớp thoho-crm-api
 ├── hooks/                       # truy vấn và thao tác theo nghiệp vụ, _crud.ts dùng chung
 ├── pages/main/                  # trang nghiệp vụ, mỗi nhóm một thư mục
 ├── pages/portal/                # cổng nhà phân phối
@@ -89,8 +94,8 @@ src/
 
 Các danh mục đơn giản dùng chung một bộ trang trong `pages/main/catalog/_shared`, mỗi danh mục chỉ khai báo cấu hình trong `configs.tsx`.
 
-## Các phân hệ khác trong bộ ERP
+## Các phân hệ khác trong bộ THOHO ERP
 
-- Core Platform: [coreplatform-api](https://github.com/HoangHoan04/coreplatform-api), [coreplatform-admin](https://github.com/HoangHoan04/coreplatform-admin)
-- HRM: [hrm-api](https://github.com/HoangHoan04/hrm-api), [hrm-admin](https://github.com/HoangHoan04/hrm-admin), [hrm-mobile](https://github.com/HoangHoan04/hrm-mobile)
-- WMS: [wms-api](https://github.com/HoangHoan04/wms-api), [wms-admin](https://github.com/HoangHoan04/wms-admin)
+- Core Platform: [thoho-core-api](https://github.com/HoangHoan04/coreplatform-api), [thoho-core-admin](https://github.com/HoangHoan04/coreplatform-admin)
+- HRM: [thoho-hrm-api](https://github.com/HoangHoan04/hrm-api), [thoho-hrm-admin](https://github.com/HoangHoan04/hrm-admin), [thoho-hrm-mobile](https://github.com/HoangHoan04/hrm-mobile)
+- WMS: [thoho-wms-api](https://github.com/HoangHoan04/wms-api), [thoho-wms-admin](https://github.com/HoangHoan04/wms-admin)

@@ -1,4 +1,4 @@
-import { Handshake } from "lucide-react";
+import logoUrl from "@/assets/icons/logo.svg";
 import { ROUTES } from "@/common/constants";
 import {
   Tooltip,
@@ -47,11 +47,7 @@ const collectOpenIds = (
 };
 
 export const AppLogo = ({ className = "w-9 h-9" }) => (
-  <div
-    className={`${className} flex items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white shadow-sm`}
-  >
-    <Handshake className="w-3/5 h-3/5" />
-  </div>
+  <img src={logoUrl} alt="" className={className} />
 );
 
 export const AppSidebar: React.FC = () => {
@@ -392,7 +388,7 @@ export const AppSidebar: React.FC = () => {
 
             <div className="flex flex-col">
               <span className="text-md font-extrabold tracking-wider whitespace-nowrap logo-shimmer text-slate-900 leading-tight">
-                CRM
+                THOHO CRM
               </span>
               <span className="text-[0.65rem] tracking-[0.25em] font-semibold text-cyan-600 uppercase leading-none">
                 QUẢN LÝ KHÁCH HÀNG
