@@ -18,6 +18,7 @@ import {
   territoryHooks,
   useTerritoryOptions,
 } from "@/hooks/catalog";
+import { ProductStock } from "./ProductStock";
 import type { CatalogConfig } from "./types";
 
 const C = ROUTES.MAIN.CATALOG.children;
@@ -206,12 +207,25 @@ export const productConfig: CatalogConfig = {
       align: "right",
       body: (r: any) => money(r.standardCost),
     },
+    {
+      field: "available",
+      header: "Tồn bán được",
+      width: 130,
+      align: "right",
+      body: (r: any) =>
+        r.isService
+          ? "Dịch vụ"
+          : r.available == null
+            ? "—"
+            : Number(r.available).toLocaleString("vi-VN"),
+    },
   ],
-  useExtraFields: () => [
+  useExtraFields: (_, current) => [
     {
       name: "uomCode",
       label: "Đơn vị tính",
       type: "input",
+      disabled: current?.managedByWms,
       required: true,
       maxLength: 50,
       placeholder: "Cái, Bộ, Hộp…",
@@ -246,6 +260,7 @@ export const productConfig: CatalogConfig = {
       value: r.warrantyMonths ? `${r.warrantyMonths} tháng` : "Không",
     },
   ],
+  DetailExtra: ProductStock,
   defaultValues: { vatRate: 10 } as any,
   toPayload: (v) => ({
     ...v,

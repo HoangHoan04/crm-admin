@@ -81,6 +81,19 @@ export function LineItemsEditor({
                     {product && (
                       <div className="mt-1 text-xs text-muted-foreground">
                         ĐVT: {product.uomCode}
+                        {product.available != null && !product.isService && (
+                          <span
+                            className={
+                              Number(l.qty) > product.available
+                                ? "text-amber-700"
+                                : undefined
+                            }
+                          >
+                            {" "}
+                            · Tồn bán được{" "}
+                            {product.available.toLocaleString("vi-VN")}
+                          </span>
+                        )}
                       </div>
                     )}
                   </td>

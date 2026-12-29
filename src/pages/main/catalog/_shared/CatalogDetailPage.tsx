@@ -84,6 +84,7 @@ export default function CatalogDetailPage({
               />
             </CardContent>
           </Card>
+          {config.DetailExtra && <config.DetailExtra row={data} />}
         </div>
       ),
     },

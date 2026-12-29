@@ -14,6 +14,7 @@ export interface CatalogDto extends BaseDto {
   name: string;
   description?: string;
   isActive: boolean;
+  managedByWms?: boolean;
   channel?: string;
   appliesTo?: string;
   parentId?: string | null;
@@ -252,6 +253,9 @@ export interface ProductOption extends SelectOption {
   uomCode: string;
   vatRate: string | number;
   standardCost?: string | number;
+  /** Tồn bán được do Kho vận báo; null là chưa nối hoặc chưa có số. */
+  available?: number | null;
+  isService?: boolean;
 }
 
 export interface ApprovalRuleDto {
@@ -447,10 +451,15 @@ export interface SalesOrderLineDto extends BaseDto {
   taxAmount: string | number;
   deliveredQty: string | number;
   overDeliveryPercent: string | number;
-  product?: { code: string; name: string };
+  reservedQty?: string | number | null;
+  shortageQty?: string | number | null;
+  available?: number | null;
+  product?: { code: string; name: string; isService?: boolean };
 }
 
 export interface SalesOrderDto extends BaseDto {
+  wmsNo?: string;
+  wmsManaged?: boolean;
   redeemPoints?: number;
   code: string;
   channel: string;

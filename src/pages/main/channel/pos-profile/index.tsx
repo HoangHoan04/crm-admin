@@ -128,7 +128,10 @@ export default function PosProfilePage() {
               onChange={(e) => setF({ ...f, code: e.target.value })}
             />
           </Field>
-          <Field label="Kho xuất">
+          <Field
+            label="Mã kho xuất"
+            hint="Trùng mã kho bên Kho vận; trống thì dùng kho mặc định"
+          >
             <Input
               value={f.warehouseCode}
               onChange={(e) => setF({ ...f, warehouseCode: e.target.value })}

@@ -28,6 +28,8 @@ export interface CatalogConfig {
   /** Trả về các trường thêm vào form (useFormFields để dùng hook select-box). */
   useExtraFields?: (isEdit: boolean, current?: CatalogDto) => FormField[];
   extraInfo?: (row: CatalogDto) => { label: string; value: React.ReactNode }[];
+  /** Khối thêm ở trang chi tiết. */
+  DetailExtra?: React.ComponentType<{ row: CatalogDto }>;
   defaultValues?: Partial<CatalogDto>;
   /** Chuyển giá trị form trước khi gửi (ví dụ đổi chuỗi sang số). */
   toPayload?: (values: Record<string, any>) => Record<string, any>;
