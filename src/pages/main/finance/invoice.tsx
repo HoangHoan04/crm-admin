@@ -1,4 +1,5 @@
 import {
+  EINVOICE_STATUS,
   INVOICE_KIND,
   INVOICE_STATUS,
   opts,
@@ -9,6 +10,7 @@ import {
   CrmTag,
   dmy,
   dmyhm,
+  downloadFile,
   FormDialog,
   money,
   NativeSelect,
@@ -20,9 +22,13 @@ import {
 } from "@/components/crm";
 import BaseView from "@/components/layout/BaseView";
 import type { TableColumn } from "@/components/layout/TableCustom";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAct, useGet, usePaged } from "@/hooks/_api";
-import { Ban, Eye, FileCheck2 } from "lucide-react";
+import rootApiService from "@/services/api.service";
+import { useToast } from "@/store/toastStore";
+import { useQueryClient } from "@tanstack/react-query";
+import { Ban, Download, Eye, FileCheck2, FileSearch, Send } from "lucide-react";
 import { useState } from "react";
 
 const EP = `${API}/invoices`;
@@ -31,6 +37,113 @@ export function InvoiceStatusTag({ i }: { i: any }) {
   if (i.kind === "credit_note" && i.status === "issued")
     return <span className="text-sm text-green-700">Đã ghi số</span>;
   return <CrmTag items={INVOICE_STATUS} code={i.status} />;
+}
+
+/** Nhà cung cấp có thể trả lời chậm, tài liệu của họ khuyên chờ ít nhất 90 giây. */
+const SLOW = 170_000;
+
+type EInvoiceConfig = {
+  data: {
+    ready: boolean;
+    missing: string[];
+    canPreview: boolean;
+    canFile: boolean;
+  };
+};
+const useEInvoiceConfig = () =>
+  useGet<EInvoiceConfig>(`${EP}/einvoice/config`).data?.data;
+
+/** Tải PDF (xem trước hoặc hóa đơn đã phát hành). */
+function PdfButton({ id, preview }: { id: string; preview?: boolean }) {
+  const { showToast } = useToast();
+  const [busy, setBusy] = useState(false);
+  return (
+    <Button
+      size="sm"
+      variant="outline"
+      className="self-start"
+      disabled={busy}
+      onClick={async () => {
+        setBusy(true);
+        try {
+          const r: any = await rootApiService.post(
+            `${EP}/${id}/einvoice/${preview ? "preview" : "file"}`,
+            {},
+            undefined,
+            SLOW,
+          );
+          downloadFile(r.data);
+        } catch (e: any) {
+          showToast({ type: "error", title: "Lỗi", message: e?.message });
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      {preview ? (
+        <FileSearch className="size-3.5" />
+      ) : (
+        <Download className="size-3.5" />
+      )}
+      {busy ? "Đang tải…" : preview ? "Tải bản xem trước" : "Tải PDF hóa đơn"}
+    </Button>
+  );
+}
+
+function PublishDialog({
+  invoice: i,
+  canPreview,
+  onClose,
+}: {
+  invoice: any;
+  canPreview: boolean;
+  onClose: () => void;
+}) {
+  const act = useAct([[`${EP}/pagination`]]);
+  const qc = useQueryClient();
+  const uncertain = ["unknown", "sending"].includes(i.einvoiceStatus);
+  return (
+    <FormDialog
+      open
+      onOpenChange={onClose}
+      title={`Phát hành hóa đơn điện tử cho ${i.code}`}
+      description={
+        uncertain
+          ? "Lần gửi trước chưa rõ kết quả. Hệ thống tra với nhà cung cấp trước: đã phát hành thì lấy số về, chưa có thì mới gửi lại."
+          : "Hóa đơn đã phát hành thì không xóa được, chỉ điều chỉnh hoặc thay thế. Bạn kiểm tra kỹ trước khi gửi."
+      }
+      submitText={uncertain ? "Tra và phát hành" : "Phát hành"}
+      onSubmit={() =>
+        act
+          .mutate({
+            method: "post",
+            url: `${EP}/${i.id}/einvoice/publish`,
+            timeout: SLOW,
+          })
+          // Gửi hỏng thì trạng thái vẫn đổi, phải đọc lại danh sách.
+          .catch((e: unknown) => {
+            qc.invalidateQueries({ queryKey: [`${EP}/pagination`] });
+            throw e;
+          })
+      }
+    >
+      <div className="grid grid-cols-2 gap-2 text-sm">
+        <div>
+          Khách: <b>{i.customer?.name}</b>
+        </div>
+        <div>Ngày giao: {dmy(i.deliveryDate)}</div>
+        <div>Tiền hàng: {money(i.subtotal)}</div>
+        <div>Thuế: {money(i.taxAmount)}</div>
+        <div>
+          Tổng: <b>{money(i.total)}</b>
+        </div>
+      </div>
+      {i.einvoiceError && (
+        <p className="text-sm text-red-600">Lần trước: {i.einvoiceError}</p>
+      )}
+      {canPreview && <PdfButton id={i.id} preview />}
+    </FormDialog>
+  );
 }
 
 export function InvoiceDetail({
@@ -42,6 +155,7 @@ export function InvoiceDetail({
 }) {
   const { data } = useGet<any>(`${EP}/${id}`);
   const i = data?.data;
+  const einvoice = useEInvoiceConfig();
   return (
     <FormDialog
       open
@@ -76,6 +190,25 @@ export function InvoiceDetail({
               </b>
             </div>
           </div>
+          {i.einvoiceStatus && (
+            <div className="flex flex-col gap-2 rounded-md border p-3 text-sm">
+              <div>
+                Hóa đơn điện tử:{" "}
+                <CrmTag items={EINVOICE_STATUS} code={i.einvoiceStatus} />{" "}
+                {i.einvoiceSentAt && <>gửi lúc {dmyhm(i.einvoiceSentAt)}</>}
+              </div>
+              {i.einvoiceResult?.taxAuthorityCode && (
+                <div>Mã cơ quan thuế: {i.einvoiceResult.taxAuthorityCode}</div>
+              )}
+              {i.einvoiceResult?.lookupCode && (
+                <div>Mã tra cứu: {i.einvoiceResult.lookupCode}</div>
+              )}
+              {i.einvoiceError && (
+                <div className="text-red-600">{i.einvoiceError}</div>
+              )}
+              {i.einvoiceResult && einvoice?.canFile && <PdfButton id={i.id} />}
+            </div>
+          )}
           <div className="rounded-md border text-sm">
             <div className="grid grid-cols-[1fr_80px_130px_70px_140px] gap-2 border-b bg-muted/50 px-3 py-1.5 font-medium">
               <span>Hàng</span>
@@ -189,6 +322,8 @@ export default function InvoicePage() {
   });
   const [view, setView] = useState<string | null>(null);
   const [issue, setIssue] = useState<any>(null);
+  const [publish, setPublish] = useState<any>(null);
+  const einvoice = useEInvoiceConfig();
   const [cancel, setCancel] = useState<any>(null);
   const act = useAct([[`${EP}/pagination`]]);
   const columns: TableColumn<any>[] = [
@@ -249,7 +384,16 @@ export default function InvoicePage() {
       field: "status",
       header: "Trạng thái",
       width: 130,
-      body: (r) => <CrmTag items={INVOICE_STATUS} code={r.status} />,
+      body: (r) => (
+        <div className="flex flex-col items-start gap-1">
+          <CrmTag items={INVOICE_STATUS} code={r.status} />
+          {r.status === "requested" && r.einvoiceStatus && (
+            <span title={r.einvoiceError ?? undefined}>
+              <CrmTag items={EINVOICE_STATUS} code={r.einvoiceStatus} />
+            </span>
+          )}
+        </div>
+      ),
     },
   ];
   return (
@@ -288,9 +432,20 @@ export default function InvoicePage() {
             onClick: (r) => setView(r.id),
           },
           {
+            key: "pb",
+            icon: <Send className="size-3.5" />,
+            tooltip: "Phát hành hóa đơn điện tử",
+            severity: "success",
+            visible: (r) =>
+              !!einvoice?.ready &&
+              r.status === "requested" &&
+              r.kind === "invoice",
+            onClick: setPublish,
+          },
+          {
             key: "is",
             icon: <FileCheck2 className="size-3.5" />,
-            tooltip: "Ghi số hóa đơn điện tử",
+            tooltip: "Ghi số hóa đơn đã phát hành ở nơi khác",
             severity: "success",
             visible: (r) => r.status === "requested",
             onClick: setIssue,
@@ -334,6 +489,20 @@ export default function InvoicePage() {
           </div>
         }
       />
+      {einvoice && !einvoice.ready && (
+        <p className="mt-2 text-xs text-muted-foreground">
+          Chưa nối nhà cung cấp hóa đơn điện tử, kế toán phát hành trên trang
+          của nhà cung cấp rồi ghi số vào đây. Máy chủ còn thiếu:{" "}
+          {einvoice.missing.join(", ")}.
+        </p>
+      )}
+      {publish && (
+        <PublishDialog
+          invoice={publish}
+          canPreview={!!einvoice?.canPreview}
+          onClose={() => setPublish(null)}
+        />
+      )}
       {view && <InvoiceDetail id={view} onClose={() => setView(null)} />}
       {issue && (
         <PromptDialog

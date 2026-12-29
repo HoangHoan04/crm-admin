@@ -223,8 +223,12 @@ const request = async <T>(
 const rootApiService = {
   get: <T>(url: string, headers?: Record<string, string>) =>
     request<T>(url, "GET", { headers }),
-  post: <T>(url: string, body?: any, headers?: Record<string, string>) =>
-    request<T>(url, "POST", { body, headers }),
+  post: <T>(
+    url: string,
+    body?: any,
+    headers?: Record<string, string>,
+    timeout?: number,
+  ) => request<T>(url, "POST", { body, headers, timeout }),
   put: <T>(url: string, body?: any, headers?: Record<string, string>) =>
     request<T>(url, "PUT", { body, headers }),
   patch: <T>(url: string, body?: any, headers?: Record<string, string>) =>

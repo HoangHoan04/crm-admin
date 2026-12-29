@@ -25,6 +25,7 @@ export default function ShopListPage() {
     stockSyncPercent: "90",
     stockThreshold: "3",
     settlementDays: "14",
+    warehouseCode: "",
   });
   const act = useAct(
     [[EP.ROOT]],
@@ -94,6 +95,7 @@ export default function ShopListPage() {
               stockSyncPercent: Number(f.stockSyncPercent),
               stockThreshold: Number(f.stockThreshold),
               settlementDays: Number(f.settlementDays),
+              warehouseCode: f.warehouseCode.trim() || undefined,
             },
           })
         }
@@ -143,6 +145,15 @@ export default function ShopListPage() {
             />
           </Field>
         </div>
+        <Field
+          label="Mã kho trên sàn"
+          hint="Bắt buộc với Tiki khi đẩy tồn (mã số). Sàn khác để trống thì dùng kho mặc định."
+        >
+          <Input
+            value={f.warehouseCode}
+            onChange={(e) => setF({ ...f, warehouseCode: e.target.value })}
+          />
+        </Field>
       </FormDialog>
     </BaseView>
   );

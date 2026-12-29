@@ -476,6 +476,11 @@ export const ROUTES = {
           label: "Thu tiền",
           path: "/finance/payments",
         },
+        BANK_TRANSACTION: {
+          key: "BANK_TRANSACTION",
+          label: "Giao dịch ngân hàng",
+          path: "/finance/bank-transactions",
+        },
         SALES_RETURN: {
           key: "SALES_RETURN",
           label: "Trả hàng",
