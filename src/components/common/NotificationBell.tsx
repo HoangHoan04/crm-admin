@@ -31,6 +31,7 @@ const LIST: Record<string, string> = {
   activity: "/engagement/activities",
   call: "/calls/logs",
   distributor_order: "/channels/distributor-orders",
+  marketplace_settlement: "/channels/settlements",
 };
 
 const pathOf = (refType?: string | null, refId?: string | null) =>

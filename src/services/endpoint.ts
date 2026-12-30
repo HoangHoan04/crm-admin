@@ -332,6 +332,8 @@ export const API_ENDPOINTS = {
       `/api/admin/marketplace-shops/${id}/connect-url`,
     CONNECT: (id: string) => `/api/admin/marketplace-shops/${id}/connect`,
     PULL: (id: string) => `/api/admin/marketplace-shops/${id}/pull`,
+    SETTLEMENTS_PULL: (id: string) =>
+      `/api/admin/marketplace-shops/${id}/settlements-pull`,
   },
   MP_ORDER: {
     ROOT: "/api/admin/marketplace-orders",
