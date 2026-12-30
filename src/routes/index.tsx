@@ -1,5 +1,6 @@
 import { ROUTES } from "@/common/constants";
 import AppLayout from "@/layout/AppLayout";
+import CoreLoginPage from "@/pages/auth/CoreLogin";
 import LoginPage from "@/pages/auth/LoginPage";
 import HomePage from "@/pages/main/home";
 import ContractPage from "@/pages/main/finance/contract";
@@ -114,6 +115,16 @@ import DistributorListPage from "@/pages/main/channel/distributor";
 import DistributorDetailPage from "@/pages/main/channel/distributor/detail";
 import DistributorOrderPage from "@/pages/main/channel/distributor-order";
 import LeadSettingPage from "@/pages/main/sales/lead/settings";
+import PromotionPage from "@/pages/main/promotion";
+import CompanyProfilePage from "@/pages/main/settings-company";
+import CalendarPage from "@/pages/main/calendar";
+import RecurringPage from "@/pages/main/recurring";
+import ForecastReorderPage from "@/pages/main/recurring/forecast";
+import KnowledgePage from "@/pages/main/knowledge";
+import NpsPage from "@/pages/main/nps";
+import MembershipPage from "@/pages/main/engagement/membership";
+import InboxPage from "@/pages/main/inbox";
+import ChatChannelPage from "@/pages/main/inbox/channels";
 import OpportunityPoolPage from "@/pages/main/sales/opportunity/pool";
 import CustomerMergePage from "@/pages/main/customer/merge";
 import WarrantyPage from "@/pages/main/support/warranty";
@@ -122,6 +133,8 @@ import CallLogPage from "@/pages/main/call/logs";
 import CallListPage from "@/pages/main/call/lists";
 import CallReportPage from "@/pages/main/call/report";
 import CallSettingPage from "@/pages/main/call/settings";
+import CallQualityPage from "@/pages/main/call/quality";
+import AiSettingPage from "@/pages/main/settings-ai";
 import ScenarioListPage from "@/pages/main/automation/scenario";
 import ScenarioDetailPage from "@/pages/main/automation/scenario/detail";
 import AbTestPage from "@/pages/main/automation/ab-test";
@@ -135,6 +148,7 @@ import PrivateRoute from "./PrivateRoute";
 export default function AppRoutes() {
   return (
     <Routes>
+      <Route path="/login/core" element={<CoreLoginPage />} />
       <Route element={<AuthBootstrap />}>
         <Route path={ROUTES.AUTH.LOGIN.path} element={<LoginPage />} />
         <Route element={<PrivateRoute />}>
@@ -175,6 +189,14 @@ export default function AppRoutes() {
             <Route
               path={ROUTES.MAIN.CALL_CENTER.children.CALL_SETTING.path}
               element={<CallSettingPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CALL_CENTER.children.CALL_QUALITY.path}
+              element={<CallQualityPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SETTINGS.children.AI_SETTING.path}
+              element={<AiSettingPage />}
             />
             <Route
               path={ROUTES.MAIN.AUTOMATION_GROUP.children.AUTOMATION.path}
@@ -511,6 +533,10 @@ export default function AppRoutes() {
               element={<PaymentTermDetailPage />}
             />
             <Route
+              path={ROUTES.MAIN.PRICING.children.PROMOTION.path}
+              element={<PromotionPage />}
+            />
+            <Route
               path={ROUTES.MAIN.PRICING.children.PRICE_LIST.path}
               element={<PriceListListPage />}
             />
@@ -543,6 +569,42 @@ export default function AppRoutes() {
             <Route
               path={ROUTES.MAIN.SUPPORT.children.TICKET.children.DETAIL.path}
               element={<TicketDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SETTINGS.children.COMPANY_PROFILE.path}
+              element={<CompanyProfilePage />}
+            />
+            <Route
+              path={ROUTES.MAIN.ENGAGEMENT.children.MY_CALENDAR.path}
+              element={<CalendarPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.RECURRING_ORDER.path}
+              element={<RecurringPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.PURCHASE_FORECAST.path}
+              element={<ForecastReorderPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.KNOWLEDGE.path}
+              element={<KnowledgePage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.NPS_SURVEY.path}
+              element={<NpsPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.ENGAGEMENT.children.MEMBERSHIP.path}
+              element={<MembershipPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.INBOX.path}
+              element={<InboxPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.CHAT_CHANNEL.path}
+              element={<ChatChannelPage />}
             />
             <Route
               path={ROUTES.MAIN.SUPPORT.children.SLA_POLICY.path}

@@ -17,13 +17,14 @@ export default function ConnectionCard({ shopId }: { shopId: string }) {
   const c = data?.data;
   const [form, setForm] = useState(false);
   const [drop, setDrop] = useState(false);
-  const [pulling, setPulling] = useState(false);
+  const [pulling, setPulling] = useState("");
   const { showToast } = useToast();
   const act = useAct([
     [EP.CONNECTION(shopId)],
     [EP.DETAIL(shopId)],
     [EP.ROOT],
     [API_ENDPOINTS.MP_ORDER.PAGINATION],
+    [API_ENDPOINTS.MP_SETTLEMENT.PAGINATION],
   ]);
   if (!c) return null;
 
@@ -43,18 +44,18 @@ export default function ConnectionCard({ shopId }: { shopId: string }) {
   };
   const connect = () =>
     c.mode === "credentials" ? setForm(true) : authorize();
-  const pull = async () => {
-    setPulling(true);
+  const pull = async (url: string) => {
+    setPulling(url);
     try {
       await act.mutate({
         method: "post",
-        url: EP.PULL(shopId),
+        url,
         timeout: 170_000,
       });
     } catch {
       refetch(); // lỗi đã hiện bằng thông báo, đọc lại để thấy trạng thái
     } finally {
-      setPulling(false);
+      setPulling("");
     }
   };
 
@@ -70,9 +71,26 @@ export default function ConnectionCard({ shopId }: { shopId: string }) {
         </CardTitle>
         <div className="flex flex-wrap gap-2">
           {c.connected && c.status === "connected" && (
-            <Button size="sm" onClick={pull} disabled={pulling}>
+            <Button
+              size="sm"
+              onClick={() => pull(EP.PULL(shopId))}
+              disabled={!!pulling}
+            >
               <DownloadCloud className="size-3.5" />
-              {pulling ? "Đang kéo đơn…" : "Kéo đơn ngay"}
+              {pulling === EP.PULL(shopId) ? "Đang kéo đơn…" : "Kéo đơn ngay"}
+            </Button>
+          )}
+          {c.connected && c.status === "connected" && c.canSettle && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => pull(EP.SETTLEMENTS_PULL(shopId))}
+              disabled={!!pulling}
+            >
+              <DownloadCloud className="size-3.5" />
+              {pulling === EP.SETTLEMENTS_PULL(shopId)
+                ? "Đang lấy…"
+                : "Lấy bảng trả tiền"}
             </Button>
           )}
           <Button
@@ -133,6 +151,34 @@ export default function ConnectionCard({ shopId }: { shopId: string }) {
               />
               Tự kéo đơn 10 phút một lần
             </label>
+            {c.canSettle ? (
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={!!c.autoSettle}
+                  onChange={(e) =>
+                    act.mutate({
+                      method: "put",
+                      url: EP.CONNECTION(shopId),
+                      body: {
+                        autoPull: !!c.autoPull,
+                        autoSettle: e.target.checked,
+                      },
+                    })
+                  }
+                />
+                Tự lấy bảng sàn trả tiền và đối soát mỗi sáng
+                <span className="text-muted-foreground">
+                  · lần cuối{" "}
+                  {c.lastSettleAt ? dmyhm(c.lastSettleAt) : "chưa có"}
+                </span>
+              </label>
+            ) : (
+              <p className="text-muted-foreground">
+                Sàn này không cho lấy bảng trả tiền tự động, kế toán nhập ở phần
+                Đối soát sàn.
+              </p>
+            )}
             {c.wmsEnabled && (
               <label className="flex items-center gap-2">
                 <input
@@ -158,7 +204,12 @@ export default function ConnectionCard({ shopId }: { shopId: string }) {
             )}
           </>
         )}
-        {c.lastError && (
+        {c.settleError && (
+          <Field label="Lỗi khi lấy bảng trả tiền">
+            <p className="text-red-600">{c.settleError}</p>
+          </Field>
+        )}
+        {c.lastError && c.lastError !== c.settleError && (
           <Field label="Lỗi gần nhất">
             <p className="text-red-600">{c.lastError}</p>
           </Field>

@@ -5,6 +5,7 @@ import {
   dmy,
   dmyhm,
   InfoItem,
+  PrintButton,
   money,
   percent,
   PromptDialog,
@@ -29,7 +30,6 @@ import {
   Edit,
   History,
   Info,
-  Printer,
   Send,
   ShoppingCart,
   Trash2,
@@ -37,6 +37,7 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
+import { ShareCard } from "./ShareCard";
 import { useNavigate, useParams } from "react-router-dom";
 
 const R = ROUTES.MAIN.SALES.children.QUOTATION;
@@ -293,13 +294,7 @@ export default function DetailQuotationPage() {
                     <ShoppingCart className="size-3.5" /> Lập đơn hàng
                   </Button>
                 )}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => window.print()}
-                >
-                  <Printer className="size-3.5" /> In
-                </Button>
+                <PrintButton path="quotations" id={q.id} />
                 {s === "draft" && q.revision === 1 && (
                   <Button
                     variant="ghost"
@@ -373,6 +368,8 @@ export default function DetailQuotationPage() {
               )}
             </CardContent>
           </Card>
+
+          <ShareCard id={q.id} status={s} />
 
           <Card>
             <CardHeader>

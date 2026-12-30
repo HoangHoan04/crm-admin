@@ -10,6 +10,7 @@ import {
   dmy,
   dmyhm,
   InfoItem,
+  PrintButton,
   money,
   percent,
   PromptDialog,
@@ -182,6 +183,7 @@ export default function DetailOrderPage() {
                     <Trash2 className="size-3.5" /> Xóa
                   </Button>
                 )}
+                <PrintButton path="sales-orders" id={o.id} />
                 <Button
                   variant="outline"
                   size="sm"
@@ -382,6 +384,10 @@ export default function DetailOrderPage() {
                 {[
                   ["Tổng tiền hàng", money(o.grossAmount)],
                   ["Chiết khấu", `−${money(o.discountAmount)}`],
+                  ...(o.promotions ?? []).map((p) => [
+                    `gồm ${p.name}${p.couponCode ? ` (${p.couponCode})` : ""}`,
+                    `−${money(p.amount)}`,
+                  ]),
                   ["Trước thuế", money(o.netAmount)],
                   ["Thuế GTGT", money(o.taxAmount)],
                 ].map(([k, v]) => (

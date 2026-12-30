@@ -9,6 +9,7 @@ import {
   CrmTag,
   dmy,
   dmyhm,
+  CustomFieldsCard,
   InfoItem,
   money,
   percent,
@@ -419,6 +420,7 @@ export default function DetailOpportunityPage() {
               </ol>
             </CardContent>
           </Card>
+          <CustomFieldsCard path="opportunities" id={id!} />
         </div>
       ),
     },

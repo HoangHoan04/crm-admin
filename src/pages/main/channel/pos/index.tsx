@@ -5,6 +5,7 @@ import {
   FormDialog,
   money,
   NativeSelect,
+  PromotionBox,
 } from "@/components/crm";
 import BaseView from "@/components/layout/BaseView";
 import { Button } from "@/components/ui/button";
@@ -143,6 +144,7 @@ function Register({
   const products = liveProducts ?? posCache.get<any[]>("products");
   const [pending, setPending] = useState(posQueue.list());
   const [redeem, setRedeem] = useState("");
+  const [codes, setCodes] = useState<string[]>([]);
   const [kw, setKw] = useState("");
   const [cart, setCart] = useState<Line[]>([]);
   const [quote, setQuote] = useState<any>(null);
@@ -162,6 +164,7 @@ function Register({
     setPay({ cash: "" });
     setPhone("");
     setRedeem("");
+    setCodes([]);
   };
   const sync = useCallback(async () => {
     if (!posQueue.list().length) return;
@@ -195,6 +198,8 @@ function Register({
           })),
           customerPhone: phone || undefined,
           redeemPoints: Number(redeem) || undefined,
+          usePromotions: true,
+          couponCodes: codes,
         })
         .then((r) => setQuote(r.data))
         .catch((e) =>
@@ -206,7 +211,7 @@ function Register({
         );
     }, 250);
     return () => clearTimeout(t);
-  }, [cart, phone, redeem]);
+  }, [cart, phone, redeem, codes]);
 
   const add = (p: any) =>
     setCart((c) => {
@@ -244,6 +249,9 @@ function Register({
       })),
       customerPhone: phone || undefined,
       redeemPoints: Number(redeem) || undefined,
+      // Mất mạng thì máy tính giá thường, máy chủ cũng phải tính như vậy.
+      usePromotions: !quote?.offline,
+      couponCodes: quote?.offline ? undefined : codes,
       clientRef: ref,
       soldAt: new Date().toISOString(),
     };
@@ -480,6 +488,12 @@ function Register({
                 <span>Thuế</span>
                 <span>{money(quote.vatAmount)}</span>
               </div>
+              {quote.promotionAmount > 0 && (
+                <div className="flex justify-between text-emerald-700">
+                  <span>Khuyến mại</span>
+                  <span>−{money(quote.promotionAmount)}</span>
+                </div>
+              )}
               {quote.redeemValue > 0 && (
                 <div className="flex justify-between text-emerald-700">
                   <span>Đổi {quote.redeemPoints} điểm</span>
@@ -491,6 +505,30 @@ function Register({
                 <span>{money(total)}</span>
               </div>
             </div>
+          )}
+          {cart.length > 0 && !quote?.offline && (
+            <PromotionBox
+              info={quote}
+              codes={codes}
+              onCodes={setCodes}
+              onAddGift={(g) =>
+                setCart((c) => {
+                  const i = c.findIndex((x) => x.productId === g.productId);
+                  return i < 0
+                    ? [
+                        ...c,
+                        {
+                          productId: g.productId,
+                          name: g.productName,
+                          qty: g.qty,
+                        },
+                      ]
+                    : c.map((x, j) =>
+                        j === i ? { ...x, qty: x.qty + g.qty } : x,
+                      );
+                })
+              }
+            />
           )}
           <div className="grid grid-cols-2 gap-2">
             {METHODS.map((m) => (
@@ -555,7 +593,13 @@ function Register({
           </div>
           <Button
             size="lg"
-            disabled={!quote || quote.error || change < 0 || selling}
+            disabled={
+              !quote ||
+              quote.error ||
+              quote.rejectedCodes?.length > 0 ||
+              change < 0 ||
+              selling
+            }
             onClick={() => void submit()}
           >
             Thu tiền {total ? money(total) : ""}

@@ -1,8 +1,10 @@
 import { ROUTES } from "@/common/constants";
 import { TICKET_PRIORITY, TICKET_STATUS } from "@/common/enums";
-import { CrmTag, dmyhm, SlaBadge } from "@/components/crm";
+import { API, CrmTag, dmyhm, SlaBadge } from "@/components/crm";
 import { Button } from "@/components/ui/button";
+import { usePaged } from "@/hooks/_api";
 import { ticketHooks } from "@/hooks/support";
+import { CHANNEL_TYPE } from "@/pages/main/inbox/constants";
 import { Headset } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -13,6 +15,11 @@ export function CustomerTicketsTab({ customerId }: { customerId: string }) {
   const { data, total } = ticketHooks.usePagination({
     skip: 0,
     take: 50,
+    where: { customerId },
+  });
+  const chats = usePaged<any>(`${API}/inbox/pagination`, {
+    skip: 0,
+    take: 20,
     where: { customerId },
   });
   const openComplaints = data.filter(
@@ -59,6 +66,28 @@ export function CustomerTicketsTab({ customerId }: { customerId: string }) {
       ))}
       {!data.length && (
         <p className="text-sm text-muted-foreground">Chưa có phiếu nào.</p>
+      )}
+      {chats.total > 0 && (
+        <>
+          <h3 className="mt-3 text-sm font-semibold">
+            Hội thoại trong hộp thư chung
+          </h3>
+          {chats.data.map((c) => (
+            <button
+              key={c.id}
+              className="flex items-center justify-between gap-3 rounded-md border p-3 text-left text-sm hover:border-primary"
+              onClick={() => navigate(`/support/inbox?id=${c.id}`)}
+            >
+              <span className="min-w-0 truncate">
+                <b>{CHANNEL_TYPE[c.channel?.channelType]}</b> {c.displayName}:{" "}
+                {c.lastMessageText}
+              </span>
+              <span className="shrink-0 text-xs text-muted-foreground">
+                {dmyhm(c.lastMessageAt)}
+              </span>
+            </button>
+          ))}
+        </>
       )}
     </div>
   );

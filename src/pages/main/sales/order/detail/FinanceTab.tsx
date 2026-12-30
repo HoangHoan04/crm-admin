@@ -1,5 +1,12 @@
 import { INVOICE_KIND, RETURN_STATUS } from "@/common/enums";
-import { API, CrmTag, dmy, EmployeeSelect, money } from "@/components/crm";
+import {
+  API,
+  CrmTag,
+  dmy,
+  EmployeeSelect,
+  money,
+  PaymentQr,
+} from "@/components/crm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -7,6 +14,8 @@ import { useAct, useGet, usePaged } from "@/hooks/_api";
 import { InvoiceDetail, InvoiceStatusTag } from "@/pages/main/finance/invoice";
 import { PaymentDialog } from "@/pages/main/finance/payment";
 import { ReturnDialog } from "@/pages/main/finance/sales-return";
+import { useUser } from "@/store/authStore";
+import { canAccessRoute } from "@/utils/permission.util";
 import { Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -124,11 +133,13 @@ export default function OrderFinanceTab({ order }: { order: any }) {
     take: 50,
     where: { salesOrderId: order.id },
   });
-  const pay = usePaged<any>(`${API}/payments/pagination`, {
-    skip: 0,
-    take: 50,
-    where: { customerId: order.customerId },
-  });
+  // Vai trò bán hàng mặc định không vào được phiếu thu, khi đó ẩn phần này.
+  const canPay = canAccessRoute(useUser(), "PAYMENT");
+  const pay = usePaged<any>(
+    `${API}/payments/pagination`,
+    { skip: 0, take: 50, where: { customerId: order.customerId } },
+    canPay,
+  );
   const deposits = pay.data.filter((p) => p.salesOrderId === order.id);
   const [view, setView] = useState<string | null>(null);
   const [deposit, setDeposit] = useState(false);
@@ -186,7 +197,7 @@ export default function OrderFinanceTab({ order }: { order: any }) {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-base">Tiền cọc của đơn</CardTitle>
-          {["confirmed", "on_hold"].includes(order.status) && (
+          {canPay && ["confirmed", "on_hold"].includes(order.status) && (
             <Button
               size="sm"
               variant="outline"
@@ -215,9 +226,12 @@ export default function OrderFinanceTab({ order }: { order: any }) {
           ))}
           {!deposits.length && (
             <div className="text-muted-foreground">
-              Chưa thu cọc. Tiền cọc làm giảm nợ dự kiến khi xét hạn mức.
+              {canPay
+                ? "Chưa thu cọc. Tiền cọc làm giảm nợ dự kiến khi xét hạn mức."
+                : "Kế toán ghi nhận tiền cọc. Gửi khách mã bên dưới để chuyển khoản."}
             </div>
           )}
+          <PaymentQr kind="order" id={order.id} />
         </CardContent>
       </Card>
       <Card>

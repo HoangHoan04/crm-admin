@@ -12,6 +12,8 @@ import {
   CrmTag,
   dmy,
   dmyhm,
+  CustomerBriefCard,
+  CustomFieldsCard,
   InfoItem,
   money,
   PromptDialog,
@@ -36,7 +38,9 @@ import { CustomerCreditTab } from "./CreditTab";
 import { CustomerTicketsTab } from "./TicketsTab";
 import { CustomerPrivacyTab } from "./PrivacyTab";
 import CustomerReceivableTab from "./ReceivableTab";
+import { PortalAccounts } from "@/pages/main/channel/distributor/PortalAccounts";
 import { MergeRequestDialog } from "../merge";
+import { CustomerTierCard } from "@/pages/main/engagement/membership";
 import { ActivityDialog, ActivityList } from "@/pages/main/engagement/activity";
 import {
   ArrowLeft,
@@ -320,6 +324,14 @@ export default function DetailCustomerPage() {
               />
             </CardContent>
           </Card>
+          <CustomerBriefCard customerId={data.id} />
+          <CustomerTierCard customerId={data.id} />
+          <PortalAccounts
+            customerId={data.id}
+            path="customer-accounts"
+            emptyText="Chưa cấp. Khách có tài khoản sẽ tự xem đơn, công nợ, bảo hành, đặt lại hàng và gửi yêu cầu hỗ trợ."
+          />
+          <CustomFieldsCard path="customers" id={id!} />
         </div>
       ),
     },

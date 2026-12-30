@@ -1,3 +1,4 @@
+import { disablePush } from "@/utils/webPush";
 import AppBreadcrumb from "@/components/common/Breadcrumb";
 import FullScreen from "@/components/common/FullScreen";
 import NotificationBell from "@/components/common/NotificationBell";
@@ -196,6 +197,8 @@ export const AppNavbar: React.FC = () => {
   const handleLogout = async () => {
     clearTabs();
     resetSettings();
+    // Máy dùng chung: người sau không được nhận thông báo của người trước.
+    await disablePush().catch(() => {});
     await logout();
   };
 

@@ -7,9 +7,17 @@ import { useAct, useGet } from "@/hooks/_api";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 
-/** Tài khoản để nhà phân phối tự vào cổng; mật khẩu tạm chỉ hiện một lần. */
-export function PortalAccounts({ customerId }: { customerId: string }) {
-  const EP = `${API}/distributor-accounts`;
+/** Tài khoản để nhà phân phối hoặc khách tự vào cổng; mật khẩu tạm chỉ hiện một lần. */
+export function PortalAccounts({
+  customerId,
+  path = "distributor-accounts",
+  emptyText = "Chưa cấp. Nhà phân phối có tài khoản sẽ tự nhập đơn bán ra, xem tồn, đặt hàng và xem công nợ của mình.",
+}: {
+  customerId: string;
+  path?: "distributor-accounts" | "customer-accounts";
+  emptyText?: string;
+}) {
+  const EP = `${API}/${path}`;
   const { data } = useGet<any>(`${EP}/${customerId}`);
   const [pass, setPass] = useState<any>(null);
   const act = useAct(
@@ -18,6 +26,8 @@ export function PortalAccounts({ customerId }: { customerId: string }) {
   );
   const [open, setOpen] = useState(false);
   const [username, setUsername] = useState("");
+  // Khách là nhà phân phối thì cấp ở trang nhà phân phối; vai trò không có quyền thì ẩn.
+  if (path === "customer-accounts" && !data?.data) return null;
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
@@ -65,10 +75,7 @@ export function PortalAccounts({ customerId }: { customerId: string }) {
           </div>
         ))}
         {!data?.data?.length && (
-          <p className="text-muted-foreground">
-            Chưa cấp. Nhà phân phối có tài khoản sẽ tự nhập đơn bán ra, xem tồn,
-            đặt hàng và xem công nợ của mình.
-          </p>
+          <p className="text-muted-foreground">{emptyText}</p>
         )}
       </CardContent>
       <FormDialog

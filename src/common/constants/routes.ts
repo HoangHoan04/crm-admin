@@ -157,6 +157,16 @@ export const ROUTES = {
           label: "Bể cơ hội chung",
           path: "/sales/opportunity-pool",
         },
+        RECURRING_ORDER: {
+          key: "RECURRING_ORDER",
+          label: "Đơn định kỳ",
+          path: "/sales/recurring-orders",
+        },
+        PURCHASE_FORECAST: {
+          key: "PURCHASE_FORECAST",
+          label: "Dự đoán mua lại",
+          path: "/sales/purchase-forecasts",
+        },
         LEAD_SETTING: {
           key: "LEAD_SETTING",
           label: "Thiết lập tiềm năng",
@@ -229,6 +239,26 @@ export const ROUTES = {
             },
           },
         },
+        INBOX: {
+          key: "INBOX",
+          label: "Hộp thư chung",
+          path: "/support/inbox",
+        },
+        CHAT_CHANNEL: {
+          key: "CHAT_CHANNEL",
+          label: "Kênh chat",
+          path: "/support/chat-channels",
+        },
+        KNOWLEDGE: {
+          key: "KNOWLEDGE",
+          label: "Kho kiến thức",
+          path: "/support/knowledge",
+        },
+        NPS_SURVEY: {
+          key: "NPS_SURVEY",
+          label: "Khảo sát NPS",
+          path: "/support/nps",
+        },
         SLA_POLICY: {
           key: "SLA_POLICY",
           label: "Cam kết SLA",
@@ -276,6 +306,11 @@ export const ROUTES = {
           key: "CALL_REPORT",
           label: "Chỉ số tổng đài",
           path: "/calls/report",
+        },
+        CALL_QUALITY: {
+          key: "CALL_QUALITY",
+          label: "Chất lượng cuộc gọi",
+          path: "/calls/quality",
         },
         CALL_SETTING: {
           key: "CALL_SETTING",
@@ -525,6 +560,16 @@ export const ROUTES = {
           label: "Tích điểm",
           path: "/engagement/loyalty",
         },
+        MEMBERSHIP: {
+          key: "MEMBERSHIP",
+          label: "Hạng thành viên",
+          path: "/engagement/membership",
+        },
+        MY_CALENDAR: {
+          key: "MY_CALENDAR",
+          label: "Lịch Google và Outlook",
+          path: "/engagement/calendar",
+        },
       },
     },
 
@@ -626,6 +671,11 @@ export const ROUTES = {
               isShow: false,
             },
           },
+        },
+        PROMOTION: {
+          key: "PROMOTION",
+          label: "Khuyến mại",
+          path: "/pricing/promotions",
         },
         PAYMENT_TERM: {
           key: "PAYMENT_TERM",
@@ -873,6 +923,16 @@ export const ROUTES = {
       icon: Settings,
       path: "/settings",
       children: {
+        COMPANY_PROFILE: {
+          key: "COMPANY_PROFILE",
+          label: "Thông tin công ty",
+          path: "/settings/company",
+        },
+        AI_SETTING: {
+          key: "AI_SETTING",
+          label: "Trợ lý AI",
+          path: "/settings/ai",
+        },
         WMS_LINK: {
           key: "WMS_LINK",
           label: "Nối Kho vận",

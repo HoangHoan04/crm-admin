@@ -29,6 +29,7 @@ import {
   Lock,
   MessageSquareWarning,
   Plus,
+  Send,
   ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
@@ -149,6 +150,13 @@ export default function CommissionPage() {
     },
     { field: "disputeNote", header: "Khiếu nại", width: 200 },
   ];
+  const [missing, setMissing] = useState({
+    period: "",
+    codes: [] as string[],
+  });
+  const toHrm = useAct([[`${EP}/period/${period}`]], (r) =>
+    setMissing({ period, codes: r?.data?.unmatched ?? [] }),
+  );
   const exportFile = async () => {
     const r: any = await rootApiService.get(`${EP}/export/${period}`);
     const d = r?.data ?? r;
@@ -252,16 +260,42 @@ export default function CommissionPage() {
                   <Download className="size-3.5" /> Tệp chuyển lương
                 </Button>
               )}
+              {["approved", "exported"].includes(p?.status) && p.hrmReady && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={toHrm.isLoading}
+                  onClick={() =>
+                    toHrm
+                      .mutate({
+                        method: "post",
+                        url: `${EP}/send-hrm/${period}`,
+                        timeout: 40_000,
+                      })
+                      .catch(() => {})
+                  }
+                >
+                  <Send className="size-3.5" />{" "}
+                  {p.hrmSentAt ? "Gửi lại sang HRM" : "Gửi sang HRM"}
+                </Button>
+              )}
               <span className="text-xs text-muted-foreground">
                 {p?.lockedByName
                   ? `Khóa bởi ${p.lockedByName} ${dmyhm(p.lockedAt)}`
                   : ""}
                 {p?.approvedByName ? ` · Duyệt bởi ${p.approvedByName}` : ""}
+                {p?.hrmSentAt ? ` · Gửi HRM ${dmyhm(p.hrmSentAt)}` : ""}
               </span>
             </div>
           ),
         }}
       />
+      {missing.period === period && missing.codes.length > 0 && (
+        <p className="mt-3 rounded-md border border-amber-400 p-3 text-sm">
+          HRM không tìm thấy nhân viên: <b>{missing.codes.join(", ")}</b>. Kiểm
+          tra mã nhân viên hoặc email ở hai bên rồi gửi lại.
+        </p>
+      )}
       <div className="mt-4 rounded-md border p-3 text-sm">
         <div className="mb-2 flex items-center justify-between">
           <b>Chính sách hoa hồng</b>

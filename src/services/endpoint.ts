@@ -11,6 +11,9 @@ export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: "/api/admin/auth/login",
     LOGOUT: "/api/admin/auth/logout",
+    CORE_CONFIG: "/api/auth/core/config",
+    CORE_START: "/api/auth/core/start",
+    CORE_SESSION: "/api/auth/core/session",
     REFRESH_TOKEN: "/api/admin/auth/refresh-token",
     GET_INFO_USER: "/api/admin/auth/get-info-user",
     GET_TOKEN_ID: "/api/admin/auth/get-token-id",
@@ -329,6 +332,8 @@ export const API_ENDPOINTS = {
       `/api/admin/marketplace-shops/${id}/connect-url`,
     CONNECT: (id: string) => `/api/admin/marketplace-shops/${id}/connect`,
     PULL: (id: string) => `/api/admin/marketplace-shops/${id}/pull`,
+    SETTLEMENTS_PULL: (id: string) =>
+      `/api/admin/marketplace-shops/${id}/settlements-pull`,
   },
   MP_ORDER: {
     ROOT: "/api/admin/marketplace-orders",

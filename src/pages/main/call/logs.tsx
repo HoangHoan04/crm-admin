@@ -20,9 +20,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAct, useGet, usePaged } from "@/hooks/_api";
 import dayjs from "dayjs";
-import { ClipboardCheck, History, Play } from "lucide-react";
+import { ClipboardCheck, Gauge, History, Play } from "lucide-react";
 import { useState } from "react";
 import { CALLS, OutcomeDialog } from "./_shared";
+import { CallScoreDialog } from "./quality";
 
 const talk = (r: any) => {
   if (!r.answeredAt || !r.endedAt) return "—";
@@ -65,6 +66,7 @@ export default function CallLogPage() {
   });
   const [out, setOut] = useState<any>(null);
   const [listen, setListen] = useState<any>(null);
+  const [score, setScore] = useState<any>(null);
   const [reason, setReason] = useState("");
   const [url, setUrl] = useState("");
   const [logId, setLogId] = useState<string | null>(null);
@@ -145,6 +147,14 @@ export default function CallLogPage() {
             },
           },
           {
+            key: "s",
+            icon: <Gauge className="size-3.5" />,
+            tooltip: "Điểm chất lượng",
+            severity: "secondary",
+            visible: (r) => !!r.answeredAt && !!r.endedAt,
+            onClick: setScore,
+          },
+          {
             key: "l",
             icon: <History className="size-3.5" />,
             tooltip: "Ai đã nghe",
@@ -197,6 +207,7 @@ export default function CallLogPage() {
         }
       />
       {out && <OutcomeDialog call={out} onClose={() => setOut(null)} />}
+      {score && <CallScoreDialog call={score} onClose={() => setScore(null)} />}
       {logId && <RecordingLog id={logId} onClose={() => setLogId(null)} />}
       <FormDialog
         open={!!listen}
