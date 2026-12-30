@@ -550,6 +550,11 @@ export const ROUTES = {
           label: "Hạng thành viên",
           path: "/engagement/membership",
         },
+        MY_CALENDAR: {
+          key: "MY_CALENDAR",
+          label: "Lịch Google và Outlook",
+          path: "/engagement/calendar",
+        },
       },
     },
 
