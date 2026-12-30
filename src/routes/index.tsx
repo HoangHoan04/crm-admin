@@ -133,6 +133,8 @@ import CallLogPage from "@/pages/main/call/logs";
 import CallListPage from "@/pages/main/call/lists";
 import CallReportPage from "@/pages/main/call/report";
 import CallSettingPage from "@/pages/main/call/settings";
+import CallQualityPage from "@/pages/main/call/quality";
+import AiSettingPage from "@/pages/main/settings-ai";
 import ScenarioListPage from "@/pages/main/automation/scenario";
 import ScenarioDetailPage from "@/pages/main/automation/scenario/detail";
 import AbTestPage from "@/pages/main/automation/ab-test";
@@ -187,6 +189,14 @@ export default function AppRoutes() {
             <Route
               path={ROUTES.MAIN.CALL_CENTER.children.CALL_SETTING.path}
               element={<CallSettingPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.CALL_CENTER.children.CALL_QUALITY.path}
+              element={<CallQualityPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SETTINGS.children.AI_SETTING.path}
+              element={<AiSettingPage />}
             />
             <Route
               path={ROUTES.MAIN.AUTOMATION_GROUP.children.AUTOMATION.path}

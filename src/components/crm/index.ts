@@ -14,3 +14,4 @@ export * from "./CustomFieldsCard";
 export * from "./PrintButton";
 export * from "./PromotionBox";
 export * from "./CannedPicker";
+export * from "./AiBox";

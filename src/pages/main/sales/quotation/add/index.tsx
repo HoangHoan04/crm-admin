@@ -1,5 +1,10 @@
 import { ROUTES } from "@/common/constants";
-import { LineItemsEditor, RedeemField, TotalsBox } from "@/components/crm";
+import {
+  DraftFromMessage,
+  LineItemsEditor,
+  RedeemField,
+  TotalsBox,
+} from "@/components/crm";
 import BaseView from "@/components/layout/BaseView";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -20,6 +25,7 @@ import useQuery from "@/routes/hooks/use-query";
 import dayjs from "dayjs";
 import { Loader2 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 const R = ROUTES.MAIN.SALES.children.QUOTATION;
 const selectCls =
@@ -28,6 +34,7 @@ const selectCls =
 export function QuotationForm({ initData }: { initData?: QuotationDto }) {
   const router = useRouter();
   const query = useQuery();
+  const { state } = useLocation();
   const isEdit = Boolean(initData?.id);
   const [opportunityId, setOpportunityId] = useState<string | undefined>(
     initData?.opportunityId ?? query.get("opportunityId") ?? undefined,
@@ -199,8 +206,27 @@ export function QuotationForm({ initData }: { initData?: QuotationDto }) {
           </CardContent>
         </Card>
         <Card>
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-base">Hàng hóa</CardTitle>
+            <DraftFromMessage
+              customerId={effectiveCustomer}
+              initial={isEdit ? undefined : state?.message}
+              onLines={(got, extra) => {
+                // Mặt hàng đã có trong báo giá thì thay số lượng, không thêm dòng trùng.
+                const add = new Map(got.map((l) => [l.product.id, l.qty]));
+                setLines([
+                  ...lines
+                    .filter((l) => l.productId)
+                    .map((l) => {
+                      const qty = add.get(l.productId);
+                      add.delete(l.productId);
+                      return qty ? { ...l, qty } : l;
+                    }),
+                  ...[...add].map(([productId, qty]) => ({ productId, qty })),
+                ]);
+                if (extra) setNote([note, extra].filter(Boolean).join("\n"));
+              }}
+            />
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <LineItemsEditor

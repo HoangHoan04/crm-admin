@@ -12,6 +12,7 @@ import {
   CrmTag,
   dmy,
   dmyhm,
+  CustomerBriefCard,
   CustomFieldsCard,
   InfoItem,
   money,
@@ -322,6 +323,7 @@ export default function DetailCustomerPage() {
               />
             </CardContent>
           </Card>
+          <CustomerBriefCard customerId={data.id} />
           <CustomerTierCard customerId={data.id} />
           <CustomFieldsCard path="customers" id={id!} />
         </div>

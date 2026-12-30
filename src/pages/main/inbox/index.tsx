@@ -1,6 +1,7 @@
 import {
   API,
   CannedPicker,
+  useAiStatus,
   dmyhm,
   EmployeeSelect,
   Field,
@@ -295,7 +296,17 @@ function LeadDialog({
   );
 }
 
-function Side({ conv, act }: { conv: any; act: ReturnType<typeof useAct> }) {
+function Side({
+  conv,
+  act,
+  lastAsk,
+}: {
+  conv: any;
+  act: ReturnType<typeof useAct>;
+  /** Vài tin gần nhất của khách, để soạn báo giá. */
+  lastAsk: string;
+}) {
+  const ai = useAiStatus()?.sales;
   const [dialog, setDialog] = useState<"lead" | "customer" | null>(null);
   const [pick, setPick] = useState<{ id: string; name: string } | null>(null);
   const put = (path: string, body?: unknown) =>
@@ -359,6 +370,15 @@ function Side({ conv, act }: { conv: any; act: ReturnType<typeof useAct> }) {
           </div>
         )}
       </div>
+      {ai && conv.customerId && lastAsk && (
+        <Link
+          className="text-primary underline"
+          to={`/sales/quotations/add?customerId=${conv.customerId}`}
+          state={{ message: lastAsk }}
+        >
+          Soạn báo giá từ tin nhắn này
+        </Link>
+      )}
       <div>
         <div className="mb-1 font-medium">Tiềm năng</div>
         {conv.leadId ? (
@@ -621,7 +641,15 @@ function Thread({ id, onBack }: { id: string; onBack: () => void }) {
         </div>
       </section>
       <div className="hidden min-h-0 lg:grid">
-        <Side conv={conv} act={act} />
+        <Side
+          conv={conv}
+          act={act}
+          lastAsk={rows
+            .filter((m) => m.direction === "in" && m.text)
+            .slice(-5)
+            .map((m) => m.text)
+            .join("\n")}
+        />
       </div>
     </div>
   );

@@ -307,6 +307,11 @@ export const ROUTES = {
           label: "Chỉ số tổng đài",
           path: "/calls/report",
         },
+        CALL_QUALITY: {
+          key: "CALL_QUALITY",
+          label: "Chất lượng cuộc gọi",
+          path: "/calls/quality",
+        },
         CALL_SETTING: {
           key: "CALL_SETTING",
           label: "Thiết lập tổng đài",
@@ -922,6 +927,11 @@ export const ROUTES = {
           key: "COMPANY_PROFILE",
           label: "Thông tin công ty",
           path: "/settings/company",
+        },
+        AI_SETTING: {
+          key: "AI_SETTING",
+          label: "Trợ lý AI",
+          path: "/settings/ai",
         },
         WMS_LINK: {
           key: "WMS_LINK",
