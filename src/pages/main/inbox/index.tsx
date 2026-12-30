@@ -1,5 +1,6 @@
 import {
   API,
+  CannedPicker,
   dmyhm,
   EmployeeSelect,
   Field,
@@ -597,6 +598,13 @@ function Thread({ id, onBack }: { id: string; onBack: () => void }) {
             >
               <StickyNote className="size-3.5" /> Ghi chú nội bộ
             </Button>
+            <div className="mr-auto">
+              <CannedPicker
+                disabled={off}
+                max={2000 - (text ? text.length + 1 : 0)}
+                onPick={(t) => setText(text ? `${text}\n${t}` : t)}
+              />
+            </div>
             <Button
               size="sm"
               disabled={!text.trim() || off || sendAct.isLoading}

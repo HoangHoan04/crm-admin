@@ -239,6 +239,16 @@ export const ROUTES = {
           label: "Kênh chat",
           path: "/support/chat-channels",
         },
+        KNOWLEDGE: {
+          key: "KNOWLEDGE",
+          label: "Kho kiến thức",
+          path: "/support/knowledge",
+        },
+        NPS_SURVEY: {
+          key: "NPS_SURVEY",
+          label: "Khảo sát NPS",
+          path: "/support/nps",
+        },
         SLA_POLICY: {
           key: "SLA_POLICY",
           label: "Cam kết SLA",
@@ -534,6 +544,11 @@ export const ROUTES = {
           key: "LOYALTY",
           label: "Tích điểm",
           path: "/engagement/loyalty",
+        },
+        MEMBERSHIP: {
+          key: "MEMBERSHIP",
+          label: "Hạng thành viên",
+          path: "/engagement/membership",
         },
       },
     },

@@ -38,6 +38,7 @@ import { CustomerTicketsTab } from "./TicketsTab";
 import { CustomerPrivacyTab } from "./PrivacyTab";
 import CustomerReceivableTab from "./ReceivableTab";
 import { MergeRequestDialog } from "../merge";
+import { CustomerTierCard } from "@/pages/main/engagement/membership";
 import { ActivityDialog, ActivityList } from "@/pages/main/engagement/activity";
 import {
   ArrowLeft,
@@ -321,6 +322,7 @@ export default function DetailCustomerPage() {
               />
             </CardContent>
           </Card>
+          <CustomerTierCard customerId={data.id} />
           <CustomFieldsCard path="customers" id={id!} />
         </div>
       ),

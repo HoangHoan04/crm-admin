@@ -8,6 +8,7 @@ import {
   TICKET_TYPE,
 } from "@/common/enums";
 import {
+  CannedPicker,
   CrmTag,
   dmyhm,
   InfoItem,
@@ -345,7 +346,10 @@ export default function TicketDetailPage() {
                       }
                       onChange={(e) => setBody(e.target.value)}
                     />
-                    <div className="flex justify-end">
+                    <div className="flex justify-between">
+                      <CannedPicker
+                        onPick={(t) => setBody(body ? `${body}\n${t}` : t)}
+                      />
                       <Button
                         size="sm"
                         disabled={!body.trim() || act.isLoading}

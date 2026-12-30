@@ -46,6 +46,7 @@ const blank = {
   weekdays: [] as number[],
   channels: ["direct", "pos"],
   customerGroupId: "",
+  minTierId: "",
   minAmount: "",
   productIds: [] as string[],
   mode: "percent",
@@ -101,6 +102,7 @@ function toBody(f: Form) {
     weekdays: f.weekdays,
     channels: f.channels,
     customerGroupId: f.customerGroupId || null,
+    minTierId: f.minTierId || null,
     minAmount: Number(f.minAmount || 0),
     productIds: f.productIds,
     discountPercent:
@@ -393,6 +395,14 @@ function PromotionForm({
             value={f.customerGroupId}
             onChange={(customerGroupId) => set({ customerGroupId })}
             placeholder="Mọi khách"
+          />
+        </Field>
+        <Field label="Từ hạng thành viên">
+          <RemoteSelect
+            url={`${API}/customer-tiers/select-box`}
+            value={f.minTierId}
+            onChange={(minTierId) => set({ minTierId })}
+            placeholder="Mọi hạng"
           />
         </Field>
         <Field label="Tiền hàng tối thiểu (chưa thuế)">

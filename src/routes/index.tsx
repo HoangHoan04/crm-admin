@@ -117,6 +117,9 @@ import DistributorOrderPage from "@/pages/main/channel/distributor-order";
 import LeadSettingPage from "@/pages/main/sales/lead/settings";
 import PromotionPage from "@/pages/main/promotion";
 import CompanyProfilePage from "@/pages/main/settings-company";
+import KnowledgePage from "@/pages/main/knowledge";
+import NpsPage from "@/pages/main/nps";
+import MembershipPage from "@/pages/main/engagement/membership";
 import InboxPage from "@/pages/main/inbox";
 import ChatChannelPage from "@/pages/main/inbox/channels";
 import OpportunityPoolPage from "@/pages/main/sales/opportunity/pool";
@@ -557,6 +560,18 @@ export default function AppRoutes() {
             <Route
               path={ROUTES.MAIN.SETTINGS.children.COMPANY_PROFILE.path}
               element={<CompanyProfilePage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.KNOWLEDGE.path}
+              element={<KnowledgePage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SUPPORT.children.NPS_SURVEY.path}
+              element={<NpsPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.ENGAGEMENT.children.MEMBERSHIP.path}
+              element={<MembershipPage />}
             />
             <Route
               path={ROUTES.MAIN.SUPPORT.children.INBOX.path}
