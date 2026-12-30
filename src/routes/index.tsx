@@ -4,6 +4,7 @@ import LoginPage from "@/pages/auth/LoginPage";
 import HomePage from "@/pages/main/home";
 import ContractPage from "@/pages/main/finance/contract";
 import InvoicePage from "@/pages/main/finance/invoice";
+import WmsLinkPage from "@/pages/main/settings/wms";
 import BankTransactionPage from "@/pages/main/finance/bank-transaction";
 import PaymentPage from "@/pages/main/finance/payment";
 import SalesReturnPage from "@/pages/main/finance/sales-return";
@@ -411,6 +412,10 @@ export default function AppRoutes() {
                 ROUTES.MAIN.PERMISSION_MANAGER.children.ASSING_PERMISSION.path
               }
               element={<AssignPermissionPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SETTINGS.children.WMS_LINK.path}
+              element={<WmsLinkPage />}
             />
             <Route
               path={ROUTES.MAIN.SETTINGS.children.DYNAMIC_CONFIG.path}

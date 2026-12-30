@@ -873,6 +873,12 @@ export const ROUTES = {
       icon: Settings,
       path: "/settings",
       children: {
+        WMS_LINK: {
+          key: "WMS_LINK",
+          label: "Nối Kho vận",
+          icon: Settings,
+          path: "/settings/wms",
+        },
         DYNAMIC_CONFIG: {
           key: "DYNAMIC_CONFIG",
           label: "Cấu hình động",

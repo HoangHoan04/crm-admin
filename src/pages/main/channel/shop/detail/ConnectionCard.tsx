@@ -133,6 +133,29 @@ export default function ConnectionCard({ shopId }: { shopId: string }) {
               />
               Tự kéo đơn 10 phút một lần
             </label>
+            {c.wmsEnabled && (
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={!!c.autoPushStock}
+                  onChange={(e) =>
+                    act.mutate({
+                      method: "put",
+                      url: EP.CONNECTION(shopId),
+                      body: {
+                        autoPull: !!c.autoPull,
+                        autoPushStock: e.target.checked,
+                      },
+                    })
+                  }
+                />
+                Tự đẩy tồn từ Kho vận khi số thay đổi
+                <span className="text-muted-foreground">
+                  · lần cuối{" "}
+                  {c.lastStockPushAt ? dmyhm(c.lastStockPushAt) : "chưa có"}
+                </span>
+              </label>
+            )}
           </>
         )}
         {c.lastError && (

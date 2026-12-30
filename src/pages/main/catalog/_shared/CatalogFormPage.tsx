@@ -31,6 +31,7 @@ function CatalogForm({
       required: true,
       maxLength: 50,
       placeholder: "VD: WEB",
+      disabled: initData?.managedByWms,
     },
     {
       name: "name",
@@ -38,6 +39,7 @@ function CatalogForm({
       type: "input",
       required: true,
       maxLength: 255,
+      disabled: initData?.managedByWms,
     },
     ...extra,
     {

@@ -452,6 +452,27 @@ export const BANK_TX_STATUS = e([
   ["matched", "Đã thành phiếu thu", "success"],
   ["ignored", "Bỏ qua", "secondary"],
 ]);
+export const WMS_EVENT_STATUS = e([
+  ["waiting", "Chờ gửi", "warning"],
+  ["failed", "Lỗi, sẽ thử lại", "danger"],
+  ["done", "Xong", "success"],
+  ["skipped", "Bỏ qua", "secondary"],
+]);
+export const WMS_EVENT_TYPE = e([
+  ["customer.saved", "Khách hàng", "info"],
+  ["sales_order.confirmed", "Đơn xác nhận", "info"],
+  ["sales_order.closed", "Đơn hủy hoặc đóng", "warning"],
+  ["sales_return.approved", "Phiếu trả đã duyệt", "info"],
+  ["sales_return.cancelled", "Hủy phiếu trả", "warning"],
+  ["pos_sale.completed", "Bán tại quầy", "info"],
+  ["pos_sale.returned", "Trả tại quầy", "info"],
+  ["product.saved", "Hàng hóa", "info"],
+  ["stock.available_changed", "Tồn bán được", "info"],
+  ["reservation.changed", "Giữ hàng", "info"],
+  ["goods_issue.posted", "Xuất kho", "success"],
+  ["goods_issue.reversed", "Đảo phiếu xuất", "warning"],
+  ["return_receipt.posted", "Nhận hàng trả", "success"],
+]);
 export const MATCH_CONFIDENCE = e([
   ["high", "Khớp chắc", "success"],
   ["medium", "Có thể khớp", "info"],

@@ -247,7 +247,7 @@ export default function SalesReturnPage() {
           {
             key: "rc",
             icon: <PackageCheck className="size-3.5" />,
-            tooltip: "Kho đã nhận hàng",
+            tooltip: "Kho đã nhận hàng (nối Kho vận thì tự cập nhật)",
             severity: "warning",
             visible: (r) => r.status === "approved",
             onClick: (r) => setPrompt({ r, kind: "receive" }),

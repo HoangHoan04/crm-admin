@@ -71,6 +71,12 @@ export default function DetailOrderPage() {
     act.mutate({ id: o.id, action, body });
   const s = o.status;
   const credit = o.credit;
+  // Kho vận báo số giao của hàng; ở đây chỉ còn dòng dịch vụ là ghi tay được.
+  const manualLines = (o.lines ?? []).filter(
+    (l) => !o.wmsManaged || l.product?.isService,
+  );
+  const vn = (v: string | number | null | undefined) =>
+    v == null ? "—" : Number(v).toLocaleString("vi-VN");
 
   const submitDelivery = async () => {
     const lines = Object.entries(deliver)
@@ -144,11 +150,17 @@ export default function DetailOrderPage() {
                     <LockOpen className="size-3.5" /> Mở tạm giữ
                   </Button>
                 )}
-                {["confirmed", "in_progress"].includes(s) && (
-                  <Button size="sm" onClick={() => setDeliveryOpen(true)}>
-                    <Truck className="size-3.5" /> Ghi nhận giao hàng
-                  </Button>
-                )}
+                {["confirmed", "in_progress"].includes(s) &&
+                  manualLines.some(
+                    (l) => Number(l.deliveredQty) < Number(l.qty),
+                  ) && (
+                    <Button size="sm" onClick={() => setDeliveryOpen(true)}>
+                      <Truck className="size-3.5" />{" "}
+                      {o.wmsManaged
+                        ? "Ghi nhận dịch vụ đã làm"
+                        : "Ghi nhận giao hàng"}
+                    </Button>
+                  )}
                 {!["closed", "cancelled", "completed", "draft"].includes(s) && (
                   <Button
                     variant="destructive"
@@ -188,6 +200,25 @@ export default function DetailOrderPage() {
                 <b>Tạm giữ: {enumLabel(HOLD_REASON, o.holdReason)}.</b>{" "}
                 {o.holdNote} Cần kế toán công nợ hoặc giám đốc mở.
               </div>
+            </div>
+          )}
+
+          {o.wmsManaged && (
+            <div className="rounded-lg border p-3 text-sm">
+              {o.wmsNo ? (
+                <>
+                  Số đơn bên Kho vận: <b>{o.wmsNo}</b>.
+                  {["confirmed", "in_progress"].includes(s) &&
+                    " Số giao và hóa đơn tự cập nhật khi kho xuất hàng."}
+                </>
+              ) : (
+                "Đã chuyển sang Kho vận, đang chờ kho nhận. Quá vài phút chưa có số đơn kho thì xem trang Nối Kho vận."
+              )}
+              {o.lines?.some((l) => Number(l.shortageQty) > 0) && (
+                <span className="mt-1 block text-amber-700">
+                  Kho đang thiếu hàng cho đơn, xem cột Thiếu bên dưới.
+                </span>
+              )}
             </div>
           )}
 
@@ -295,6 +326,7 @@ export default function DetailOrderPage() {
                       "ĐVT",
                       "SL đặt",
                       "Đã giao",
+                      ...(o.wmsManaged ? ["Kho giữ", "Thiếu"] : []),
                       "Giá gốc",
                       "Giá thực",
                       "Thành tiền",
@@ -318,6 +350,18 @@ export default function DetailOrderPage() {
                       <td className="px-3 py-2 text-right">
                         {Number(l.deliveredQty).toLocaleString("vi-VN")}
                       </td>
+                      {o.wmsManaged && (
+                        <>
+                          <td className="px-3 py-2 text-right">
+                            {vn(l.reservedQty)}
+                          </td>
+                          <td
+                            className={`px-3 py-2 text-right ${Number(l.shortageQty) > 0 ? "font-semibold text-amber-700" : ""}`}
+                          >
+                            {vn(l.shortageQty)}
+                          </td>
+                        </>
+                      )}
                       <td className="px-3 py-2 text-right">
                         {money(l.listPrice)}
                       </td>
@@ -440,7 +484,7 @@ export default function DetailOrderPage() {
             <DialogTitle>Ghi nhận giao hàng</DialogTitle>
           </DialogHeader>
           <div className="flex flex-col gap-3">
-            {(o.lines ?? []).map((l) => {
+            {manualLines.map((l) => {
               const remaining = Number(l.qty) - Number(l.deliveredQty);
               return (
                 <div key={l.id} className="flex items-center gap-3 text-sm">

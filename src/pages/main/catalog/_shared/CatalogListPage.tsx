@@ -108,6 +108,8 @@ export default function CatalogListPage({ config }: { config: CatalogConfig }) {
   ];
 
   const go = (path: string, id: string) => router.push(path.replace(":id", id));
+  // Danh mục do Kho vận giữ: thêm, ngừng dùng, xóa làm ở bên đó.
+  const managed = data.some((r) => r.managedByWms);
   const rowActions: RowAction<CatalogDto>[] = [
     {
       key: "view",
@@ -128,7 +130,7 @@ export default function CatalogListPage({ config }: { config: CatalogConfig }) {
       icon: <Ban className="size-3.5" />,
       tooltip: "Ngừng sử dụng",
       severity: "danger",
-      visible: (r) => r.isActive,
+      visible: (r) => r.isActive && !r.managedByWms,
       onClick: (r) => ask(r, "deactivate"),
     },
     {
@@ -136,7 +138,7 @@ export default function CatalogListPage({ config }: { config: CatalogConfig }) {
       icon: <CheckCircle className="size-3.5" />,
       tooltip: "Dùng lại",
       severity: "success",
-      visible: (r) => !r.isActive,
+      visible: (r) => !r.isActive && !r.managedByWms,
       onClick: (r) => ask(r, "activate"),
     },
     {
@@ -144,6 +146,7 @@ export default function CatalogListPage({ config }: { config: CatalogConfig }) {
       icon: <Trash2 className="size-3.5" />,
       tooltip: "Xóa",
       severity: "danger",
+      visible: (r) => !r.managedByWms,
       onClick: (r) => ask(r, "delete"),
     },
   ];
@@ -189,7 +192,12 @@ export default function CatalogListPage({ config }: { config: CatalogConfig }) {
         toolbar={{
           show: true,
           align: "between",
-          leftContent: (
+          leftContent: managed ? (
+            <span className="text-sm text-muted-foreground">
+              Danh mục do Kho vận giữ. Thêm hàng, đổi tên, ngừng dùng làm ở Kho
+              vận.
+            </span>
+          ) : (
             <RowActions
               actions={[
                 CommonActions.create(() =>

@@ -26,6 +26,7 @@ export default function ShopDetailPage() {
   const { id = "" } = useParams<{ id: string }>();
   const { data: res, isLoading } = useGet<{ data: any }>(EP.DETAIL(id));
   const s = res?.data;
+  const { data: conn } = useGet<{ data: any }>(EP.CONNECTION(id));
   const { data: products } = useGet<any[]>(API_ENDPOINTS.PRODUCT.SELECT_BOX);
   const [map, setMap] = useState<{
     platformSku: string;
@@ -52,20 +53,24 @@ export default function ShopDetailPage() {
   ] as string[];
   // Ô trống nghĩa là không biết tồn, không phải hết hàng, nên không gửi.
   const filled = productIds.filter((p) => (avail[p] ?? "").trim() !== "");
-  const stock = async (url: string) => {
+  const fromWms = conn?.data?.wmsEnabled;
+  const stock = async (url: string, wms = false) => {
     setBusy(true);
     try {
       const r: any = await rootApiService.post(
         url,
-        {
-          items: filled.map((p) => ({
-            productId: p,
-            available: Number(avail[p]),
-          })),
-        },
+        wms
+          ? {}
+          : {
+              items: filled.map((p) => ({
+                productId: p,
+                available: Number(avail[p]),
+              })),
+            },
         undefined,
         170_000,
       );
+      if (wms) return setPush(r.data);
       const sent = new Set(filled);
       const skus = new Set(
         s.maps
@@ -221,8 +226,10 @@ export default function ShopDetailPage() {
           <CardHeader>
             <CardTitle className="text-base">Đẩy tồn lên sàn</CardTitle>
             <p className="text-sm text-muted-foreground">
-              Nhập tồn khả dụng (lấy từ kho). Tồn ≤ ngưỡng thì đẩy 0 để tránh
-              bán quá số (QT-75). Mặt hàng để trống thì giữ nguyên số trên sàn.
+              {fromWms
+                ? "Số tồn bán được lấy từ Kho vận."
+                : "Nhập tồn khả dụng (lấy từ kho). Mặt hàng để trống thì giữ nguyên số trên sàn."}{" "}
+              Tồn ≤ ngưỡng thì đẩy 0 để tránh bán quá số (QT-75).
             </p>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
@@ -231,15 +238,19 @@ export default function ShopDetailPage() {
               return (
                 <div key={pid} className="flex items-center gap-2 text-sm">
                   <span className="flex-1">{p?.label ?? pid}</span>
-                  <Input
-                    className="h-8 w-28"
-                    type="number"
-                    placeholder="Tồn"
-                    value={avail[pid] ?? ""}
-                    onChange={(e) =>
-                      setAvail({ ...avail, [pid]: e.target.value })
-                    }
-                  />
+                  {fromWms ? (
+                    <b>{p?.available?.toLocaleString("vi-VN") ?? "Chưa có"}</b>
+                  ) : (
+                    <Input
+                      className="h-8 w-28"
+                      type="number"
+                      placeholder="Tồn"
+                      value={avail[pid] ?? ""}
+                      onChange={(e) =>
+                        setAvail({ ...avail, [pid]: e.target.value })
+                      }
+                    />
+                  )}
                 </div>
               );
             })}
@@ -247,15 +258,15 @@ export default function ShopDetailPage() {
               <Button
                 size="sm"
                 variant="outline"
-                disabled={!filled.length || busy}
-                onClick={() => stock(EP.STOCK_PUSH(id))}
+                disabled={!(fromWms ? productIds : filled).length || busy}
+                onClick={() => stock(EP.STOCK_PUSH(id), fromWms)}
               >
                 Tính thử
               </Button>
               <Button
                 size="sm"
-                disabled={!filled.length || busy}
-                onClick={() => stock(EP.STOCK_SEND(id))}
+                disabled={!(fromWms ? productIds : filled).length || busy}
+                onClick={() => stock(EP.STOCK_SEND(id), fromWms)}
               >
                 <UploadCloud className="size-3.5" />
                 {busy ? "Đang chạy…" : "Đẩy lên sàn"}
