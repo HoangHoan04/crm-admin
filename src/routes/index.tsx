@@ -1,5 +1,6 @@
 import { ROUTES } from "@/common/constants";
 import AppLayout from "@/layout/AppLayout";
+import CoreLoginPage from "@/pages/auth/CoreLogin";
 import LoginPage from "@/pages/auth/LoginPage";
 import HomePage from "@/pages/main/home";
 import ContractPage from "@/pages/main/finance/contract";
@@ -135,6 +136,7 @@ import PrivateRoute from "./PrivateRoute";
 export default function AppRoutes() {
   return (
     <Routes>
+      <Route path="/login/core" element={<CoreLoginPage />} />
       <Route element={<AuthBootstrap />}>
         <Route path={ROUTES.AUTH.LOGIN.path} element={<LoginPage />} />
         <Route element={<PrivateRoute />}>

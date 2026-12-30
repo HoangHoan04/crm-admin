@@ -12,6 +12,7 @@ import {
   CrmTag,
   dmy,
   dmyhm,
+  CustomFieldsCard,
   InfoItem,
   money,
   PromptDialog,
@@ -320,6 +321,7 @@ export default function DetailCustomerPage() {
               />
             </CardContent>
           </Card>
+          <CustomFieldsCard path="customers" id={id!} />
         </div>
       ),
     },

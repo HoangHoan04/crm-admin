@@ -10,6 +10,7 @@ import {
   dmy,
   dmyhm,
   InfoItem,
+  PrintButton,
   money,
   percent,
   PromptDialog,
@@ -182,6 +183,7 @@ export default function DetailOrderPage() {
                     <Trash2 className="size-3.5" /> Xóa
                   </Button>
                 )}
+                <PrintButton path="sales-orders" id={o.id} />
                 <Button
                   variant="outline"
                   size="sm"

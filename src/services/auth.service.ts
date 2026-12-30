@@ -27,6 +27,23 @@ export const authService = {
     return response;
   },
 
+  coreConfig: () =>
+    rootApiService.get<{ enabled: boolean; logoutUrl: string | null }>(
+      API_ENDPOINTS.AUTH.CORE_CONFIG,
+    ),
+
+  /** Đổi vé một lần do máy chủ cấp sau khi đăng nhập ở Core. */
+  coreSession: async (
+    ticket: string,
+    verifier: string,
+  ): Promise<UserLogInResponseDto> => {
+    await authService.ensureTokenId();
+    return rootApiService.post<UserLogInResponseDto>(
+      API_ENDPOINTS.AUTH.CORE_SESSION,
+      { ticket, verifier },
+    );
+  },
+
   refreshToken: async (
     data: RefreshTokenReq,
   ): Promise<RefreshTokenResponseDto> => {

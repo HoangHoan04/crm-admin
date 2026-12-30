@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { useAuthStore } from "@/store/authStore";
 import { useToast } from "@/store/toastStore";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { CoreLoginButton } from "./CoreLogin";
 import { useState } from "react";
 
 const AUTH_ERROR_MESSAGES: Record<string, string> = {
@@ -259,6 +260,7 @@ export default function LoginPage() {
                 "Đăng nhập"
               )}
             </Button>
+            <CoreLoginButton />
           </form>
         </div>
       </div>

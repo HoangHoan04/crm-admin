@@ -5,6 +5,7 @@ import {
   dmy,
   dmyhm,
   DuplicateAlert,
+  CustomFieldsCard,
   InfoItem,
   money,
   PromptDialog,
@@ -325,6 +326,7 @@ export default function DetailLeadPage() {
               />
             </CardContent>
           </Card>
+          <CustomFieldsCard path="leads" id={id!} />
         </div>
       ),
     },

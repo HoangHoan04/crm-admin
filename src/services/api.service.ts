@@ -169,6 +169,7 @@ const request = async <T>(
   const isAuthEndpoint =
     url === API_ENDPOINTS.AUTH.LOGIN ||
     url === API_ENDPOINTS.AUTH.REFRESH_TOKEN ||
+    url === API_ENDPOINTS.AUTH.CORE_SESSION ||
     url === API_ENDPOINTS.AUTH.GET_TOKEN_ID;
 
   const executeFetch = async (): Promise<Response> =>

@@ -5,6 +5,7 @@ import {
   dmy,
   dmyhm,
   InfoItem,
+  PrintButton,
   money,
   percent,
   PromptDialog,
@@ -29,7 +30,6 @@ import {
   Edit,
   History,
   Info,
-  Printer,
   Send,
   ShoppingCart,
   Trash2,
@@ -293,13 +293,7 @@ export default function DetailQuotationPage() {
                     <ShoppingCart className="size-3.5" /> Lập đơn hàng
                   </Button>
                 )}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => window.print()}
-                >
-                  <Printer className="size-3.5" /> In
-                </Button>
+                <PrintButton path="quotations" id={q.id} />
                 {s === "draft" && q.revision === 1 && (
                   <Button
                     variant="ghost"
