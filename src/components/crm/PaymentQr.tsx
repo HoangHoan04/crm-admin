@@ -44,11 +44,14 @@ type Qr = {
 export function PaymentQr({
   kind,
   id,
+  url,
 }: {
-  kind: "invoice" | "order";
-  id: string;
+  kind?: "invoice" | "order";
+  id?: string;
+  /** Đường dẫn khác trả cùng dạng, ví dụ ở cổng khách hàng. */
+  url?: string;
 }) {
-  const { data } = useGet<{ data: Qr | null }>(`${QR}/${kind}/${id}`);
+  const { data } = useGet<{ data: Qr | null }>(url ?? `${QR}/${kind}/${id}`);
   const q = data?.data;
   if (!q) return null;
   return (
