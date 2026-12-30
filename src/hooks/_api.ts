@@ -33,7 +33,11 @@ export function useGet<T>(url: string | null | undefined, enabled = true) {
 }
 
 type Method = "post" | "put" | "patch" | "delete";
-export function useAct(invalidate: QueryKey[], onSuccess?: (res: any) => void) {
+export function useAct(
+  invalidate: QueryKey[],
+  onSuccess?: (res: any) => void,
+  silent = false,
+) {
   return useApiMutation(
     ({
       method,
@@ -52,6 +56,6 @@ export function useAct(invalidate: QueryKey[], onSuccess?: (res: any) => void) {
         : method === "post"
           ? rootApiService.post<any>(url, body ?? {}, undefined, timeout)
           : rootApiService[method]<any>(url, body ?? {}),
-    { invalidate, onSuccess: (res) => onSuccess?.(res) },
+    { invalidate, silent, onSuccess: (res) => onSuccess?.(res) },
   );
 }

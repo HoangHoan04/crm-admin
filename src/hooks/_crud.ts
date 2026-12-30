@@ -31,6 +31,8 @@ export function useApiMutation<TVars, TRes extends ApiMessage = ApiMessage>(
   options: {
     invalidate?: QueryKey[];
     successMessage?: string;
+    /** Không hiện thông báo thành công khi kết quả đã thấy ngay trên màn hình. */
+    silent?: boolean;
     onSuccess?: (res: TRes, vars: TVars) => void;
   } = {},
 ) {
@@ -42,6 +44,7 @@ export function useApiMutation<TVars, TRes extends ApiMessage = ApiMessage>(
       (options.invalidate ?? []).forEach((queryKey) =>
         queryClient.invalidateQueries({ queryKey }),
       );
+      if (options.silent) return options.onSuccess?.(res, vars);
       showToast({
         type: "success",
         title: "Thành công",

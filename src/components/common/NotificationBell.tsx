@@ -25,6 +25,7 @@ const TO: Record<string, string> = {
   sales_order: "/sales/orders/detail/",
   ticket: "/support/tickets/detail/",
   customer: "/customers/list/detail/",
+  inbox: "/support/inbox?id=",
 };
 const LIST: Record<string, string> = {
   activity: "/engagement/activities",

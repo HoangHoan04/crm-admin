@@ -229,6 +229,16 @@ export const ROUTES = {
             },
           },
         },
+        INBOX: {
+          key: "INBOX",
+          label: "Hộp thư chung",
+          path: "/support/inbox",
+        },
+        CHAT_CHANNEL: {
+          key: "CHAT_CHANNEL",
+          label: "Kênh chat",
+          path: "/support/chat-channels",
+        },
         SLA_POLICY: {
           key: "SLA_POLICY",
           label: "Cam kết SLA",
