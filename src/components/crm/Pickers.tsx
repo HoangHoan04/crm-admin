@@ -37,13 +37,16 @@ export function downloadFile(d: {
   filename: string;
   content: string;
   encoding?: string;
+  mimeType?: string;
 }) {
   if (d.encoding !== "base64") return downloadText(d.filename, d.content);
   const bytes = Uint8Array.from(atob(d.content), (c) => c.charCodeAt(0));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
     new Blob([bytes], {
-      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      type:
+        d.mimeType ??
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     }),
   );
   a.download = d.filename;

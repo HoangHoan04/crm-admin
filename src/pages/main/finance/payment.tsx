@@ -8,9 +8,11 @@ import {
   API,
   CrmTag,
   dmy,
+  downloadFile,
   Field,
   FormDialog,
   money,
+  monthStart,
   NativeSelect,
   PagedTable,
   PromptDialog,
@@ -23,7 +25,9 @@ import type { TableColumn } from "@/components/layout/TableCustom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAct, useGet, usePaged } from "@/hooks/_api";
-import { Ban, Eye, Link2, Plus } from "lucide-react";
+import rootApiService from "@/services/api.service";
+import { useToast } from "@/store/toastStore";
+import { Ban, Eye, FileSpreadsheet, Link2, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 
 const EP = `${API}/payments`;
@@ -34,7 +38,7 @@ const INV = [
 ];
 
 /** Bảng gắn tiền vào từng hóa đơn còn nợ (QT-39). */
-function AllocationEditor({
+export function AllocationEditor({
   customerId,
   amount,
   value,
@@ -309,6 +313,61 @@ function AllocateDialog({ p, onClose }: { p: any; onClose: () => void }) {
   );
 }
 
+/** Xuất bút toán hóa đơn và thu chi để kế toán nhập vào phần mềm kế toán. */
+function ExportDialog({ onClose }: { onClose: () => void }) {
+  const [from, setFrom] = useState(monthStart());
+  const [to, setTo] = useState(today());
+  const { showToast } = useToast();
+  return (
+    <FormDialog
+      open
+      onOpenChange={onClose}
+      title="Xuất bút toán"
+      description="Gồm hóa đơn đã ghi số, hóa đơn giảm và phiếu thu chi trong kỳ. Bán tại quầy và đơn sàn không nằm trong tệp này."
+      submitText="Tải tệp Excel"
+      disabled={!from || !to || from > to}
+      onSubmit={async () => {
+        try {
+          const r: any = await rootApiService.post(
+            `${API}/accounting-exports`,
+            { from, to },
+          );
+          if (!r.data.rows) {
+            showToast({
+              type: "info",
+              title: "Không có dữ liệu",
+              message: "Kỳ này chưa có hóa đơn hoặc phiếu thu nào.",
+            });
+            throw new Error("empty");
+          }
+          downloadFile(r.data);
+        } catch (e: any) {
+          if (e?.message !== "empty")
+            showToast({ type: "error", title: "Lỗi", message: e?.message });
+          throw e;
+        }
+      }}
+    >
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Từ ngày" required>
+          <Input
+            type="date"
+            value={from}
+            onChange={(e) => setFrom(e.target.value)}
+          />
+        </Field>
+        <Field label="Đến ngày" required>
+          <Input
+            type="date"
+            value={to}
+            onChange={(e) => setTo(e.target.value)}
+          />
+        </Field>
+      </div>
+    </FormDialog>
+  );
+}
+
 type Quick = "all" | "unallocated" | "refund";
 export default function PaymentPage() {
   const [page, setPage] = useState({ skip: 0, take: 20 });
@@ -321,6 +380,7 @@ export default function PaymentPage() {
     },
   });
   const [open, setOpen] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [view, setView] = useState<string | null>(null);
   const [alloc, setAlloc] = useState<any>(null);
   const [cancel, setCancel] = useState<any>(null);
@@ -416,6 +476,13 @@ export default function PaymentPage() {
             <Button size="sm" onClick={() => setOpen(true)}>
               <Plus className="size-3.5" /> Ghi phiếu thu
             </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => setExporting(true)}
+            >
+              <FileSpreadsheet className="size-3.5" /> Xuất bút toán
+            </Button>
             <QuickFilters
               items={[
                 ["all", "Tất cả"],
@@ -431,6 +498,7 @@ export default function PaymentPage() {
           </div>
         }
       />
+      {exporting && <ExportDialog onClose={() => setExporting(false)} />}
       {open && <PaymentDialog open onOpenChange={setOpen} />}
       {view && <PaymentDetail id={view} onClose={() => setView(null)} />}
       {alloc && <AllocateDialog p={alloc} onClose={() => setAlloc(null)} />}

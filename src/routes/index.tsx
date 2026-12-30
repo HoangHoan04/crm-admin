@@ -4,6 +4,7 @@ import LoginPage from "@/pages/auth/LoginPage";
 import HomePage from "@/pages/main/home";
 import ContractPage from "@/pages/main/finance/contract";
 import InvoicePage from "@/pages/main/finance/invoice";
+import BankTransactionPage from "@/pages/main/finance/bank-transaction";
 import PaymentPage from "@/pages/main/finance/payment";
 import SalesReturnPage from "@/pages/main/finance/sales-return";
 import AgingPage from "@/pages/main/finance/aging";
@@ -651,6 +652,10 @@ export default function AppRoutes() {
             <Route
               path={ROUTES.MAIN.FINANCE.children.PAYMENT.path}
               element={<PaymentPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.FINANCE.children.BANK_TRANSACTION.path}
+              element={<BankTransactionPage />}
             />
             <Route
               path={ROUTES.MAIN.FINANCE.children.SALES_RETURN.path}

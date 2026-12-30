@@ -35,10 +35,23 @@ export function useGet<T>(url: string | null | undefined, enabled = true) {
 type Method = "post" | "put" | "patch" | "delete";
 export function useAct(invalidate: QueryKey[], onSuccess?: (res: any) => void) {
   return useApiMutation(
-    ({ method, url, body }: { method: Method; url: string; body?: unknown }) =>
+    ({
+      method,
+      url,
+      body,
+      timeout,
+    }: {
+      method: Method;
+      url: string;
+      body?: unknown;
+      /** Chỉ dùng cho việc phải chờ hệ thống ngoài (method "post"). */
+      timeout?: number;
+    }) =>
       method === "delete"
         ? rootApiService.delete<any>(url)
-        : rootApiService[method]<any>(url, body ?? {}),
+        : method === "post"
+          ? rootApiService.post<any>(url, body ?? {}, undefined, timeout)
+          : rootApiService[method]<any>(url, body ?? {}),
     { invalidate, onSuccess: (res) => onSuccess?.(res) },
   );
 }

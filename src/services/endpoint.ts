@@ -323,6 +323,12 @@ export const API_ENDPOINTS = {
     MAP: (id: string, mapId: string) =>
       `/api/admin/marketplace-shops/${id}/maps/${mapId}`,
     STOCK_PUSH: (id: string) => `/api/admin/marketplace-shops/${id}/stock-push`,
+    STOCK_SEND: (id: string) => `/api/admin/marketplace-shops/${id}/stock-send`,
+    CONNECTION: (id: string) => `/api/admin/marketplace-shops/${id}/connection`,
+    CONNECT_URL: (id: string) =>
+      `/api/admin/marketplace-shops/${id}/connect-url`,
+    CONNECT: (id: string) => `/api/admin/marketplace-shops/${id}/connect`,
+    PULL: (id: string) => `/api/admin/marketplace-shops/${id}/pull`,
   },
   MP_ORDER: {
     ROOT: "/api/admin/marketplace-orders",

@@ -436,6 +436,27 @@ export const INVOICE_STATUS = e([
   ["paid", "Đã thu đủ", "success"],
   ["cancelled", "Đã hủy", "danger"],
 ]);
+export const MP_CONNECTION_STATUS = e([
+  ["none", "Chưa kết nối", "secondary"],
+  ["connected", "Đang kết nối", "success"],
+  ["expired", "Hết hạn, cần kết nối lại", "danger"],
+]);
+export const EINVOICE_STATUS = e([
+  ["sending", "Đang gửi", "info"],
+  ["issued", "Đã phát hành", "success"],
+  ["failed", "Bị từ chối", "danger"],
+  ["unknown", "Chưa rõ kết quả", "warning"],
+]);
+export const BANK_TX_STATUS = e([
+  ["new", "Chờ xử lý", "warning"],
+  ["matched", "Đã thành phiếu thu", "success"],
+  ["ignored", "Bỏ qua", "secondary"],
+]);
+export const MATCH_CONFIDENCE = e([
+  ["high", "Khớp chắc", "success"],
+  ["medium", "Có thể khớp", "info"],
+  ["low", "Cần kiểm tra", "warning"],
+]);
 export const INVOICE_KIND = e([
   ["invoice", "Hóa đơn", "info"],
   ["credit_note", "Hóa đơn giảm", "warning"],
