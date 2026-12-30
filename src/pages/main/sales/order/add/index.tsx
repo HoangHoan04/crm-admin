@@ -1,5 +1,10 @@
 import { ROUTES } from "@/common/constants";
-import { LineItemsEditor, RedeemField, TotalsBox } from "@/components/crm";
+import {
+  LineItemsEditor,
+  PromotionBox,
+  RedeemField,
+  TotalsBox,
+} from "@/components/crm";
 import BaseView from "@/components/layout/BaseView";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,9 +15,9 @@ import type { DocLineInput, SalesOrderDto, SaveOrderDto } from "@/dto";
 import { customerHooks, useCustomerOptions } from "@/hooks/customer";
 import {
   orderHooks,
+  useOrderPreview,
   usePaymentTermOptions,
   useProductOptions,
-  useQuotationPreview,
 } from "@/hooks/sales";
 import { useDebounced } from "@/hooks/use-debounced";
 import { useRouter } from "@/routes/hooks";
@@ -47,9 +52,12 @@ export function OrderForm({ initData }: { initData?: SalesOrderDto }) {
       dayjs().add(7, "day").format("YYYY-MM-DD"),
   );
   const [shipToAddress, setShipTo] = useState(initData?.shipToAddress ?? "");
-  const [orderDiscountPercent, setOrderDiscount] = useState<
-    number | undefined
-  >();
+  const [orderDiscountPercent, setOrderDiscount] = useState<number | undefined>(
+    Number(initData?.orderDiscountPercent) || undefined,
+  );
+  const [couponCodes, setCoupons] = useState<string[]>(
+    initData?.couponCodes ?? [],
+  );
   const [redeemPoints, setRedeem] = useState<number | undefined>(
     Number(initData?.redeemPoints) || undefined,
   );
@@ -60,13 +68,15 @@ export function OrderForm({ initData }: { initData?: SalesOrderDto }) {
       qty: Number(l.qty),
       listPrice: Number(l.listPrice),
       lineDiscountPercent:
-        Number(l.qty) * Number(l.listPrice) > 0
-          ? Math.round(
-              (Number(l.discountAmount) /
-                (Number(l.qty) * Number(l.listPrice))) *
-                10000,
-            ) / 100
-          : 0,
+        l.lineDiscountPercent != null
+          ? Number(l.lineDiscountPercent)
+          : Number(l.qty) * Number(l.listPrice) > 0
+            ? Math.round(
+                (Number(l.discountAmount) /
+                  (Number(l.qty) * Number(l.listPrice))) *
+                  10000,
+              ) / 100
+            : 0,
       overDeliveryPercent: Number(l.overDeliveryPercent),
     })) ?? [{ productId: "", qty: 1 }],
   );
@@ -82,6 +92,7 @@ export function OrderForm({ initData }: { initData?: SalesOrderDto }) {
             shipToAddress: shipToAddress || customer?.address || undefined,
             orderDiscountPercent,
             redeemPoints,
+            couponCodes,
             note: note || undefined,
             lines: lines.filter((l) => l.productId),
           }
@@ -94,23 +105,14 @@ export function OrderForm({ initData }: { initData?: SalesOrderDto }) {
       shipToAddress,
       orderDiscountPercent,
       redeemPoints,
+      couponCodes,
       note,
       lines,
       customer?.address,
     ],
   );
-  const previewBody = useDebounced(
-    payload && !fromQuotation
-      ? {
-          customerId: payload.customerId,
-          validUntil: dayjs().format("YYYY-MM-DD"),
-          orderDiscountPercent,
-          redeemPoints,
-          lines: payload.lines,
-        }
-      : null,
-  );
-  const preview = useQuotationPreview(previewBody);
+  const previewBody = useDebounced(payload && !fromQuotation ? payload : null);
+  const preview = useOrderPreview(previewBody);
   const { onCreate, isLoading: creating } = orderHooks.useCreate((res: any) =>
     res?.data?.id
       ? router.replace(R.children.DETAIL.path.replace(":id", res.data.id))
@@ -248,6 +250,27 @@ export function OrderForm({ initData }: { initData?: SalesOrderDto }) {
               Đơn tạo thẳng không qua duyệt chiết khấu nên không được bán dưới
               giá sàn. Muốn giảm sâu, hãy lập báo giá để trình duyệt.
             </p>
+            {!fromQuotation && (
+              <div className="ml-auto w-full max-w-sm">
+                <PromotionBox
+                  info={preview.data}
+                  codes={couponCodes}
+                  onCodes={setCoupons}
+                  onAddGift={(g) =>
+                    setLines((ls) => {
+                      const i = ls.findIndex(
+                        (l) => l.productId === g.productId,
+                      );
+                      return i < 0
+                        ? [...ls, { productId: g.productId, qty: g.qty }]
+                        : ls.map((l, j) =>
+                            j === i ? { ...l, qty: l.qty + g.qty } : l,
+                          );
+                    })
+                  }
+                />
+              </div>
+            )}
             {!fromQuotation && (
               <TotalsBox
                 totals={

@@ -99,6 +99,23 @@ export const quotationHooks = createCrudHooks<
   SaveQuotationDto & { id?: string }
 >(EP.QUOTATION);
 
+/** Tính thử đơn hàng tạo thẳng, có khuyến mại và mã giảm giá. */
+export const useOrderPreview = (body: SaveOrderDto | null) => {
+  const url = "/api/admin/sales-orders/preview";
+  const q = useQuery<QuotationPreview>({
+    queryKey: [url, body],
+    queryFn: async () =>
+      (await rootApiService.post<{ data: QuotationPreview }>(url, body)).data,
+    enabled: Boolean(
+      body?.customerId &&
+      body.lines.length &&
+      body.lines.every((l) => l.productId && l.qty > 0),
+    ),
+    placeholderData: (prev) => prev,
+    retry: false,
+  });
+  return { data: q.data, error: q.error as Error | null };
+};
 export const useQuotationPreview = (body: SaveQuotationDto | null) => {
   const q = useQuery<QuotationPreview>({
     queryKey: [EP.QUOTATION.PREVIEW, body],

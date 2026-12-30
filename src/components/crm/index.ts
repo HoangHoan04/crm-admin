@@ -12,3 +12,4 @@ export * from "./RedeemField";
 export * from "./PaymentQr";
 export * from "./CustomFieldsCard";
 export * from "./PrintButton";
+export * from "./PromotionBox";

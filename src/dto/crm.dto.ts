@@ -415,6 +415,21 @@ export interface QuotationPreview {
   netAmount: number;
   taxAmount: number;
   grandTotal: number;
+  promotionAmount?: number;
+  redeemAmount?: number;
+  promotions?: {
+    promotionId: string;
+    name: string;
+    amount: number;
+    couponCode?: string | null;
+  }[];
+  promotionHints?: {
+    name: string;
+    productId: string;
+    productName: string;
+    qty: number;
+  }[];
+  rejectedCodes?: { code: string; reason: string }[];
   totalDiscountPercent: number;
   belowFloor: boolean;
   requiredApprovalLevel: number;
@@ -446,6 +461,7 @@ export interface SalesOrderLineDto extends BaseDto {
   listPrice: string | number;
   unitPrice: string | number;
   discountAmount: string | number;
+  lineDiscountPercent?: string | number | null;
   netAmount: string | number;
   taxRate: string | number;
   taxAmount: string | number;
@@ -461,6 +477,15 @@ export interface SalesOrderDto extends BaseDto {
   wmsNo?: string;
   wmsManaged?: boolean;
   redeemPoints?: number;
+  orderDiscountPercent?: string | number;
+  promotions?: {
+    promotionId: string;
+    name: string;
+    amount: number;
+    couponCode?: string | null;
+  }[];
+  promotionAmount?: string | number;
+  couponCodes?: string[];
   code: string;
   channel: string;
   customerId: string;
@@ -505,6 +530,7 @@ export interface SaveOrderDto {
   paymentTermId?: string;
   redeemPoints?: number;
   orderDiscountPercent?: number;
+  couponCodes?: string[];
   note?: string;
   lines: DocLineInput[];
 }

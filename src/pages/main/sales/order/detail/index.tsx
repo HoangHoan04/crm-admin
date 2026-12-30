@@ -384,6 +384,10 @@ export default function DetailOrderPage() {
                 {[
                   ["Tổng tiền hàng", money(o.grossAmount)],
                   ["Chiết khấu", `−${money(o.discountAmount)}`],
+                  ...(o.promotions ?? []).map((p) => [
+                    `gồm ${p.name}${p.couponCode ? ` (${p.couponCode})` : ""}`,
+                    `−${money(p.amount)}`,
+                  ]),
                   ["Trước thuế", money(o.netAmount)],
                   ["Thuế GTGT", money(o.taxAmount)],
                 ].map(([k, v]) => (

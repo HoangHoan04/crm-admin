@@ -115,6 +115,7 @@ import DistributorListPage from "@/pages/main/channel/distributor";
 import DistributorDetailPage from "@/pages/main/channel/distributor/detail";
 import DistributorOrderPage from "@/pages/main/channel/distributor-order";
 import LeadSettingPage from "@/pages/main/sales/lead/settings";
+import PromotionPage from "@/pages/main/promotion";
 import OpportunityPoolPage from "@/pages/main/sales/opportunity/pool";
 import CustomerMergePage from "@/pages/main/customer/merge";
 import WarrantyPage from "@/pages/main/support/warranty";
@@ -511,6 +512,10 @@ export default function AppRoutes() {
                 ROUTES.MAIN.PRICING.children.PAYMENT_TERM.children.DETAIL.path
               }
               element={<PaymentTermDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.PRICING.children.PROMOTION.path}
+              element={<PromotionPage />}
             />
             <Route
               path={ROUTES.MAIN.PRICING.children.PRICE_LIST.path}

@@ -221,7 +221,19 @@ export function TotalsBox({
   const rows: [string, React.ReactNode, string?][] = [
     ["Tổng tiền hàng", money(totals.grossAmount)],
     ["Chiết khấu dòng", `−${money(totals.lineDiscountAmount)}`],
+    ...(Number(totals.promotionAmount)
+      ? ([["Khuyến mại", `−${money(totals.promotionAmount)}`]] as [
+          string,
+          React.ReactNode,
+        ][])
+      : []),
     ["Chiết khấu đơn", `−${money(totals.orderDiscountAmount)}`],
+    ...(Number(totals.redeemAmount)
+      ? ([["Đổi điểm", `−${money(totals.redeemAmount)}`]] as [
+          string,
+          React.ReactNode,
+        ][])
+      : []),
     ["Trước thuế", money(totals.netAmount)],
     ["Thuế GTGT", money(totals.taxAmount)],
     ["Tổng thanh toán", money(totals.grandTotal), "text-base font-bold"],

@@ -627,6 +627,11 @@ export const ROUTES = {
             },
           },
         },
+        PROMOTION: {
+          key: "PROMOTION",
+          label: "Khuyến mại",
+          path: "/pricing/promotions",
+        },
         PAYMENT_TERM: {
           key: "PAYMENT_TERM",
           label: "Điều khoản thanh toán",
