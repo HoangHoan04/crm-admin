@@ -116,6 +116,7 @@ import DistributorDetailPage from "@/pages/main/channel/distributor/detail";
 import DistributorOrderPage from "@/pages/main/channel/distributor-order";
 import LeadSettingPage from "@/pages/main/sales/lead/settings";
 import PromotionPage from "@/pages/main/promotion";
+import CompanyProfilePage from "@/pages/main/settings-company";
 import InboxPage from "@/pages/main/inbox";
 import ChatChannelPage from "@/pages/main/inbox/channels";
 import OpportunityPoolPage from "@/pages/main/sales/opportunity/pool";
@@ -552,6 +553,10 @@ export default function AppRoutes() {
             <Route
               path={ROUTES.MAIN.SUPPORT.children.TICKET.children.DETAIL.path}
               element={<TicketDetailPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SETTINGS.children.COMPANY_PROFILE.path}
+              element={<CompanyProfilePage />}
             />
             <Route
               path={ROUTES.MAIN.SUPPORT.children.INBOX.path}

@@ -888,6 +888,11 @@ export const ROUTES = {
       icon: Settings,
       path: "/settings",
       children: {
+        COMPANY_PROFILE: {
+          key: "COMPANY_PROFILE",
+          label: "Thông tin công ty",
+          path: "/settings/company",
+        },
         WMS_LINK: {
           key: "WMS_LINK",
           label: "Nối Kho vận",

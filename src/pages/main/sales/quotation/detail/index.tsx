@@ -37,6 +37,7 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
+import { ShareCard } from "./ShareCard";
 import { useNavigate, useParams } from "react-router-dom";
 
 const R = ROUTES.MAIN.SALES.children.QUOTATION;
@@ -367,6 +368,8 @@ export default function DetailQuotationPage() {
               )}
             </CardContent>
           </Card>
+
+          <ShareCard id={q.id} status={s} />
 
           <Card>
             <CardHeader>
