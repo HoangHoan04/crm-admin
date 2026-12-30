@@ -34,6 +34,8 @@ const PAYLOAD_KEYS = [
   "email",
   "industry",
   "address",
+  "openFrom",
+  "openTo",
 ];
 
 export function CustomerForm({ initData }: { initData?: CustomerDto }) {
@@ -133,6 +135,20 @@ export function CustomerForm({ initData }: { initData?: CustomerDto }) {
     },
     { name: "rank", label: "Hạng", type: "input", maxLength: 50 },
     { name: "industry", label: "Ngành nghề", type: "input", maxLength: 100 },
+    {
+      name: "openFrom",
+      label: "Giờ mở cửa (để xếp tuyến ghé)",
+      type: "input",
+      placeholder: "07:30",
+      maxLength: 5,
+    },
+    {
+      name: "openTo",
+      label: "Giờ đóng cửa",
+      type: "input",
+      placeholder: "17:30",
+      maxLength: 5,
+    },
     {
       name: "address",
       label: "Địa chỉ",

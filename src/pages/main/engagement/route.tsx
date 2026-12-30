@@ -22,6 +22,114 @@ import { useState } from "react";
 
 const EP = `${API}/routes`;
 
+const hm = (m: number) =>
+  `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(Math.round(m) % 60).padStart(2, "0")}`;
+
+/** Gợi ý thứ tự ghé ngắn hơn, có tính giờ mở cửa (K-17). */
+function Suggest({
+  stops,
+  onApply,
+}: {
+  stops: { id: string; name: string }[];
+  onApply: (s: { id: string; name: string }[]) => void;
+}) {
+  const [o, setO] = useState({ startAt: "08:00", stayMinutes: "15" });
+  const [r, setR] = useState<any>(null);
+  const act = useAct([], (res) => setR(res.data), true);
+  const name = (id: string) => stops.find((s) => s.id === id)?.name;
+  const known =
+    r && r.customerIds.length === stops.length && r.customerIds.every(name);
+  return (
+    <div className="flex flex-col gap-2 rounded-md border p-3 text-sm">
+      <div className="flex flex-wrap items-end gap-3">
+        <Field label="Giờ xuất phát">
+          <Input
+            type="time"
+            className="w-32"
+            value={o.startAt}
+            onChange={(e) => setO({ ...o, startAt: e.target.value })}
+          />
+        </Field>
+        <Field label="Phút ở mỗi điểm">
+          <Input
+            type="number"
+            min={0}
+            max={240}
+            className="w-28"
+            value={o.stayMinutes}
+            onChange={(e) => setO({ ...o, stayMinutes: e.target.value })}
+          />
+        </Field>
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={act.isLoading}
+          onClick={() =>
+            void act
+              .mutate({
+                method: "post",
+                url: `${EP}/plan`,
+                body: {
+                  customerIds: stops.map((s) => s.id),
+                  startAt: o.startAt || undefined,
+                  stayMinutes: Number(o.stayMinutes) || 0,
+                },
+              })
+              .catch(() => undefined)
+          }
+        >
+          Gợi ý thứ tự ngắn hơn
+        </Button>
+      </div>
+      {known && (
+        <>
+          <p>
+            Thứ tự hiện tại khoảng <b>{r.before.km} km</b>, gợi ý khoảng{" "}
+            <b>{r.after.km} km</b>. Ước tính theo đường chim bay nhân 1,3.
+          </p>
+          <ol className="list-decimal pl-5">
+            {r.after.stops.map((s: any) => (
+              <li key={s.id}>
+                {hm(s.arrive)} {name(s.id)}
+                {s.wait > 0 && (
+                  <span className="text-amber-700">
+                    {" "}
+                    (chờ mở cửa {s.wait} phút)
+                  </span>
+                )}
+                {s.late > 0 && (
+                  <span className="text-red-600"> (tới sau giờ đóng cửa)</span>
+                )}
+              </li>
+            ))}
+          </ol>
+          {r.missing.length > 0 && (
+            <p className="text-amber-700">
+              Chưa có vị trí, để cuối tuyến:{" "}
+              {r.missing.map((m: any) => m.name).join(", ")}
+            </p>
+          )}
+          <div>
+            <Button
+              size="sm"
+              onClick={() => {
+                onApply(
+                  r.customerIds.map((id: string) =>
+                    stops.find((s) => s.id === id)!,
+                  ),
+                );
+                setR(null);
+              }}
+            >
+              Dùng thứ tự này
+            </Button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 function RouteDialog({ route, onClose }: { route?: any; onClose: () => void }) {
   const { data } = useGet<any>(route ? `${EP}/${route.id}` : null);
   const detail = data?.data;
@@ -173,6 +281,9 @@ function RouteDialog({ route, onClose }: { route?: any; onClose: () => void }) {
           </Button>
         </div>
       </Field>
+      {cur.stops.length > 1 && (
+        <Suggest stops={cur.stops} onApply={(stops) => set({ stops })} />
+      )}
       <div className="rounded-md border text-sm">
         {cur.stops.map((s: any, i: number) => (
           <div

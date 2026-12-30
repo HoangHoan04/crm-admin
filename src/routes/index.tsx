@@ -118,6 +118,8 @@ import LeadSettingPage from "@/pages/main/sales/lead/settings";
 import PromotionPage from "@/pages/main/promotion";
 import CompanyProfilePage from "@/pages/main/settings-company";
 import CalendarPage from "@/pages/main/calendar";
+import RecurringPage from "@/pages/main/recurring";
+import ForecastReorderPage from "@/pages/main/recurring/forecast";
 import KnowledgePage from "@/pages/main/knowledge";
 import NpsPage from "@/pages/main/nps";
 import MembershipPage from "@/pages/main/engagement/membership";
@@ -565,6 +567,14 @@ export default function AppRoutes() {
             <Route
               path={ROUTES.MAIN.ENGAGEMENT.children.MY_CALENDAR.path}
               element={<CalendarPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.RECURRING_ORDER.path}
+              element={<RecurringPage />}
+            />
+            <Route
+              path={ROUTES.MAIN.SALES.children.PURCHASE_FORECAST.path}
+              element={<ForecastReorderPage />}
             />
             <Route
               path={ROUTES.MAIN.SUPPORT.children.KNOWLEDGE.path}

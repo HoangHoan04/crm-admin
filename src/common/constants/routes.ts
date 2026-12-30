@@ -157,6 +157,16 @@ export const ROUTES = {
           label: "Bể cơ hội chung",
           path: "/sales/opportunity-pool",
         },
+        RECURRING_ORDER: {
+          key: "RECURRING_ORDER",
+          label: "Đơn định kỳ",
+          path: "/sales/recurring-orders",
+        },
+        PURCHASE_FORECAST: {
+          key: "PURCHASE_FORECAST",
+          label: "Dự đoán mua lại",
+          path: "/sales/purchase-forecasts",
+        },
         LEAD_SETTING: {
           key: "LEAD_SETTING",
           label: "Thiết lập tiềm năng",
