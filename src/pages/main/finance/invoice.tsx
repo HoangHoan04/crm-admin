@@ -1,5 +1,6 @@
 import {
   EINVOICE_STATUS,
+  INVOICE_ADJUSTMENT,
   INVOICE_KIND,
   INVOICE_STATUS,
   opts,
@@ -15,7 +16,9 @@ import {
   money,
   NativeSelect,
   PagedTable,
+  PaymentQr,
   PromptDialog,
+  QrAccountButton,
   QuickFilters,
   StatTiles,
   today,
@@ -28,8 +31,17 @@ import { useAct, useGet, usePaged } from "@/hooks/_api";
 import rootApiService from "@/services/api.service";
 import { useToast } from "@/store/toastStore";
 import { useQueryClient } from "@tanstack/react-query";
-import { Ban, Download, Eye, FileCheck2, FileSearch, Send } from "lucide-react";
+import {
+  Ban,
+  Download,
+  Eye,
+  FileCheck2,
+  FilePenLine,
+  FileSearch,
+  Send,
+} from "lucide-react";
 import { useState } from "react";
+import { AdjustInvoiceDialog } from "./AdjustInvoiceDialog";
 
 const EP = `${API}/invoices`;
 
@@ -177,7 +189,11 @@ export function InvoiceDetail({
               Đơn: <b>{i.salesOrder?.code ?? "—"}</b>
             </div>
             <div>
-              <CrmTag items={INVOICE_KIND} code={i.kind} />{" "}
+              {i.adjustmentType ? (
+                <CrmTag items={INVOICE_ADJUSTMENT} code={i.adjustmentType} />
+              ) : (
+                <CrmTag items={INVOICE_KIND} code={i.kind} />
+              )}{" "}
               <CrmTag items={INVOICE_STATUS} code={i.status} />
             </div>
             <div>Ngày giao: {dmy(i.deliveryDate)}</div>
@@ -190,6 +206,33 @@ export function InvoiceDetail({
               </b>
             </div>
           </div>
+          {(i.original || i.replacedBy) && (
+            <div className="rounded-md border p-3 text-sm">
+              {i.original && (
+                <div>
+                  {i.adjustmentType === "replace" ? "Thay thế" : "Điều chỉnh"}{" "}
+                  cho hóa đơn{" "}
+                  <b>
+                    {i.original.invoiceSymbol}{" "}
+                    {i.original.invoiceNo ?? i.original.code}
+                  </b>
+                  {i.original.invoiceDate && (
+                    <> ngày {dmy(i.original.invoiceDate)}</>
+                  )}
+                  {i.adjustmentReason && <>. Nội dung: {i.adjustmentReason}</>}
+                </div>
+              )}
+              {i.replacedBy && (
+                <div>
+                  Đã bị thay thế bởi hóa đơn{" "}
+                  <b>
+                    {i.replacedBy.invoiceSymbol} {i.replacedBy.invoiceNo}
+                  </b>
+                </div>
+              )}
+            </div>
+          )}
+          {i.kind === "invoice" && <PaymentQr kind="invoice" id={i.id} />}
           {i.einvoiceStatus && (
             <div className="flex flex-col gap-2 rounded-md border p-3 text-sm">
               <div>
@@ -271,10 +314,13 @@ export function InvoiceDetail({
           </div>
           {i.credits?.length > 0 && (
             <div className="text-sm">
-              Hóa đơn giảm:{" "}
+              Hóa đơn điều chỉnh, thay thế:{" "}
               {i.credits
-                .map((c: any) => `${c.code} (${money(c.total)})`)
-                .join(", ")}
+                .map(
+                  (c: any) =>
+                    `${c.invoiceNo ? `số ${c.invoiceNo}` : c.code} (${c.adjustmentType ? INVOICE_ADJUSTMENT[c.adjustmentType]?.name.toLowerCase() : "trả hàng"}, ${money(c.total)}${c.status === "requested" ? ", chờ ghi số" : c.status === "cancelled" ? ", đã hủy" : ""})`,
+                )
+                .join("; ")}
             </div>
           )}
           {i.notes?.length > 0 && (
@@ -323,6 +369,7 @@ export default function InvoicePage() {
   const [view, setView] = useState<string | null>(null);
   const [issue, setIssue] = useState<any>(null);
   const [publish, setPublish] = useState<any>(null);
+  const [adjust, setAdjust] = useState<string | null>(null);
   const einvoice = useEInvoiceConfig();
   const [cancel, setCancel] = useState<any>(null);
   const act = useAct([[`${EP}/pagination`]]);
@@ -343,7 +390,12 @@ export default function InvoicePage() {
       field: "kind",
       header: "Loại",
       width: 120,
-      body: (r) => <CrmTag items={INVOICE_KIND} code={r.kind} />,
+      body: (r) =>
+        r.adjustmentType ? (
+          <CrmTag items={INVOICE_ADJUSTMENT} code={r.adjustmentType} />
+        ) : (
+          <CrmTag items={INVOICE_KIND} code={r.kind} />
+        ),
     },
     {
       field: "customer",
@@ -436,10 +488,7 @@ export default function InvoicePage() {
             icon: <Send className="size-3.5" />,
             tooltip: "Phát hành hóa đơn điện tử",
             severity: "success",
-            visible: (r) =>
-              !!einvoice?.ready &&
-              r.status === "requested" &&
-              r.kind === "invoice",
+            visible: (r) => !!einvoice?.ready && r.status === "requested",
             onClick: setPublish,
           },
           {
@@ -455,8 +504,21 @@ export default function InvoicePage() {
             icon: <Ban className="size-3.5" />,
             tooltip: "Hủy đề nghị",
             severity: "danger",
-            visible: (r) => r.status === "requested",
+            visible: (r) =>
+              r.status === "requested" &&
+              (r.kind === "invoice" || !!r.adjustmentType),
             onClick: setCancel,
+          },
+          {
+            key: "adj",
+            icon: <FilePenLine className="size-3.5" />,
+            tooltip: "Điều chỉnh hoặc thay thế",
+            severity: "warning",
+            visible: (r) =>
+              r.kind === "invoice" &&
+              ["issued", "partially_paid", "paid"].includes(r.status) &&
+              !["increase", "decrease", "info"].includes(r.adjustmentType),
+            onClick: (r) => setAdjust(r.id),
           },
         ]}
         toolbar={
@@ -486,6 +548,7 @@ export default function InvoicePage() {
               value={kw}
               onChange={(e) => setKw(e.target.value)}
             />
+            <QrAccountButton />
           </div>
         }
       />
@@ -504,6 +567,9 @@ export default function InvoicePage() {
         />
       )}
       {view && <InvoiceDetail id={view} onClose={() => setView(null)} />}
+      {adjust && (
+        <AdjustInvoiceDialog id={adjust} onClose={() => setAdjust(null)} />
+      )}
       {issue && (
         <PromptDialog
           open

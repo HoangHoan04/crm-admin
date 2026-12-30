@@ -9,3 +9,4 @@ export * from "./PagedTable";
 export * from "./FormBits";
 export * from "./Pickers";
 export * from "./RedeemField";
+export * from "./PaymentQr";

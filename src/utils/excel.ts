@@ -91,12 +91,11 @@ export async function downloadExcelTemplate<T = any>({
   sheetName?: string;
   extraSheets?: ExcelExtraSheet[];
 }): Promise<void> {
-  let rowsToExport: Record<string, any>[] = [];
   const sampleRow: Record<string, any> = { STT: 1 };
   columns.forEach((col) => {
     sampleRow[col.header] = col.sample ?? (col.required ? "(Bắt buộc)" : "");
   });
-  rowsToExport = [sampleRow];
+  const rowsToExport = [sampleRow];
 
   const ws = XLSX.utils.json_to_sheet(rowsToExport);
 

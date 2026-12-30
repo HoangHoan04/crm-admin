@@ -482,6 +482,12 @@ export const INVOICE_KIND = e([
   ["invoice", "Hóa đơn", "info"],
   ["credit_note", "Hóa đơn giảm", "warning"],
 ]);
+export const INVOICE_ADJUSTMENT = e([
+  ["decrease", "Điều chỉnh giảm", "warning"],
+  ["increase", "Điều chỉnh tăng", "violet"],
+  ["info", "Điều chỉnh thông tin", "secondary"],
+  ["replace", "Thay thế", "info"],
+]);
 export const PAYMENT_KIND = e([
   ["receipt", "Phiếu thu", "success"],
   ["refund", "Phiếu chi hoàn", "warning"],
